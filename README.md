@@ -1,2 +1,76 @@
 # ai-architect-60-days
-ai-architect-60-days 
+
+A 60-day hands-on path to becoming an AI architect: one topic per day, with code in its own folder and a short write-up.
+
+## Setup
+
+```powershell
+uv sync
+# create .env with ANTHROPIC_API_KEY=... and MODEL=claude-sonnet-5-5
+uv run python -c "from shared.llm_client import ask; print(ask('Say hi'))"
+```
+
+## Progress
+
+| Day | Topic | Folder | Article | API cost |
+|----:|-------|--------|---------|---------:|
+| 1 | Setup: uv project, shared Claude client | [`shared/`](shared/) | — | < $0.01 |
+| 2 | TBD | — | — | — |
+| 3 | TBD | — | — | — |
+| 4 | TBD | — | — | — |
+| 5 | TBD | — | — | — |
+| 6 | TBD | — | — | — |
+| 7 | TBD | — | — | — |
+| 8 | TBD | — | — | — |
+| 9 | TBD | — | — | — |
+| 10 | TBD | — | — | — |
+| 11 | TBD | — | — | — |
+| 12 | TBD | — | — | — |
+| 13 | TBD | — | — | — |
+| 14 | TBD | — | — | — |
+| 15 | TBD | — | — | — |
+| 16 | TBD | — | — | — |
+| 17 | TBD | — | — | — |
+| 18 | TBD | — | — | — |
+| 19 | TBD | — | — | — |
+| 20 | TBD | — | — | — |
+| 21 | TBD | — | — | — |
+| 22 | TBD | — | — | — |
+| 23 | TBD | — | — | — |
+| 24 | TBD | — | — | — |
+| 25 | TBD | — | — | — |
+| 26 | TBD | — | — | — |
+| 27 | TBD | — | — | — |
+| 28 | TBD | — | — | — |
+| 29 | TBD | — | — | — |
+| 30 | TBD | — | — | — |
+| 31 | TBD | — | — | — |
+| 32 | TBD | — | — | — |
+| 33 | TBD | — | — | — |
+| 34 | TBD | — | — | — |
+| 35 | TBD | — | — | — |
+| 36 | TBD | — | — | — |
+| 37 | TBD | — | — | — |
+| 38 | TBD | — | — | — |
+| 39 | TBD | — | — | — |
+| 40 | TBD | — | — | — |
+| 41 | TBD | — | — | — |
+| 42 | TBD | — | — | — |
+| 43 | TBD | — | — | — |
+| 44 | TBD | — | — | — |
+| 45 | TBD | — | — | — |
+| 46 | TBD | — | — | — |
+| 47 | TBD | — | — | — |
+| 48 | TBD | — | — | — |
+| 49 | TBD | — | — | — |
+| 50 | TBD | — | — | — |
+| 51 | TBD | — | — | — |
+| 52 | TBD | — | — | — |
+| 53 | TBD | — | — | — |
+| 54 | TBD | — | — | — |
+| 55 | TBD | — | — | — |
+| 56 | TBD | — | — | — |
+| 57 | TBD | — | — | — |
+| 58 | TBD | — | — | — |
+| 59 | TBD | — | — | — |
+| 60 | TBD | — | — | — |
