@@ -3,6 +3,8 @@
 Usage:
     from shared.llm_client import ask
     print(ask("Say hi"))
+
+    from shared.llm_client import client, MODEL   # for raw SDK calls (streaming etc.)
 """
 
 import os
@@ -14,16 +16,10 @@ from dotenv import load_dotenv
 
 load_dotenv(Path(__file__).resolve().parent.parent / ".env")
 
-DEFAULT_MODEL = os.getenv("MODEL", "claude-sonnet-5-5")
+MODEL = os.getenv("MODEL", "claude-sonnet-5-5")
 
-_client: Anthropic | None = None
-
-
-def _get_client() -> Anthropic:
-    global _client
-    if _client is None:
-        _client = Anthropic()  # reads ANTHROPIC_API_KEY from the environment
-    return _client
+# One client for the whole process; reads ANTHROPIC_API_KEY from the environment.
+client = Anthropic()
 
 
 @dataclass
@@ -49,14 +45,14 @@ def ask(
 ) -> LLMResponse:
     """Send one user message to Claude and return the reply with token usage."""
     kwargs = {
-        "model": model or DEFAULT_MODEL,
+        "model": model or MODEL,
         "max_tokens": max_tokens,
         "messages": [{"role": "user", "content": prompt}],
     }
     if system:
         kwargs["system"] = system
 
-    response = _get_client().messages.create(**kwargs)
+    response = client.messages.create(**kwargs)
     text = "".join(block.text for block in response.content if block.type == "text")
     return LLMResponse(
         text=text,

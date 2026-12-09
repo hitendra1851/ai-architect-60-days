@@ -14,7 +14,7 @@ uv run python -c "from shared.llm_client import ask; print(ask('Say hi'))"
 
 | Day | Topic | Folder | Article | API cost |
 |----:|-------|--------|---------|---------:|
-| 1 | Setup: uv project, shared Claude client | [`shared/`](shared/) | — | < $0.01 |
+| 1 | What really happens when you call an LLM: stateless calls, streaming, TTFT, temperature | [`day-01-first-llm-call/`](day-01-first-llm-call/) | [What Actually Happens When You Call an LLM API](day-01-first-llm-call/article.md) | ~$0.01 |
 | 2 | TBD | — | — | — |
 | 3 | TBD | — | — | — |
 | 4 | TBD | — | — | — |
