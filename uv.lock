@@ -9,6 +9,7 @@ source = { editable = "." }
 dependencies = [
     { name = "anthropic" },
     { name = "matplotlib" },
+    { name = "numpy" },
     { name = "ollama" },
     { name = "python-dotenv" },
     { name = "scikit-learn" },
@@ -20,6 +21,7 @@ dependencies = [
 requires-dist = [
     { name = "anthropic", specifier = ">=2.18.0" },
     { name = "matplotlib", specifier = ">=3.11.2" },
+    { name = "numpy", specifier = ">=2.5.5" },
     { name = "ollama", specifier = ">=0.6.5" },
     { name = "python-dotenv", specifier = ">=1.2.4" },
     { name = "scikit-learn", specifier = ">=1.9.1" },

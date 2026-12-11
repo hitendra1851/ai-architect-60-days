@@ -1,0 +1,201 @@
+text,category
+My copay at the last visit was higher than I expected.,billing
+Could you tell me why this statement shows a balance I don't recognize?,billing
+The payer rejected the submission because of a missing referral number.,billing
+I'd like to set up a monthly installment plan for what I owe.,billing
+We'll resend the paperwork once the diagnosis code is corrected.,billing
+Did my deductible reset in January?,billing
+The explanation of benefits says this procedure wasn't covered.,billing
+"You were charged twice, so we'll issue a reimbursement today.",billing
+Our front desk collects the patient portion at check-in.,billing
+I never received a notice in the mail about this outstanding amount.,billing
+"Prior authorization was never obtained, which is why it was turned down.",billing
+Can I pay with my health savings card?,billing
+The invoice lists a lab fee that my doctor said would be waived.,billing
+Your out-of-pocket maximum has been met for the year.,billing
+I'm filing an appeal with the carrier this afternoon.,billing
+The coder flagged a mismatch between the procedure and the diagnosis.,billing
+Please allow three weeks for the money to reach your card.,billing
+Is this provider in my network?,billing
+The remittance advice arrived yesterday with a partial payment.,billing
+"I'm on a fixed income, so do you offer any financial assistance?",billing
+Our office writes off balances under five dollars.,billing
+Why was I sent to a collections agency without warning?,billing
+The adjuster approved the revised amount after reviewing the chart notes.,billing
+Could you itemize every charge from my overnight stay?,billing
+Coordination of benefits is slowing things down because my spouse has a second plan.,billing
+"We accept cash, checks, and most major credit cards.",billing
+The timely filing window closes in thirty days.,billing
+"I overpaid, so please credit the difference toward my next appointment.",billing
+"That anesthesiologist was out of network, and I got a surprise charge.",billing
+Your policy requires a referral from a primary physician.,billing
+I'd like a receipt for my tax records.,billing
+The system auto-denied it because the subscriber ID had a typo.,billing
+Let me verify your eligibility before we proceed.,billing
+My flexible spending account should cover this visit.,billing
+We apply the sliding-scale discount based on household income.,billing
+Nobody explained that a facility fee would be added.,billing
+The clearinghouse bounced the batch overnight.,billing
+"I called member services, but they kept me on hold for an hour.",billing
+We can waive the late fee this one time.,billing
+The urgent care visit came to eighty dollars after the plan's discount.,billing
+Your account is now paid in full.,billing
+Is there a self-pay rate if I skip using my plan?,billing
+"The modifier was left off, so reimbursement came in short.",billing
+I'm disputing the amount because the service was never performed.,billing
+A check for the leftover credit will go out next week.,billing
+Autopay pulled the funds from my checking account this morning.,billing
+Our biller will phone the plan administrator to chase the unpaid request.,billing
+"What does ""contractual adjustment"" mean on this printout?",billing
+The well-visit was free under preventive care rules.,billing
+Please update your card on file before the next charge runs.,billing
+I've had a dull ache behind my right eye since Monday.,clinical
+The dressing on her heel needs changing every other day.,clinical
+Please take this tablet with food to avoid stomach upset.,clinical
+Your cholesterol came back slightly above the target range.,clinical
+Dr. Alvarez is sending you to a cardiologist for further testing.,clinical
+He says the incision feels hot and looks puffy.,clinical
+My fingertips tingle whenever I sit at my desk for long.,clinical
+We'll swab the area and send the sample to the lab today.,clinical
+"Don't skip your blood thinner, even if you feel fine.",clinical
+The rash spread across my torso overnight.,clinical
+"Her hemoglobin was low, so we're checking her iron stores.",clinical
+I get dizzy each time I stand up too quickly.,clinical
+Rinse the cut with saline before applying fresh gauze.,clinical
+The referral to physiotherapy was approved this morning.,clinical
+My inhaler seems to run out much faster lately.,clinical
+Your thyroid panel looks completely normal.,clinical
+He has been coughing up yellowish phlegm for nearly a week.,clinical
+Could you refill my blood pressure prescription before Friday?,clinical
+The stitches will dissolve on their own in about ten days.,clinical
+I keep waking at night drenched in sweat.,clinical
+Her fasting glucose was higher than we'd like to see.,clinical
+Keep your ankle propped on a pillow to reduce swelling.,clinical
+The pharmacist flagged a possible interaction between those two drugs.,clinical
+I felt a sharp twinge in my lower back when I lifted the box.,clinical
+We'll book an MRI to take a closer look at that knee.,clinical
+The ulcer on his shin hasn't shrunk since our last visit.,clinical
+Stop the antibiotic immediately if your lips start to swell.,clinical
+My toddler has had a fever of thirty-nine degrees since dawn.,clinical
+Your urine test showed traces of protein.,clinical
+She was referred to a dermatologist about the odd-looking mole.,clinical
+Nausea hits me about thirty minutes after my morning dose.,clinical
+Please fast for eight hours before the blood draw tomorrow.,clinical
+"The burn is blistering, so cover it loosely and keep it clean.",clinical
+I'm worried the new pills are making me drowsy at work.,clinical
+Your kidney function numbers have improved since spring.,clinical
+He needs a specialist's opinion about the persistent hoarseness.,clinical
+My shoulder clicks painfully whenever I raise my arm.,clinical
+Apply the ointment in a thin layer twice daily.,clinical
+The culture grew bacteria that respond well to the current medication.,clinical
+I haven't had much appetite and I've lost several pounds.,clinical
+Nurse Kim will remove the drain tomorrow afternoon.,clinical
+My heart flutters strangely after I drink coffee.,clinical
+Her X-ray revealed a hairline fracture in the wrist.,clinical
+We're lowering your dose to see if the tremor eases.,clinical
+The wound edges are closing nicely with no sign of pus.,clinical
+I'm itchy all over and my eyes are watering constantly.,clinical
+Please bring a list of all your supplements to the next appointment.,clinical
+The biopsy results should arrive within five working days.,clinical
+I've been short of breath climbing even a single flight of stairs.,clinical
+Your follow-up with the neurologist is set for the fourteenth.,clinical
+I'd like to book a check-up for next week.,scheduling
+Do you have anything open on Thursday morning?,scheduling
+Could we move my visit to a later day?,scheduling
+I need to cancel tomorrow's session because something came up.,scheduling
+Please add me to the standby list in case a space opens.,scheduling
+You'll get a text the day before you're due in.,scheduling
+The earliest opening is three weeks from today.,scheduling
+"Sorry, I can't make my 2 p.m. anymore.",scheduling
+Would an afternoon suit you better?,scheduling
+"A patient pulled out, so ten o'clock is yours if you want it.",scheduling
+My reminder email never arrived.,scheduling
+Can I reserve a spot for my daughter after school?,scheduling
+The dentist is fully booked until the end of the month.,scheduling
+Please arrive fifteen minutes early to complete paperwork.,scheduling
+I'd rather have an early-bird time before work.,scheduling
+Is it possible to swap with someone who's scheduled sooner?,scheduling
+We'll ring you if something earlier turns up.,scheduling
+Could you remind me which day I'm down for?,scheduling
+Your booking will be emailed to you shortly.,scheduling
+There's a fee if you skip without notice.,scheduling
+Can I pick a different clinician for the follow-up?,scheduling
+Let me check the calendar for you.,scheduling
+I'm stuck in traffic and will be late.,scheduling
+Would you prefer a video call or an in-person consultation?,scheduling
+Your referral must be approved before we can lock in a date.,scheduling
+Please give us 24 hours' notice for any changes.,scheduling
+"I'm flying out Friday, so I need something before then.",scheduling
+"We're double-booked at noon, so I'll shift you by half an hour.",scheduling
+Can you put my husband and me back-to-back?,scheduling
+The front desk will phone to verify you're coming.,scheduling
+I'd like a recurring weekly slot for therapy.,scheduling
+Unfortunately the specialist is away on leave that week.,scheduling
+"Reply ""Y"" to confirm or ""N"" to release your place.",scheduling
+How long is the queue for a routine scan?,scheduling
+"I missed the call, so can you try me again after five?",scheduling
+Early mornings are impossible with my shift schedule.,scheduling
+We keep a few same-day openings for urgent concerns.,scheduling
+Please bring your insurance card when you come in.,scheduling
+"My son's vaccine is due next month, so can we line it up?",scheduling
+"I've penciled you in, but it's not final until you give the go-ahead.",scheduling
+Is there a cheaper off-peak option?,scheduling
+The online portal lets you rearrange things yourself.,scheduling
+"I'm number four on the waiting roster, right?",scheduling
+Our lab opens at seven for fasting blood draws.,scheduling
+"Sorry for the short notice, but I'm too unwell to travel in.",scheduling
+We've bumped your procedure to the following Tuesday.,scheduling
+Could you send the details to my caregiver instead?,scheduling
+"Do you accept walk-ins, or is it strictly by reservation?",scheduling
+A nurse will call tomorrow to go over your prep instructions.,scheduling
+Thanks for rebooking so quickly; that's a huge relief.,scheduling
+My credentials expired overnight and now the workstation won't let me in.,it_support
+I can't remember what I typed when I set up my patient portal account.,it_support
+The front desk label maker has been jamming since this morning.,it_support
+Our charting software froze right in the middle of an exam.,it_support
+Could someone reset my sign-in before the first appointment?,it_support
+The waiting room Wi-Fi keeps dropping every few minutes.,it_support
+"Every time I try to e-sign a consent form, the screen just spins.",it_support
+The scanner in billing refuses to talk to the computer.,it_support
+My badge tap isn't unlocking the medication room workstation anymore.,it_support
+A weird red banner says the database connection timed out.,it_support
+I got locked out after three wrong guesses and need an administrator.,it_support
+The lab results screen is blank even though the technician says they're posted.,it_support
+"Nothing prints from the nurses' station, and the queue shows a stuck job.",it_support
+I never received the verification code that was supposed to arrive by text.,it_support
+The internet at our satellite office is crawling today.,it_support
+"Whenever I open a referral, the software crashes back to the desktop.",it_support
+Would you mind walking me through the online check-in form?,it_support
+Toner ran out halfway through printing the discharge instructions.,it_support
+The tablet at the kiosk shows an error about an expired certificate.,it_support
+"Our VPN won't connect from home, so I can't finish my notes remotely.",it_support
+The e-prescribing module keeps rejecting my authentication token.,it_support
+I'm a little confused about how to download my visit summary.,it_support
+"Someone unplugged the router closet switch, and half the exam rooms went offline.",it_support
+The system logged me out in the middle of dictating a note.,it_support
+My monitor flickers whenever I open the scheduling calendar.,it_support
+Can you tell me why the app says my account is temporarily suspended?,it_support
+Fax transmissions to the pharmacy keep failing with a busy signal.,it_support
+"Updates installed overnight, and now my dropdown menus are missing.",it_support
+The shared login on the triage computer stopped working this afternoon.,it_support
+I'm getting a message that the file is too large to upload.,it_support
+Our phone system and the computers all went down at the same time.,it_support
+The wristband printer is spitting out blank labels.,it_support
+I keep getting kicked off the guest network when I walk down the hall.,it_support
+Please remind me how to change my security question.,it_support
+The appointment calendar shows duplicates that nobody created.,it_support
+My laptop says the antivirus license has lapsed.,it_support
+Charts take forever to load whenever the afternoon rush begins.,it_support
+The headset mic isn't picking up my voice during the telehealth visit.,it_support
+"I think a phishing message landed in my inbox, so I didn't click anything.",it_support
+The signature pad stopped registering my pen strokes.,it_support
+Nobody can reach the shared drive since lunchtime.,it_support
+My fingerprint reader suddenly doesn't recognize me.,it_support
+The imaging viewer says it can't find the study I'm looking for.,it_support
+Is there a quicker way to get back into my account than answering all those questions?,it_support
+The video call keeps freezing and my doctor's face looks like a mosaic.,it_support
+"Our backup battery is beeping, and the server rack feels warm.",it_support
+Every new template I save disappears when I reopen the chart.,it_support
+"The copier says it needs service, but it's the only one that handles legal-size paper.",it_support
+"I can see my bill online, but the pay button does nothing.",it_support
+"Please log a ticket, because this glitch has happened three days in a row.",it_support

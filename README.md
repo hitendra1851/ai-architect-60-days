@@ -16,7 +16,7 @@ uv run python -c "from shared.llm_client import ask; print(ask('Say hi'))"
 |----:|-------|--------|---------|---------:|
 | 1 | What really happens when you call an LLM: stateless calls, streaming, TTFT, temperature | [`day-01-first-llm-call/`](day-01-first-llm-call/) | [What Actually Happens When You Call an LLM API](day-01-first-llm-call/article.md) | ~$0.01 |
 | 2 | Tokens and cost: languages, tokenizers, monthly cost per model, context limits | [`day-02-token-cost/`](day-02-token-cost/) | [I Priced the Same Task on 3 Claude Models: a 40x Difference](day-02-token-cost/article.md) | ~$0.00 |
-| 3 | TBD | — | — | — |
+| 3 | Embeddings and similarity: vectors, cosine, clusters, keyword vs semantic search | [`day-03-embeddings/`](day-03-embeddings/) | [Embeddings Explained With 200 Sentences and One Chart](day-03-embeddings/article.md) | ~$0.05 |
 | 4 | TBD | — | — | — |
 | 5 | TBD | — | — | — |
 | 6 | TBD | — | — | — |
