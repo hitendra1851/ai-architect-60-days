@@ -10,6 +10,12 @@ uv sync
 uv run python -c "from shared.llm_client import ask; print(ask('Say hi'))"
 ```
 
+## Weekly builds
+
+| Week | Build | Folder | Stack |
+|----:|-------|--------|-------|
+| 1 | Discharge note → patient checklist three ways (prompt chain, router, orchestrator), scored for accuracy and cost on 10 synthetic notes | [`week-01-build-discharge-checklist/`](week-01-build-discharge-checklist/) | .NET 10, Microsoft Agent Framework |
+
 ## Progress
 
 | Day | Topic | Folder | Article | API cost |

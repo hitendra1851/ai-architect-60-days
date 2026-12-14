@@ -1,0 +1,28 @@
+SYNTHETIC TEST NOTE - FICTIONAL PATIENT - NOT REAL PHI
+Patient: Test Patient 03 (fictional), 59-year-old
+Admitting diagnosis: NSTEMI, status post drug-eluting stent to the LAD via right radial artery
+
+HOSPITAL COURSE:
+Chest pain at rest, troponin elevated. Cardiac catheterization showed 90% LAD stenosis treated with one drug-eluting stent. Uncomplicated course. LDL 162.
+
+DISCHARGE MEDICATIONS:
+- NEW: Ticagrelor 90 mg by mouth twice daily - keeps the stent open; do NOT stop unless your cardiologist tells you to
+- CONTINUE: Aspirin 81 mg by mouth once daily
+- NEW: Atorvastatin 80 mg by mouth at bedtime
+- NEW: Metoprolol tartrate 25 mg by mouth twice daily
+- NEW: Nitroglycerin 0.4 mg under the tongue as needed for chest pain, may repeat every 5 minutes up to 3 doses
+
+FOLLOW-UP:
+- Cardiology clinic in 2 weeks
+- Cardiac rehabilitation referral placed; the rehab program will call to schedule
+
+WOUND CARE:
+- Keep the right wrist dressing dry for 24 hours
+- No lifting more than 5 lb with the right arm for 5 days
+
+ACTIVITY:
+- No driving for 1 week
+
+RETURN TO THE EMERGENCY DEPARTMENT IF:
+- Chest pain not relieved 5 minutes after one nitroglycerin dose - call 911
+- Bleeding or swelling at the wrist site

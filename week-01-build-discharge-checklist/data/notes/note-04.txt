@@ -1,0 +1,30 @@
+SYNTHETIC TEST NOTE - FICTIONAL PATIENT - NOT REAL PHI
+Patient: Test Patient 04 (fictional), 45-year-old
+Procedure: Laparoscopic cholecystectomy for acute cholecystitis
+
+HOSPITAL COURSE:
+Uncomplicated laparoscopic gallbladder removal on hospital day 1. Tolerating diet, pain controlled on oral medicines, passing gas.
+
+DISCHARGE MEDICATIONS:
+- NEW: Acetaminophen 1,000 mg by mouth every 8 hours, scheduled for 5 days
+- NEW: Oxycodone 5 mg by mouth every 6 hours as needed for severe pain, maximum 3 days supply; do not drive while taking
+- NEW: Docusate 100 mg by mouth twice daily while taking oxycodone, to prevent constipation
+
+WOUND CARE:
+- Keep incisions dry for 48 hours, then you may shower; pat dry, no baths or swimming for 2 weeks
+- Skin glue will peel off on its own
+
+ACTIVITY:
+- No lifting more than 10 lb for 2 weeks
+
+FOLLOW-UP:
+- General surgery clinic in 2 weeks
+
+PENDING RESULTS:
+- Gallbladder pathology report pending; surgery clinic will review at follow-up
+
+RETURN TO THE EMERGENCY DEPARTMENT IF:
+- Fever above 101 F (38.3 C)
+- Yellowing of the skin or eyes
+- Worsening belly pain or vomiting
+- Redness, swelling, or pus at an incision

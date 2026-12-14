@@ -1,0 +1,4 @@
+pattern,note,found,total,recall,critical_missed,lines,route,expected_route,gate_retries,calls,input_tokens,output_tokens,cost_usd,model_ms,wall_ms,error
+chain,note-09,11,11,1.000,0,13,,general,0,2,1124,587,0.000000,25,259,""
+router,note-09,11,11,1.000,0,13,cardiac,general,0,2,1016,208,0.000000,0,12,""
+orchestrator,note-09,11,11,1.000,0,13,,general,0,3,1696,242,0.000000,3,22,""

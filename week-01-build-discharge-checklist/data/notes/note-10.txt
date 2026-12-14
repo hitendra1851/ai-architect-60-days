@@ -1,0 +1,6 @@
+SYNTHETIC TEST NOTE - FICTIONAL PATIENT - NOT REAL PHI
+Patient: Test Patient 10 (fictional), 61-year-old
+Admitting diagnosis: Community-acquired pneumonia, right lower lobe
+
+Narrative discharge summary (dictated, unstructured):
+Pt is a 61 y/o admitted w/ fever, productive cough and RLL infiltrate on CXR. Received IV ceftriaxone and azithro x2 days with good response, afebrile >48h, sats 95% RA. Transitioned to PO. Plan at discharge is amoxicillin-clavulanate 875 mg PO BID for 5 more days and doxycycline 100 mg PO BID for 5 days to complete atypical coverage. Pt was on home warfarin 5 mg daily for prior DVT; doxycycline can raise INR so pt needs an INR check in 3 to 4 days at the anticoagulation clinic, continue warfarin same dose meanwhile. Continue incentive spirometer 10x/hr while awake. F/u PCP in 1 week. Repeat chest x-ray in 6 weeks to confirm resolution given smoking hx. Advised to RTC/ED for worsening SOB, fever persisting beyond 3 days on abx, chest pain, or any bleeding.

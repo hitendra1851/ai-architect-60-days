@@ -1,0 +1,28 @@
+SYNTHETIC TEST NOTE - FICTIONAL PATIENT - NOT REAL PHI
+Patient: Test Patient 07 (fictional), 52-year-old
+Admitting diagnosis: Severe hyperglycemia, type 2 diabetes, HbA1c 11.2%
+
+HOSPITAL COURSE:
+Glucose 486 on arrival with dehydration, no ketoacidosis. Treated with IV fluids and insulin. Started on basal insulin. Seen by diabetes educator; patient demonstrated insulin pen technique.
+
+DISCHARGE MEDICATIONS:
+- NEW: Insulin glargine 18 units injected under the skin at bedtime
+- CONTINUE: Metformin 1,000 mg by mouth twice daily with meals
+- NEW: Glucose meter and test strips
+
+SELF-MONITORING:
+- Check blood sugar before each meal and at bedtime; write the numbers in a log and bring it to every visit
+- If sugar is below 70: take 15 grams of fast sugar (4 oz juice), recheck in 15 minutes, repeat if still below 70
+
+FOLLOW-UP:
+- Primary care in 1 week with your sugar log
+- Endocrinology in 4 weeks
+- Diabetes education class; clinic will call to schedule
+
+DIET:
+- Carbohydrate-consistent diet; avoid sugary drinks
+
+RETURN TO THE EMERGENCY DEPARTMENT IF:
+- Blood sugar below 70 that does not come up after treatment, or passing out
+- Blood sugar above 300 two times in a row
+- Vomiting and unable to keep fluids down

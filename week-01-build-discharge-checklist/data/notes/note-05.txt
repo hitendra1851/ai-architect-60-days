@@ -1,0 +1,34 @@
+SYNTHETIC TEST NOTE - FICTIONAL PATIENT - NOT REAL PHI
+Patient: Test Patient 05 (fictional), 71-year-old
+Procedure: Right total hip arthroplasty (posterior approach) for osteoarthritis
+
+HOSPITAL COURSE:
+Surgery uncomplicated. Worked with physical therapy, walking 150 feet with a walker. Hemoglobin stable at 10.9.
+
+DISCHARGE MEDICATIONS:
+- NEW: Enoxaparin 40 mg injection under the skin once daily for 4 weeks - prevents blood clots
+- NEW: Oxycodone 5 mg by mouth every 4 hours as needed for pain
+- NEW: Acetaminophen 650 mg by mouth every 6 hours
+- NEW: Senna 8.6 mg by mouth at bedtime while taking oxycodone
+- CONTINUE: Amlodipine 5 mg by mouth once daily
+
+HIP PRECAUTIONS (for 6 weeks):
+- Do not bend the hip past 90 degrees
+- Do not cross your legs
+- Do not turn the operated leg inward
+
+ACTIVITY:
+- Walk with a walker at all times
+- Home health physical therapy 3 times per week; agency will call
+
+WOUND CARE:
+- Keep the dressing clean and dry; may shower with the waterproof dressing on
+
+FOLLOW-UP:
+- Orthopedics clinic in 2 weeks for staple removal
+
+RETURN TO THE EMERGENCY DEPARTMENT IF:
+- Calf pain or swelling
+- Chest pain or sudden shortness of breath
+- Drainage, redness, or opening of the wound
+- Fever above 101 F

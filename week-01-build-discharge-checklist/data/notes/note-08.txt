@@ -1,0 +1,25 @@
+SYNTHETIC TEST NOTE - FICTIONAL PATIENT - NOT REAL PHI
+Patient: Test Patient 08 (fictional), 39-year-old
+Admitting diagnosis: Cellulitis of the left lower leg
+
+HOSPITAL COURSE:
+Red, warm, swollen left shin for 3 days with fever. Treated with IV cefazolin, redness receding from the pen-marked border. Afebrile for 36 hours. Blood cultures no growth at 48 hours.
+
+DISCHARGE MEDICATIONS:
+- NEW: Cephalexin 500 mg by mouth four times daily for 7 more days - take all of it even if the leg looks better
+- CONTINUE: Ibuprofen 400 mg by mouth every 8 hours as needed for pain, with food
+
+LEG CARE:
+- Keep the leg raised above the level of the heart when sitting or lying down
+- The red area is outlined with pen; check it daily
+
+FOLLOW-UP:
+- Primary care in 3 to 5 days for a leg check
+
+PENDING RESULTS:
+- Final blood culture results pending; primary care will review
+
+RETURN TO THE EMERGENCY DEPARTMENT IF:
+- Redness spreads past the pen line
+- Fever above 101 F or chills
+- Red streaks going up the leg

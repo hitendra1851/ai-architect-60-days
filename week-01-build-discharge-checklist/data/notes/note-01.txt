@@ -1,0 +1,30 @@
+SYNTHETIC TEST NOTE - FICTIONAL PATIENT - NOT REAL PHI
+Patient: Test Patient 01 (fictional), 68-year-old
+Admitting diagnosis: Acute on chronic heart failure (HFrEF, EF 30%)
+
+HOSPITAL COURSE:
+Admitted with 4 days of leg swelling and shortness of breath. Diuresed with IV furosemide, net negative 4.2 L. Weight on admission 92.0 kg, discharge weight 87.8 kg. Creatinine stable. Ibuprofen use at home for knee pain likely contributed.
+
+DISCHARGE MEDICATIONS:
+- CHANGED: Furosemide 40 mg by mouth twice daily (was 40 mg once daily)
+- NEW: Spironolactone 25 mg by mouth once daily
+- CONTINUE: Metoprolol succinate 50 mg by mouth once daily
+- CONTINUE: Lisinopril 10 mg by mouth once daily
+- STOP: Ibuprofen (Advil, Motrin) - can worsen heart failure and kidneys; use acetaminophen for knee pain instead
+
+FOLLOW-UP:
+- Cardiology clinic in 1 week
+- Basic metabolic panel (potassium and kidney function) blood test in 3 to 5 days
+
+SELF-MONITORING:
+- Weigh yourself every morning after urinating, before breakfast. Call the heart failure clinic if weight goes up more than 2 lb in a day or 5 lb in a week.
+
+DIET AND ACTIVITY:
+- Low-salt diet, under 2,000 mg sodium per day
+- Limit fluids to 1.5 liters per day
+- Walk daily as tolerated
+
+RETURN TO THE EMERGENCY DEPARTMENT IF:
+- Shortness of breath at rest or when lying flat
+- Chest pain
+- Fainting

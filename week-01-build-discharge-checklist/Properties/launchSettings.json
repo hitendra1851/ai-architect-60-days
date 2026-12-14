@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json.schemastore.org/launchsettings.json",
+  "profiles": {
+    "Debug args in Program.cs": {
+      "commandName": "Project",
+      "commandLineArgs": ""
+    },
+    "Mock - chain": {
+      "commandName": "Project",
+      "commandLineArgs": "--provider mock --patterns chain --notes note-09 --out results-debug"
+    },
+    "Mock - router": {
+      "commandName": "Project",
+      "commandLineArgs": "--provider mock --patterns router --notes note-09 --out results-debug"
+    },
+    "Mock - orchestrator": {
+      "commandName": "Project",
+      "commandLineArgs": "--provider mock --patterns orchestrator --notes note-09 --out results-debug"
+    },
+    "Mock - all three": {
+      "commandName": "Project",
+      "commandLineArgs": "--provider mock --notes note-09 --out results-debug"
+    },
+    "Anthropic - chain": {
+      "commandName": "Project",
+      "commandLineArgs": "--provider anthropic --model claude-sonnet-5-5 --patterns chain --notes note-09 --out results-debug"
+    },
+    "Anthropic - router": {
+      "commandName": "Project",
+      "commandLineArgs": "--provider anthropic --model claude-sonnet-5-5 --small-model claude-haiku-5-5 --patterns router --notes note-09 --out results-debug"
+    },
+    "Anthropic - orchestrator": {
+      "commandName": "Project",
+      "commandLineArgs": "--provider anthropic --model claude-sonnet-5-5 --small-model claude-haiku-5-5 --patterns orchestrator --notes note-09 --out results-debug"
+    },
+    "Anthropic - all three": {
+      "commandName": "Project",
+      "commandLineArgs": "--provider anthropic --model claude-sonnet-5-5 --notes note-09 --out results-debug"
+    }
+  }
+}

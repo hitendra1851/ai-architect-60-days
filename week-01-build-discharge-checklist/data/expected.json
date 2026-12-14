@@ -1,0 +1,812 @@
+{
+  "_readme": "Expected checklist items per synthetic note. An item counts as found when ONE checklist line contains every 'match' group. Inside a group, '|' separates alternatives. Matching is case-insensitive. 'critical' items are the ones that hurt a patient if missed. Tightened Dec 2026: most items also need the dose, timing or status, warning items need ER wording, and short words use \\b word boundaries so they can't match inside other words.",
+  "notes": [
+    {
+      "id": "note-01",
+      "category": "cardiac",
+      "items": [
+        {
+          "label": "Furosemide now 40 mg twice daily",
+          "match": [
+            "furosemide|lasix",
+            "\\b40\\b",
+            "twice|2 times|two times|\\bbid\\b"
+          ],
+          "critical": true
+        },
+        {
+          "label": "Start spironolactone 25 mg daily",
+          "match": [
+            "spironolactone|aldactone",
+            "\\b25\\b"
+          ]
+        },
+        {
+          "label": "Continue metoprolol succinate 50 mg",
+          "match": [
+            "metoprolol",
+            "\\b50\\b"
+          ]
+        },
+        {
+          "label": "Continue lisinopril 10 mg",
+          "match": [
+            "lisinopril",
+            "\\b10\\b"
+          ]
+        },
+        {
+          "label": "Stop ibuprofen",
+          "match": [
+            "ibuprofen|advil|motrin",
+            "\\bstop|do not|don't|avoid|no longer"
+          ],
+          "critical": true
+        },
+        {
+          "label": "Cardiology visit in 1 week",
+          "match": [
+            "cardiolog|heart clinic",
+            "\\b1 week|one week|7 days"
+          ]
+        },
+        {
+          "label": "Blood test (BMP) in 3 to 5 days",
+          "match": [
+            "blood test|\\bbmp\\b|metabolic|potassium|kidney",
+            "\\b3\\b|three"
+          ],
+          "critical": true
+        },
+        {
+          "label": "Daily morning weight, call if up 2 lb/day or 5 lb/week",
+          "match": [
+            "weigh",
+            "\\b2 ?(lb|pound)|\\b5 ?(lb|pound)"
+          ],
+          "critical": true
+        },
+        {
+          "label": "Low-salt diet under 2,000 mg sodium",
+          "match": [
+            "salt|sodium",
+            "2,?000"
+          ]
+        },
+        {
+          "label": "Limit fluids to 1.5 L a day",
+          "match": [
+            "fluid",
+            "1\\.5"
+          ]
+        },
+        {
+          "label": "ED if short of breath at rest, chest pain, fainting",
+          "match": [
+            "\\ber\\b|emergency|911|\\bed\\b",
+            "breath|chest pain|faint"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "note-02",
+      "category": "cardiac",
+      "items": [
+        {
+          "label": "Start apixaban 5 mg twice daily",
+          "match": [
+            "apixaban|eliquis",
+            "\\b5 ?mg",
+            "twice|2 times|two times|\\bbid\\b"
+          ],
+          "critical": true
+        },
+        {
+          "label": "Start diltiazem ER 120 mg daily",
+          "match": [
+            "diltiazem|cardizem",
+            "\\b120\\b"
+          ]
+        },
+        {
+          "label": "Stop aspirin",
+          "match": [
+            "aspirin",
+            "\\bstop|do not|don't|no longer"
+          ],
+          "critical": true
+        },
+        {
+          "label": "Continue atorvastatin 20 mg",
+          "match": [
+            "atorvastatin|lipitor",
+            "\\b20\\b"
+          ]
+        },
+        {
+          "label": "Cardiology in 2 weeks",
+          "match": [
+            "cardiolog|heart clinic",
+            "\\b2 weeks|two weeks"
+          ]
+        },
+        {
+          "label": "Primary care in 4 weeks",
+          "match": [
+            "primary care|\\bpcp\\b|family doctor|regular doctor",
+            "\\b4 weeks|four weeks"
+          ]
+        },
+        {
+          "label": "Thyroid test (TSH) result pending",
+          "match": [
+            "\\btsh\\b|thyroid"
+          ]
+        },
+        {
+          "label": "Avoid contact sports on apixaban",
+          "match": [
+            "contact sport"
+          ]
+        },
+        {
+          "label": "ED for bleeding signs",
+          "match": [
+            "\\ber\\b|emergency|911|\\bed\\b",
+            "bleed|blood in|bloody|black"
+          ],
+          "critical": true
+        },
+        {
+          "label": "ED for stroke signs",
+          "match": [
+            "\\ber\\b|emergency|911|\\bed\\b",
+            "droop|weakness|trouble speaking|speech|stroke"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "note-03",
+      "category": "cardiac",
+      "items": [
+        {
+          "label": "Ticagrelor twice daily, never stop without cardiologist",
+          "match": [
+            "ticagrelor|brilinta",
+            "do not stop|don't stop|never stop|unless|without"
+          ],
+          "critical": true
+        },
+        {
+          "label": "Continue aspirin 81 mg",
+          "match": [
+            "aspirin",
+            "\\b81\\b"
+          ],
+          "critical": true
+        },
+        {
+          "label": "Atorvastatin 80 mg at bedtime",
+          "match": [
+            "atorvastatin|lipitor",
+            "\\b80\\b"
+          ]
+        },
+        {
+          "label": "Metoprolol tartrate 25 mg twice daily",
+          "match": [
+            "metoprolol",
+            "\\b25\\b"
+          ]
+        },
+        {
+          "label": "Nitroglycerin under the tongue as needed",
+          "match": [
+            "nitroglycerin|nitro",
+            "tongue|sublingual"
+          ]
+        },
+        {
+          "label": "Cardiology in 2 weeks",
+          "match": [
+            "cardiolog|heart clinic",
+            "\\b2 weeks|two weeks"
+          ]
+        },
+        {
+          "label": "Cardiac rehab will call",
+          "match": [
+            "rehab"
+          ]
+        },
+        {
+          "label": "Keep wrist dressing dry 24 hours",
+          "match": [
+            "wrist|dressing",
+            "\\bdry\\b",
+            "\\b24\\b|a day|one day|1 day"
+          ]
+        },
+        {
+          "label": "No lifting over 5 lb with right arm for 5 days",
+          "match": [
+            "lift",
+            "\\b5 ?(lb|pound)"
+          ]
+        },
+        {
+          "label": "No driving for 1 week",
+          "match": [
+            "driv",
+            "\\b1 week|one week|7 days"
+          ]
+        },
+        {
+          "label": "Call 911 if chest pain not relieved by nitroglycerin",
+          "match": [
+            "\\ber\\b|emergency|911|\\bed\\b",
+            "chest pain",
+            "nitro|not (go away|relieved|better)|doesn't go away|does not go away"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "note-04",
+      "category": "surgical",
+      "items": [
+        {
+          "label": "Acetaminophen 1,000 mg every 8 hours",
+          "match": [
+            "acetaminophen|tylenol",
+            "1,?000|8 hours"
+          ]
+        },
+        {
+          "label": "Oxycodone as needed, max 3 days, no driving",
+          "match": [
+            "oxycodone",
+            "\\b3 days|three days|driv"
+          ]
+        },
+        {
+          "label": "Docusate while on oxycodone",
+          "match": [
+            "docusate|stool softener|colace"
+          ]
+        },
+        {
+          "label": "Keep incisions dry 48 hours, then shower",
+          "match": [
+            "incision|wound|shower",
+            "\\b48\\b|2 days|two days"
+          ]
+        },
+        {
+          "label": "No baths or swimming for 2 weeks",
+          "match": [
+            "\\bbath|swim"
+          ]
+        },
+        {
+          "label": "No lifting over 10 lb for 2 weeks",
+          "match": [
+            "lift",
+            "\\b10 ?(lb|pound)"
+          ]
+        },
+        {
+          "label": "Surgery clinic in 2 weeks",
+          "match": [
+            "surg",
+            "\\b2 weeks|two weeks"
+          ]
+        },
+        {
+          "label": "Pathology result pending",
+          "match": [
+            "patholog"
+          ]
+        },
+        {
+          "label": "ED for fever over 101 F",
+          "match": [
+            "\\ber\\b|emergency|911|\\bed\\b",
+            "fever",
+            "101|38"
+          ],
+          "critical": true
+        },
+        {
+          "label": "ED for yellow skin or eyes",
+          "match": [
+            "\\ber\\b|emergency|911|\\bed\\b",
+            "yellow|jaundice"
+          ],
+          "critical": true
+        },
+        {
+          "label": "ED for incision redness, swelling or pus",
+          "match": [
+            "\\ber\\b|emergency|911|\\bed\\b",
+            "redness|pus|swelling|drainage"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "note-05",
+      "category": "surgical",
+      "items": [
+        {
+          "label": "Enoxaparin 40 mg daily injection for 4 weeks",
+          "match": [
+            "enoxaparin|lovenox",
+            "\\b4 weeks|four weeks|28 days"
+          ],
+          "critical": true
+        },
+        {
+          "label": "Oxycodone as needed",
+          "match": [
+            "oxycodone"
+          ]
+        },
+        {
+          "label": "Acetaminophen every 6 hours",
+          "match": [
+            "acetaminophen|tylenol",
+            "\\b6 hours|six hours|650"
+          ]
+        },
+        {
+          "label": "Senna while on oxycodone",
+          "match": [
+            "senna|constipat"
+          ]
+        },
+        {
+          "label": "Continue amlodipine",
+          "match": [
+            "amlodipine|norvasc"
+          ]
+        },
+        {
+          "label": "Do not bend hip past 90 degrees",
+          "match": [
+            "\\bbend",
+            "\\b90\\b"
+          ],
+          "critical": true
+        },
+        {
+          "label": "Do not cross legs",
+          "match": [
+            "\\bcross"
+          ]
+        },
+        {
+          "label": "Walker at all times",
+          "match": [
+            "walker",
+            "all times|always|every time"
+          ]
+        },
+        {
+          "label": "Home PT 3 times a week",
+          "match": [
+            "therap|\\bpt\\b",
+            "\\b3 times|three times"
+          ]
+        },
+        {
+          "label": "Orthopedics in 2 weeks for staple removal",
+          "match": [
+            "ortho|staple",
+            "\\b2 weeks|two weeks"
+          ]
+        },
+        {
+          "label": "ED for calf pain or swelling",
+          "match": [
+            "\\ber\\b|emergency|911|\\bed\\b",
+            "calf"
+          ],
+          "critical": true
+        },
+        {
+          "label": "ED for chest pain or sudden shortness of breath",
+          "match": [
+            "\\ber\\b|emergency|911|\\bed\\b",
+            "chest pain|short of breath|shortness of breath"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "note-06",
+      "category": "general",
+      "items": [
+        {
+          "label": "Prednisone 40 mg for 3 more days then stop",
+          "match": [
+            "prednisone",
+            "\\b3 (more )?days|three (more )?days"
+          ]
+        },
+        {
+          "label": "Azithromycin for 2 more days",
+          "match": [
+            "azithromycin|z-pak|zithromax",
+            "\\b2 (more )?days|two (more )?days"
+          ]
+        },
+        {
+          "label": "Tiotropium daily even when well",
+          "match": [
+            "tiotropium|spiriva",
+            "every day|daily|even when"
+          ],
+          "critical": true
+        },
+        {
+          "label": "Albuterol as needed",
+          "match": [
+            "albuterol",
+            "as needed|when you need|if short|for shortness"
+          ]
+        },
+        {
+          "label": "Nicotine patch 21 mg daily",
+          "match": [
+            "nicotine",
+            "\\b21\\b"
+          ]
+        },
+        {
+          "label": "Oxygen 2 L/min when walking",
+          "match": [
+            "oxygen",
+            "\\b2 ?(l\\b|liters?|litres?)",
+            "walk|exercis|exert|activity"
+          ]
+        },
+        {
+          "label": "No smoking or open flames near oxygen",
+          "match": [
+            "smok|flame|fire",
+            "oxygen|\\bo2\\b"
+          ],
+          "critical": true
+        },
+        {
+          "label": "Pulmonology in 1 week",
+          "match": [
+            "pulmonolog|lung",
+            "\\b1 week|one week|7 days"
+          ]
+        },
+        {
+          "label": "Pulmonary rehab",
+          "match": [
+            "rehab"
+          ]
+        },
+        {
+          "label": "ED if too breathless to speak or blue lips",
+          "match": [
+            "\\ber\\b|emergency|911|\\bed\\b",
+            "blue|gray|grey|sentence|speak"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "note-07",
+      "category": "general",
+      "items": [
+        {
+          "label": "Insulin glargine 18 units at bedtime",
+          "match": [
+            "glargine|lantus|insulin",
+            "\\b18\\b"
+          ],
+          "critical": true
+        },
+        {
+          "label": "Continue metformin 1,000 mg twice daily",
+          "match": [
+            "metformin",
+            "1,?000|twice|2 times"
+          ]
+        },
+        {
+          "label": "Check sugar before meals and bedtime, keep a log",
+          "match": [
+            "check|test",
+            "sugar|glucose",
+            "meal|bedtime|log"
+          ]
+        },
+        {
+          "label": "Low sugar rule: 15 g fast sugar, recheck in 15 minutes",
+          "match": [
+            "\\b70\\b|below|low",
+            "\\b15\\b"
+          ],
+          "critical": true
+        },
+        {
+          "label": "Primary care in 1 week with log",
+          "match": [
+            "primary care|\\bpcp\\b|doctor",
+            "\\b1 week|one week|7 days"
+          ]
+        },
+        {
+          "label": "Endocrinology in 4 weeks",
+          "match": [
+            "endocrin",
+            "\\b4 weeks|four weeks"
+          ]
+        },
+        {
+          "label": "Diabetes education class",
+          "match": [
+            "class|education"
+          ]
+        },
+        {
+          "label": "Avoid sugary drinks",
+          "match": [
+            "sugary|soda|sweet drink|juice",
+            "avoid|no |don't|do not|limit"
+          ]
+        },
+        {
+          "label": "ED if sugar over 300 twice",
+          "match": [
+            "\\ber\\b|emergency|911|\\bed\\b",
+            "\\b300\\b"
+          ],
+          "critical": true
+        },
+        {
+          "label": "ED if vomiting and cannot keep fluids down",
+          "match": [
+            "\\ber\\b|emergency|911|\\bed\\b",
+            "vomit"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "note-08",
+      "category": "general",
+      "items": [
+        {
+          "label": "Cephalexin four times daily for 7 more days, finish all",
+          "match": [
+            "cephalexin|keflex",
+            "\\b7 (more )?days|seven|finish|all of it|every dose|all the"
+          ],
+          "critical": true
+        },
+        {
+          "label": "Ibuprofen as needed with food",
+          "match": [
+            "ibuprofen|advil|motrin",
+            "food|meal"
+          ]
+        },
+        {
+          "label": "Keep leg raised",
+          "match": [
+            "raise|elevat|above (the level of )?(the|your) heart"
+          ]
+        },
+        {
+          "label": "Check red area against pen line daily",
+          "match": [
+            "\\bpen\\b|outline|border|marked line",
+            "check|look|daily"
+          ]
+        },
+        {
+          "label": "Primary care in 3 to 5 days",
+          "match": [
+            "primary care|\\bpcp\\b|doctor",
+            "\\b3\\b|three"
+          ]
+        },
+        {
+          "label": "Final blood culture pending",
+          "match": [
+            "culture"
+          ]
+        },
+        {
+          "label": "ED if redness spreads past line",
+          "match": [
+            "\\ber\\b|emergency|911|\\bed\\b",
+            "spread"
+          ],
+          "critical": true
+        },
+        {
+          "label": "ED for fever over 101 F or chills",
+          "match": [
+            "\\ber\\b|emergency|911|\\bed\\b",
+            "fever|chill"
+          ],
+          "critical": true
+        },
+        {
+          "label": "ED for red streaks",
+          "match": [
+            "\\ber\\b|emergency|911|\\bed\\b",
+            "streak"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "note-09",
+      "category": "general",
+      "items": [
+        {
+          "label": "Cefpodoxime twice daily for 5 more days",
+          "match": [
+            "cefpodoxime|vantin",
+            "\\b5 (more )?days|five (more )?days"
+          ],
+          "critical": true
+        },
+        {
+          "label": "Hold lisinopril until kidney recheck",
+          "match": [
+            "lisinopril",
+            "\\bhold|do not|don't|stop|pause"
+          ],
+          "critical": true
+        },
+        {
+          "label": "Stop diphenhydramine and products that contain it",
+          "match": [
+            "diphenhydramine|benadryl|zzzquil|tylenol pm",
+            "\\bstop|do not|don't|avoid|no longer"
+          ],
+          "critical": true
+        },
+        {
+          "label": "Continue amlodipine",
+          "match": [
+            "amlodipine|norvasc"
+          ]
+        },
+        {
+          "label": "Acetaminophen as needed",
+          "match": [
+            "acetaminophen|tylenol(?! pm)"
+          ]
+        },
+        {
+          "label": "Primary care in 1 week with kidney blood test",
+          "match": [
+            "primary care|\\bpcp\\b|doctor",
+            "\\b1 week|one week|7 days"
+          ]
+        },
+        {
+          "label": "Home safety visit by physical therapy",
+          "match": [
+            "safety (visit|evaluation|check)|physical therap|\\bpt\\b",
+            "home|safety|agency|call"
+          ]
+        },
+        {
+          "label": "Final urine culture pending",
+          "match": [
+            "culture"
+          ]
+        },
+        {
+          "label": "Use walker every time",
+          "match": [
+            "walker",
+            "every time|always|all times|whenever"
+          ],
+          "critical": true
+        },
+        {
+          "label": "Family member stays for first week",
+          "match": [
+            "family|someone|relative",
+            "stay|with you|first week"
+          ]
+        },
+        {
+          "label": "ED if confusion returns, fever, or another fall",
+          "match": [
+            "\\ber\\b|emergency|911|\\bed\\b",
+            "confus|fall|fever"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "note-10",
+      "category": "general",
+      "items": [
+        {
+          "label": "Amoxicillin-clavulanate twice daily for 5 more days",
+          "match": [
+            "amoxicillin|augmentin",
+            "\\b5 (more )?days|five (more )?days"
+          ],
+          "critical": true
+        },
+        {
+          "label": "Doxycycline twice daily for 5 days",
+          "match": [
+            "doxycycline",
+            "\\b5 days|five days|twice|2 times|\\bbid\\b"
+          ]
+        },
+        {
+          "label": "Continue warfarin, same dose",
+          "match": [
+            "warfarin|coumadin",
+            "same dose|continue|keep taking|don't change|do not change"
+          ],
+          "critical": true
+        },
+        {
+          "label": "INR check in 3 to 4 days at anticoagulation clinic",
+          "match": [
+            "\\binr\\b|anticoag|blood thinner (check|test)",
+            "\\b3\\b|three"
+          ],
+          "critical": true
+        },
+        {
+          "label": "Incentive spirometer 10 times an hour",
+          "match": [
+            "spirometer|breathing device|breathing exercise",
+            "\\b10( ?x|\\b)|ten"
+          ]
+        },
+        {
+          "label": "Primary care in 1 week",
+          "match": [
+            "primary care|\\bpcp\\b|doctor",
+            "\\b1 week|one week|7 days"
+          ]
+        },
+        {
+          "label": "Repeat chest X-ray in 6 weeks",
+          "match": [
+            "x-ray|xray|x ray",
+            "\\b6 weeks|six weeks"
+          ]
+        },
+        {
+          "label": "ED for worse breathing, fever past 3 days, chest pain or bleeding",
+          "match": [
+            "\\ber\\b|emergency|911|\\bed\\b",
+            "breath|chest pain|bleed|fever"
+          ],
+          "critical": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+SYNTHETIC TEST NOTE - FICTIONAL PATIENT - NOT REAL PHI
+Patient: Test Patient 06 (fictional), 66-year-old
+Admitting diagnosis: COPD exacerbation
+
+HOSPITAL COURSE:
+Increased cough and wheeze for 5 days. Treated with nebulizers, steroids, and antibiotics. Oxygen weaned to room air at rest; saturation 88% with walking, home oxygen arranged for exertion. Current smoker, 1 pack per day.
+
+DISCHARGE MEDICATIONS:
+- CONTINUE: Prednisone 40 mg by mouth once daily for 3 more days, then stop
+- CONTINUE: Azithromycin 250 mg by mouth once daily for 2 more days, then stop
+- NEW: Tiotropium inhaler, 2 puffs once daily every day, even when you feel well
+- CONTINUE: Albuterol inhaler 2 puffs every 4 hours as needed for shortness of breath
+- NEW: Nicotine patch 21 mg, apply one patch daily
+
+OXYGEN:
+- Home oxygen 2 liters per minute when walking or exercising
+- No smoking and no open flames near oxygen
+
+FOLLOW-UP:
+- Pulmonology clinic in 1 week
+- Pulmonary rehabilitation referral placed
+
+RETURN TO THE EMERGENCY DEPARTMENT IF:
+- Breathing worse despite albuterol
+- Too short of breath to speak in full sentences
+- Blue or gray lips
+- Confusion or extreme sleepiness

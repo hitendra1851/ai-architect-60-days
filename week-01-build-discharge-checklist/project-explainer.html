@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Discharge checklist: one task, three shapes</title>
+<meta name="claude:search" content="An illustrated explainer of a .NET project that turns synthetic hospital discharge notes into patient checklists using three agent workflow patterns: prompt chain, router and orchestrator-workers. It shows architecture diagrams, how scoring works, and charts comparing recall, tokens and time. Looks like a medicine box: white, emerald and pale pink blocks with bold grotesque type.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#04140d);--ink:light-dark(#0a0a0a,#eef6f1);--mute:light-dark(#4a4a4a,#a9bdb2);
+--em:#00a86b;--emd:light-dark(#007a4d,#3fd69a);--pink:light-dark(#ffd6e0,#3a1825);--pinkink:light-dark(#0a0a0a,#ffd6e0);
+--line:light-dark(#0a0a0a,#cfe3d8);--soft:light-dark(#f2f7f4,#0b2118);--box:light-dark(#ffffff,#071a12)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere;font-family:ui-monospace,Consolas,monospace;font-size:.92em}
+html{scroll-padding-top:72px}
+h1,h2,h3{line-height:1.05;margin:0 0 .5em;font-weight:800}
+h1{font-size:clamp(34px,5.4vw,52px)}h2{font-size:clamp(26px,3.6vw,38px)}h3{font-size:20px;line-height:1.2}
+p{max-width:70ch;margin:0 0 1em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+section{padding:64px 0;border-top:3px solid var(--line)}
+.lede{font-size:18px;color:var(--mute)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:3px solid var(--line)}
+nav .scroll{display:flex;gap:4px;padding:8px 0}
+nav a{color:var(--ink);text-decoration:none;font-weight:600;padding:10px 12px;border-radius:6px;white-space:nowrap}
+nav a:hover,nav a:focus-visible{background:var(--em);color:#fff;outline:none}
+@media(max-width:900px){nav{position:static}}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);border-bottom:3px solid var(--line)}
+.hero .txt{padding:48px clamp(16px,4vw,40px);background:var(--em);color:#fff}
+.hero .txt p{color:#fff}
+.hero .pic{background:var(--pink);color:var(--pinkink);padding:24px;display:flex;align-items:center}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:28px;border-top:2px solid #fff}
+.kpis div{padding:12px 8px 0 0}
+.kpis b{display:block;font-size:30px;line-height:1.1}
+.kpis span{font-size:14px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+figure{margin:0}
+svg{max-width:100%;height:auto;display:block}
+figcaption{font-size:14px;color:var(--mute);margin-top:10px;max-width:80ch}
+.pic figcaption{color:inherit}
+svg text{font-family:"Schibsted Grotesk",system-ui,sans-serif;fill:currentColor}
+/* generic blocks */
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;align-items:start}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media(max-width:860px){.grid2,.grid3{grid-template-columns:minmax(0,1fr)}}
+.card{border:2px solid var(--line);padding:20px;background:var(--box)}
+.card.pink{background:var(--pink);color:var(--pinkink);border-color:var(--pinkink)}
+.card.em{background:var(--em);color:#fff;border-color:var(--em)}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 8px;border:1.5px solid currentColor;border-radius:99px;margin:0 4px 4px 0}
+.pattern{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:32px;padding:36px 0;border-top:2px dashed var(--line)}
+.pattern:first-of-type{border-top:0}
+@media(max-width:960px){.pattern{grid-template-columns:minmax(0,1fr)}}
+.big{font-size:44px;font-weight:800;line-height:1;color:var(--emd)}
+ul.tight{padding-left:20px;margin:0 0 1em}ul.tight li{margin-bottom:6px}
+/* stack */
+.stack-d{display:grid;gap:0;border:2px solid var(--line)}
+.stack-d>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:16px;padding:14px 18px;border-top:2px solid var(--line)}
+.stack-d>div:first-child{border-top:0}
+.stack-d>div:nth-child(odd){background:var(--soft)}
+.stack-d>div.hl{background:var(--em);color:#fff}
+.stack-d b{font-size:17px}.stack-d small{display:block;font-size:14px;opacity:.85}
+@media(max-width:600px){.stack-d>div{grid-template-columns:minmax(0,1fr)}}
+/* notes */
+.notes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+@media(max-width:900px){.notes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.note{border:2px solid var(--line);padding:12px;font-size:14px;background:var(--box)}
+.note b{display:block;font-size:16px}
+.note .cat{display:inline-block;margin:6px 0;font-weight:600;font-size:13px;padding:1px 8px;border-radius:99px;color:#fff}
+.c-cardiac{background:#c2185b}.c-surgical{background:#1f5fbf}.c-general{background:#007a4d}
+/* scoring */
+.chip{display:inline-block;font-family:ui-monospace,Consolas,monospace;font-size:13px;padding:4px 8px;border:2px solid var(--line);margin:3px 4px 3px 0;background:var(--box);color:var(--ink)}
+.line{font-size:17px;padding:14px;border:2px solid var(--line);background:var(--box);color:var(--ink)}
+mark{background:var(--em);color:#fff;padding:0 3px}
+/* bars */
+.metric{margin-bottom:28px}
+.metric h3{margin-bottom:10px}
+.row{display:grid;grid-template-columns:110px minmax(0,1fr) 84px;gap:10px;align-items:center;margin:6px 0;font-size:15px}
+.bar{height:26px;background:var(--soft);border:1.5px solid var(--line)}
+.bar i{display:block;height:100%}
+.row .v{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.p-chain{background:#00a86b}.p-router{background:#f08aa6}.p-orchestrator{background:#0a0a0a}
+:root[data-theme=dark] .p-orchestrator{background:#e8f3ec}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .p-orchestrator{background:#e8f3ec}}
+.keyrow{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;margin-bottom:12px}
+.keyrow span::before{content:"";display:inline-block;width:14px;height:14px;margin-right:6px;vertical-align:-2px}
+.k-chain::before{background:#00a86b}.k-router::before{background:#f08aa6}.k-orchestrator::before{background:#0a0a0a;border:1px solid var(--line)}
+.nrow{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;align-items:center;margin:8px 0;font-size:14px}
+.nbars{display:grid;gap:2px}
+.nbars i{display:block;height:9px}
+.axis{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;font-size:13px;color:var(--mute)}
+.axis div{display:flex;justify-content:space-between}
+/* compare table */
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:2px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+th{font-weight:800}
+.win{color:var(--emd);font-weight:800}
+/* example */
+.doc{font-family:ui-monospace,Consolas,monospace;font-size:13px;white-space:pre-wrap;line-height:1.5;padding:16px;border:2px solid var(--line);background:var(--soft);max-height:520px;overflow:auto;margin:0}
+.ck{list-style:none;padding:0;margin:0;border:2px solid var(--line);background:var(--box)}
+.ck li{padding:9px 12px 9px 40px;border-top:1px solid var(--soft);position:relative;font-size:15px}
+.ck li::before{content:"";position:absolute;left:12px;top:12px;width:16px;height:16px;border:2px solid var(--line)}
+.ck li.stop{background:var(--pink);color:var(--pinkink);font-weight:600}
+.ck li.dup{outline:2px dashed #c2185b;outline-offset:-4px}
+/* code */
+.cmd{position:relative;margin-bottom:16px}
+.cmd pre{margin:0;padding:16px;padding-right:90px;background:#04140d;color:#d8f5e6;font-size:14px;border:2px solid var(--line)}
+.cmd button{position:absolute;top:8px;right:8px;min-height:36px;padding:6px 14px;font:600 14px "Schibsted Grotesk",sans-serif;background:var(--em);color:#fff;border:0;cursor:pointer}
+.cmd button:focus-visible{outline:3px solid #ffd6e0}
+.files{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border:2px solid var(--line)}
+.files div{padding:12px 16px;border-bottom:1px solid var(--soft);border-right:1px solid var(--soft)}
+.files code{font-weight:600;color:var(--emd)}
+@media(max-width:700px){.files{grid-template-columns:minmax(0,1fr)}}
+.watch{counter-reset:w;list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.watch li{border:2px solid var(--line);padding:16px;background:var(--box)}
+.watch li b{display:block;margin-bottom:4px}
+@media(max-width:700px){.watch{grid-template-columns:minmax(0,1fr)}}
+footer{background:var(--em);color:#fff;padding:32px 0;font-size:14px}
+@media(prefers-reduced-motion:no-preference){nav a{transition:background .15s}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="hero">
+  <div class="txt">
+    <h1>One discharge note, three agent shapes</h1>
+    <p>This project turns a hospital discharge note into a plain-language patient checklist three different ways with Microsoft Agent Framework (.NET 10), then scores each way for accuracy, tokens and time across 10 synthetic notes.</p>
+    <p><b>Finding from the last real run (Claude Sonnet 5.5):</b> all three patterns kept every expected item. The router did it with the fewest tokens and in a third of the orchestrator's time.</p>
+    <div class="kpis">
+      <div><b>100%</b><span>recall, every pattern</span></div>
+      <div><b>4.8 s</b><span>router, per note</span></div>
+      <div><b>2.8×</b><span>orchestrator tokens vs router</span></div>
+    </div>
+  </div>
+  <div class="pic">
+    <figure>
+      <svg viewBox="0 0 900 360" role="img" aria-label="Each note runs through all three patterns; each produces a checklist that the scorer checks against expected items.">
+        <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker></defs>
+        <g fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M20 110 h120 l30 30 v150 h-150 z" fill="#fff"/>
+          <path d="M140 110 v30 h30"/>
+          <rect x="260" y="30" width="220" height="70" fill="#00a86b" stroke="#0a0a0a"/>
+          <rect x="260" y="145" width="220" height="70" fill="#00a86b" stroke="#0a0a0a"/>
+          <rect x="260" y="260" width="220" height="70" fill="#00a86b" stroke="#0a0a0a"/>
+          <rect x="565" y="100" width="150" height="170" fill="#fff"/>
+          <rect x="780" y="140" width="100" height="90" fill="#0a0a0a" stroke="#0a0a0a"/>
+          <path d="M170 200 C215 200 215 65 256 65" marker-end="url(#ah)"/>
+          <path d="M170 200 L256 180" marker-end="url(#ah)"/>
+          <path d="M170 200 C215 200 215 295 256 295" marker-end="url(#ah)"/>
+          <path d="M480 65 C525 65 525 185 561 185" marker-end="url(#ah)"/>
+          <path d="M480 180 L561 185" marker-end="url(#ah)"/>
+          <path d="M480 295 C525 295 525 185 561 185" marker-end="url(#ah)"/>
+          <path d="M715 185 L776 185" marker-end="url(#ah)"/>
+        </g>
+        <g fill="none" stroke="#0a0a0a" stroke-width="2">
+          <rect x="580" y="128" width="14" height="14"/><rect x="580" y="163" width="14" height="14"/><rect x="580" y="198" width="14" height="14"/><rect x="580" y="233" width="14" height="14"/>
+        </g>
+        <g stroke="#0a0a0a" stroke-width="3"><path d="M604 135 h90 M604 170 h70 M604 205 h96 M604 240 h60"/><path d="M38 170 h110 M38 190 h90 M38 210 h112 M38 230 h80 M38 250 h100"/></g>
+        <text x="95" y="145" text-anchor="middle" font-size="15" font-weight="800" fill="#0a0a0a" style="fill:#0a0a0a">note-01…10</text>
+        <text x="95" y="320" text-anchor="middle" font-size="14" font-weight="600">synthetic discharge note</text>
+        <text x="370" y="62" text-anchor="middle" font-size="19" font-weight="800" style="fill:#fff">chain</text>
+        <text x="370" y="84" text-anchor="middle" font-size="13" style="fill:#fff">extract → gate → write</text>
+        <text x="370" y="177" text-anchor="middle" font-size="19" font-weight="800" style="fill:#fff">router</text>
+        <text x="370" y="199" text-anchor="middle" font-size="13" style="fill:#fff">classify → specialist</text>
+        <text x="370" y="292" text-anchor="middle" font-size="19" font-weight="800" style="fill:#fff">orchestrator</text>
+        <text x="370" y="314" text-anchor="middle" font-size="13" style="fill:#fff">lead → 2 workers → merge</text>
+        <text x="640" y="90" text-anchor="middle" font-size="14" font-weight="600">checklist</text>
+        <text x="830" y="182" text-anchor="middle" font-size="15" font-weight="800" style="fill:#fff">scorer</text>
+        <text x="830" y="202" text-anchor="middle" font-size="12" style="fill:#ffd6e0">recall</text>
+        <text x="830" y="260" text-anchor="middle" font-size="13" font-weight="600">vs expected.json</text>
+        <text x="213" y="130" text-anchor="middle" font-size="12" font-weight="600">same note</text>
+      </svg>
+      <figcaption>Every note goes through every pattern. Each pattern writes a checklist; the scorer checks it against hand-written expected items.</figcaption>
+    </figure>
+  </div>
+</header>
+
+<nav aria-label="Sections"><div class="wrap scroll">
+  <a href="#flow">How a run works</a><a href="#patterns">The three patterns</a><a href="#stack">Code layers</a><a href="#data">Notes &amp; scoring</a><a href="#results">Results</a><a href="#example">Example</a><a href="#run">Run it</a><a href="#files">Files</a><a href="#watch">What to watch</a>
+</div></nav>
+
+<main>
+<section id="flow"><div class="wrap">
+  <h2>A run is a loop: every note × every pattern, metered and scored</h2>
+  <p class="lede"><code>Program.cs</code> loads the notes, builds one model client, then for each note runs each pattern with a fresh usage meter so the token counts of different patterns never mix.</p>
+  <figure>
+    <svg viewBox="0 0 1100 330" role="img" aria-label="Program.cs reads notes and expected items, runs each pattern through a usage meter wrapping the provider client, scores the checklist, and writes summary, CSV and checklist files.">
+      <defs><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker></defs>
+      <g fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="10" y="40" width="160" height="60"/><rect x="10" y="230" width="160" height="60"/>
+        <rect x="250" y="120" width="190" height="90" stroke-width="3"/>
+        <rect x="520" y="40" width="190" height="70" stroke="#00a86b" stroke-width="3"/>
+        <rect x="520" y="140" width="190" height="60" stroke-dasharray="6 4"/>
+        <rect x="520" y="230" width="190" height="70"/>
+        <rect x="800" y="40" width="130" height="50"/><rect x="800" y="110" width="130" height="50"/><rect x="800" y="180" width="130" height="50"/><rect x="800" y="250" width="130" height="50"/>
+        <rect x="960" y="140" width="130" height="70" stroke-width="3"/>
+        <path d="M170 70 C210 70 210 150 246 150" marker-end="url(#a2)"/>
+        <path d="M170 260 C210 260 210 185 246 185" marker-end="url(#a2)"/>
+        <path d="M440 140 C480 140 480 75 516 75" marker-end="url(#a2)"/>
+        <path d="M615 110 v26" marker-end="url(#a2)"/>
+        <path d="M710 170 C750 170 750 65 796 65" marker-end="url(#a2)"/>
+        <path d="M710 170 C750 170 750 135 796 135" marker-end="url(#a2)"/>
+        <path d="M710 170 C750 170 750 205 796 205" marker-end="url(#a2)"/>
+        <path d="M710 170 C750 170 750 275 796 275" marker-end="url(#a2)"/>
+        <path d="M440 190 C480 190 480 265 516 265" marker-end="url(#a2)"/>
+        <path d="M710 265 C760 300 900 320 1025 214" marker-end="url(#a2)"/>
+      </g>
+      <text x="90" y="68" text-anchor="middle" font-size="14" font-weight="800">data/notes/*.txt</text><text x="90" y="88" text-anchor="middle" font-size="12">10 synthetic notes</text>
+      <text x="90" y="258" text-anchor="middle" font-size="14" font-weight="800">expected.json</text><text x="90" y="278" text-anchor="middle" font-size="12">103 items, 36 critical</text>
+      <text x="345" y="155" text-anchor="middle" font-size="16" font-weight="800">Program.cs</text><text x="345" y="176" text-anchor="middle" font-size="12">for note: for pattern:</text><text x="345" y="194" text-anchor="middle" font-size="12">new UsageMeter, run, score</text>
+      <text x="615" y="70" text-anchor="middle" font-size="15" font-weight="800">pattern workflow</text><text x="615" y="90" text-anchor="middle" font-size="12">chain | router | orchestrator</text>
+      <text x="615" y="166" text-anchor="middle" font-size="14" font-weight="800">UsageMeter</text><text x="615" y="185" text-anchor="middle" font-size="12">counts calls, tokens, ms, $</text>
+      <text x="615" y="260" text-anchor="middle" font-size="15" font-weight="800">Scorer</text><text x="615" y="280" text-anchor="middle" font-size="12">keyword-regex recall</text>
+      <text x="865" y="70" text-anchor="middle" font-size="13" font-weight="600">OpenAI</text><text x="865" y="140" text-anchor="middle" font-size="13" font-weight="600">Azure OpenAI</text><text x="865" y="210" text-anchor="middle" font-size="13" font-weight="600">Anthropic</text><text x="865" y="280" text-anchor="middle" font-size="13" font-weight="600">Mock (offline)</text>
+      <text x="1025" y="170" text-anchor="middle" font-size="14" font-weight="800">results/</text><text x="1025" y="190" text-anchor="middle" font-size="11">summary.md, results.csv</text><text x="1025" y="204" text-anchor="middle" font-size="11">checklists/&lt;pattern&gt;/</text>
+      <text x="480" y="102" text-anchor="middle" font-size="12">note</text>
+      <text x="755" y="30" text-anchor="middle" font-size="12">--provider picks one</text>
+      <text x="480" y="245" text-anchor="middle" font-size="12">checklist</text>
+      <text x="850" y="322" text-anchor="middle" font-size="12">score + usage per note</text>
+    </svg>
+    <figcaption>The meter sits under the agents as chat-client middleware, so its counts are identical however a pattern is wired. The mock provider needs no API key and only proves the wiring; its numbers mean nothing.</figcaption>
+  </figure>
+</div></section>
+
+<section id="patterns"><div class="wrap">
+  <h2>The three patterns differ in who decides the path</h2>
+  <p class="lede">Same input, same output format, same checklist style rules. What changes is the graph. Green boxes call a model; dashed boxes are plain C#.</p>
+
+  <div class="pattern">
+    <div>
+      <div class="big">chain</div>
+      <h3>Fixed path with a code gate</h3>
+      <p>The extractor returns JSON (medications with a status of new, changed, continue, stop or hold; follow-up; pending results; activity; self-care; warning signs). A C# gate checks it. If it's broken, the extractor gets one retry with the exact error. The writer then turns the JSON into checklist lines.</p>
+      <span class="tag">2 calls (3 on retry)</span><span class="tag">AddEdge</span><span class="tag">PromptChainPattern.cs</span>
+    </div>
+    <figure>
+      <svg viewBox="0 0 900 250" role="img" aria-label="Prompt chain: extract, then a code gate that retries once on bad JSON, then write.">
+        <defs><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker></defs>
+        <g fill="none" stroke="currentColor" stroke-width="2.5">
+          <rect x="20" y="100" width="180" height="70" fill="#00a86b" stroke="#00a86b"/>
+          <rect x="290" y="100" width="180" height="70" stroke-dasharray="7 5"/>
+          <rect x="560" y="100" width="180" height="70" fill="#00a86b" stroke="#00a86b"/>
+          <rect x="800" y="100" width="90" height="70"/>
+          <path d="M200 135 h86" marker-end="url(#a3)"/><path d="M470 135 h86" marker-end="url(#a3)"/><path d="M740 135 h56" marker-end="url(#a3)"/>
+          <path d="M380 100 C380 30 110 30 110 96" marker-end="url(#a3)" stroke="#c2185b"/>
+          <path d="M380 170 v40" stroke="#c2185b" marker-end="url(#a3)"/>
+        </g>
+        <text x="110" y="132" text-anchor="middle" font-size="17" font-weight="800" style="fill:#fff">extract</text><text x="110" y="152" text-anchor="middle" font-size="12" style="fill:#fff">main model → JSON</text>
+        <text x="380" y="132" text-anchor="middle" font-size="17" font-weight="800">gate</text><text x="380" y="152" text-anchor="middle" font-size="12">C#: parse + rules</text>
+        <text x="650" y="132" text-anchor="middle" font-size="17" font-weight="800" style="fill:#fff">write</text><text x="650" y="152" text-anchor="middle" font-size="12" style="fill:#fff">main model → lines</text>
+        <text x="845" y="140" text-anchor="middle" font-size="13" font-weight="600">checklist</text>
+        <text x="245" y="125" text-anchor="middle" font-size="12">draft JSON</text><text x="515" y="125" text-anchor="middle" font-size="12">valid data</text>
+        <text x="245" y="44" text-anchor="middle" font-size="13" font-weight="600" style="fill:#c2185b">invalid → retry once, with the error</text>
+        <text x="380" y="232" text-anchor="middle" font-size="12" style="fill:#c2185b">fails twice → throw</text>
+      </svg>
+      <figcaption>The gate rejects unparseable JSON, a note with no medications and no follow-up, and any medication whose status isn't one of the five allowed words.</figcaption>
+    </figure>
+  </div>
+
+  <div class="pattern">
+    <div>
+      <div class="big">router</div>
+      <h3>A cheap classifier picks one specialist</h3>
+      <p>The small model replies with one word: cardiac, surgical or general. Anything unexpected falls through to general. A switch sends the note to one specialist prompt (a cardiology, surgical or hospital-medicine discharge nurse), which writes the whole checklist.</p>
+      <span class="tag">2 calls</span><span class="tag">AddSwitch / AddCase / WithDefault</span><span class="tag">RouterPattern.cs</span>
+    </div>
+    <figure>
+      <svg viewBox="0 0 900 290" role="img" aria-label="Router: a small model classifies the note, a switch sends it to the cardiac, surgical or general specialist.">
+        <defs><marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker></defs>
+        <g fill="none" stroke="currentColor" stroke-width="2.5">
+          <rect x="20" y="110" width="180" height="70" fill="#f08aa6" stroke="#f08aa6"/>
+          <path d="M330 100 L380 145 L330 190 L280 145 z" stroke-dasharray="7 5"/>
+          <rect x="500" y="20" width="220" height="60" fill="#00a86b" stroke="#00a86b"/>
+          <rect x="500" y="115" width="220" height="60" fill="#00a86b" stroke="#00a86b"/>
+          <rect x="500" y="210" width="220" height="60" fill="#00a86b" stroke="#00a86b"/>
+          <rect x="790" y="110" width="100" height="70"/>
+          <path d="M200 145 h76" marker-end="url(#a4)"/>
+          <path d="M380 145 C440 145 440 50 496 50" marker-end="url(#a4)"/>
+          <path d="M380 145 h116" marker-end="url(#a4)"/>
+          <path d="M380 145 C440 145 440 240 496 240" marker-end="url(#a4)"/>
+          <path d="M720 50 C760 50 760 145 786 145" marker-end="url(#a4)"/><path d="M720 145 h66" marker-end="url(#a4)"/><path d="M720 240 C760 240 760 145 786 145" marker-end="url(#a4)"/>
+        </g>
+        <text x="110" y="141" text-anchor="middle" font-size="17" font-weight="800" style="fill:#0a0a0a">classify</text><text x="110" y="161" text-anchor="middle" font-size="12" style="fill:#0a0a0a">small model → 1 word</text>
+        <text x="330" y="150" text-anchor="middle" font-size="13" font-weight="800">switch</text>
+        <text x="610" y="56" text-anchor="middle" font-size="15" font-weight="800" style="fill:#fff">cardiac nurse</text>
+        <text x="610" y="151" text-anchor="middle" font-size="15" font-weight="800" style="fill:#fff">surgical nurse</text>
+        <text x="610" y="246" text-anchor="middle" font-size="15" font-weight="800" style="fill:#fff">general nurse</text>
+        <text x="840" y="150" text-anchor="middle" font-size="13" font-weight="600">checklist</text>
+        <text x="445" y="40" text-anchor="middle" font-size="12">"cardiac"</text><text x="445" y="138" text-anchor="middle" font-size="12">"surgical"</text><text x="445" y="270" text-anchor="middle" font-size="12">default</text>
+      </svg>
+      <figcaption>Pink is the small model. In the last run it picked the expected category for 10 of 10 notes (3 cardiac, 2 surgical, 5 general).</figcaption>
+    </figure>
+  </div>
+
+  <div class="pattern">
+    <div>
+      <div class="big">orchestrator</div>
+      <h3>A lead writes briefs, two workers run in parallel</h3>
+      <p>The lead reads the note and writes a specific brief for each worker plus risk flags (for example a held drug or a warfarin interaction). The medication worker and the follow-up worker run at the same time. A C# merge waits for both, removes duplicate lines and puts STOP and HOLD lines first.</p>
+      <span class="tag">3 calls</span><span class="tag">AddFanOutEdge</span><span class="tag">AddFanInBarrierEdge</span><span class="tag">OrchestratorPattern.cs</span>
+    </div>
+    <figure>
+      <svg viewBox="0 0 900 290" role="img" aria-label="Orchestrator: lead writes briefs, fans out to medication and follow-up workers in parallel, a barrier waits for both, then code merges.">
+        <defs><marker id="a5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker></defs>
+        <g fill="none" stroke="currentColor" stroke-width="2.5">
+          <rect x="20" y="110" width="170" height="70" fill="#00a86b" stroke="#00a86b"/>
+          <rect x="330" y="30" width="210" height="70" fill="#f08aa6" stroke="#f08aa6"/>
+          <rect x="330" y="190" width="210" height="70" fill="#f08aa6" stroke="#f08aa6"/>
+          <path d="M610 20 v250" stroke-width="6"/>
+          <rect x="660" y="110" width="230" height="70" stroke-dasharray="7 5"/>
+          <path d="M190 145 C260 145 260 65 326 65" marker-end="url(#a5)"/>
+          <path d="M190 145 C260 145 260 225 326 225" marker-end="url(#a5)"/>
+          <path d="M540 65 h62" marker-end="url(#a5)"/><path d="M540 225 h62" marker-end="url(#a5)"/>
+          <path d="M613 145 h43" marker-end="url(#a5)"/>
+        </g>
+        <text x="105" y="141" text-anchor="middle" font-size="17" font-weight="800" style="fill:#fff">lead</text><text x="105" y="161" text-anchor="middle" font-size="12" style="fill:#fff">main model → briefs</text>
+        <text x="435" y="62" text-anchor="middle" font-size="15" font-weight="800" style="fill:#0a0a0a">medication worker</text><text x="435" y="82" text-anchor="middle" font-size="12" style="fill:#0a0a0a">start / change / stop / hold</text>
+        <text x="435" y="222" text-anchor="middle" font-size="15" font-weight="800" style="fill:#0a0a0a">follow-up worker</text><text x="435" y="242" text-anchor="middle" font-size="12" style="fill:#0a0a0a">visits, tests, safety, ER signs</text>
+        <text x="775" y="141" text-anchor="middle" font-size="16" font-weight="800">merge</text><text x="775" y="161" text-anchor="middle" font-size="12">dedupe, STOP/HOLD first</text>
+        <text x="245" y="80" text-anchor="end" font-size="12">med brief + flags</text><text x="245" y="218" text-anchor="end" font-size="12">follow-up brief + flags</text>
+        <text x="610" y="286" text-anchor="middle" font-size="12" font-weight="600">barrier: waits for both</text>
+        <text x="435" y="140" text-anchor="middle" font-size="12">run in parallel</text>
+      </svg>
+      <figcaption>If the lead's JSON is unusable, the workers still run with an empty brief instead of failing. The workers use the small model when one is given.</figcaption>
+    </figure>
+  </div>
+</div></section>
+
+<section id="stack"><div class="wrap grid2">
+  <div>
+    <h2>Five layers, each swappable</h2>
+    <p>The patterns know nothing about providers, and the providers know nothing about patterns. That's what makes the comparison fair: one <code>IChatClient</code> is wrapped once by the meter, and every agent in a pattern sits on top of it.</p>
+    <p>Every agent is a <code>ChatClientAgent</code> made with <code>client.AsAIAgent(instructions, name)</code>. Each call is stateless: a fresh session per <code>AskAsync</code>, so no step sees another step's conversation, only what the graph passes it.</p>
+    <p>Messages between steps are typed records in <code>Domain/Models.cs</code>: <code>ExtractionDraft</code>, <code>ValidatedExtraction</code>, <code>RoutedNote</code>, <code>WorkPlan</code>, <code>WorkerResult</code>. All prompts live side by side in <code>Domain/Prompts.cs</code>.</p>
+  </div>
+  <div class="stack-d" role="list" aria-label="Layers from top to bottom">
+    <div role="listitem"><b>IPattern</b><span><code>WorkflowBuilder</code> graph of steps, run by <code>InProcessExecution.RunAsync</code><small>Patterns/*Pattern.cs, WorkflowRunner</small></span></div>
+    <div role="listitem"><b>Executor</b><span><code>StepExecutor&lt;TIn,TOut&gt;</code> passes data on; <code>OutputExecutor</code> yields the final <code>PatternResult</code><small>Patterns/WorkflowParts.cs</small></span></div>
+    <div role="listitem"><b>AIAgent</b><span><code>ChatClientAgent</code> with one system prompt<small>Domain/Prompts.cs</small></span></div>
+    <div role="listitem" class="hl"><b>UsageMeter</b><span><code>DelegatingChatClient</code>: counts calls, input/output tokens, time, and cost from your prices<small>Llm/UsageMeter.cs</small></span></div>
+    <div role="listitem"><b>IChatClient</b><span>OpenAI, Azure OpenAI (v1 endpoint), Anthropic, or the rule-based mock<small>Llm/ClientFactory.cs, MockChatClient.cs</small></span></div>
+  </div>
+</div></section>
+
+<section id="data" style="background:var(--soft)"><div class="wrap">
+  <h2>Ten invented patients, 103 things they must not miss</h2>
+  <p class="lede">Every note is synthetic: no real patients, no PHI. Notes 01–09 have headings; note-10 is free text, to see which pattern copes when structure disappears.</p>
+  <div class="notes" id="notes"></div>
+
+  <div class="grid2" style="margin-top:48px">
+    <div>
+      <h3>How an item counts as found</h3>
+      <p>Each expected item lists keyword groups. It's found when <b>one</b> checklist line matches <b>every</b> group (case-insensitive regex, <code>|</code> means "or"). Recall is found ÷ expected. Items marked critical are the ones that hurt someone if missed: a stopped or held drug, a blood thinner, an ER warning.</p>
+      <p>It's deliberately crude. It measures recall only. It can't see a wrong dose or an invented instruction, so the README tells you to read the checklists themselves.</p>
+    </div>
+    <div>
+      <div class="card pink">
+        <b>Expected item, note-01 · critical</b>
+        <p style="margin:6px 0 10px">Furosemide now 40 mg twice daily</p>
+        <span class="chip">furosemide|lasix</span><span class="chip">\b40\b</span><span class="chip">twice|2 times|\bbid\b</span>
+      </div>
+      <p style="margin:14px 0 6px;font-weight:600">Checklist line → found</p>
+      <div class="line">Take <mark>furosemide</mark> <mark>40</mark> mg by mouth <mark>twice</mark> a day.</div>
+      <p style="margin:14px 0 6px;font-weight:600">Checklist line → missed (no "twice")</p>
+      <div class="line">Take <mark>furosemide</mark> <mark>40</mark> mg as directed.</div>
+    </div>
+  </div>
+</div></section>
+
+<section id="results"><div class="wrap">
+  <h2>Equal recall, so the router wins on cost and speed</h2>
+  <p class="lede">From <code>run-tight/summary.md</code>: Anthropic, Claude Sonnet 5.5 for both main and small model, tightened scorer, all 10 notes, no errors. Prices were left at 0, so there are token counts but no dollar figure.</p>
+  <div class="keyrow"><span class="k-chain">chain</span><span class="k-router">router</span><span class="k-orchestrator">orchestrator</span></div>
+  <div class="grid2" id="metrics"></div>
+
+  <h3 style="margin-top:24px">Time per note (seconds)</h3>
+  <p>The orchestrator is slowest on every note, even though its workers run in parallel: the lead's call must finish first, and each worker writes a lot. Note-06 (COPD) drew the most output tokens from the chain and the router, so it's their slowest note.</p>
+  <div id="pernote"></div>
+  <div class="axis"><span></span><div><span>0</span><span>5</span><span>10</span><span>15</span><span>20 s</span></div></div>
+
+  <h3 style="margin-top:40px">At a glance</h3>
+  <table class="stack">
+    <thead><tr><th>Question</th><th>chain</th><th>router</th><th>orchestrator</th></tr></thead>
+    <tbody>
+      <tr><td>Recall over 10 notes</td><td>100%</td><td>100%</td><td>100%</td></tr>
+      <tr><td>Critical misses</td><td>0</td><td>0</td><td>0</td></tr>
+      <tr><td>Model calls per note</td><td>2.0</td><td class="win">2.0</td><td>3.0</td></tr>
+      <tr><td>Tokens per note (in + out)</td><td>2,907</td><td class="win">2,215</td><td>6,298</td></tr>
+      <tr><td>Time per note</td><td>7.2 s</td><td class="win">4.8 s</td><td>14.3 s</td></tr>
+      <tr><td>Lines per checklist</td><td>13.7</td><td>15.4</td><td>18.1</td></tr>
+      <tr><td>Gate retries / misroutes</td><td>0 retries</td><td>0 misroutes</td><td>n/a</td></tr>
+    </tbody>
+  </table>
+  <p style="margin-top:16px"><b>Caveat:</b> 100% everywhere means the scorer can no longer tell these patterns apart on this model. The next useful signal is precision (wrong, invented or duplicated lines), which the README defers to next week's LLM-as-judge, and a run with a cheaper <code>--small-model</code>.</p>
+</div></section>
+
+<section id="example" style="background:var(--pink);color:var(--pinkink)"><div class="wrap">
+  <h2>note-09: a HOLD and a STOP that must stand alone</h2>
+  <p>An 84-year-old with a urinary infection, delirium and a fall. Lisinopril is held until kidney function is rechecked; diphenhydramine is stopped because it causes confusion and falls. Here's the orchestrator's checklist (recall 11/11).</p>
+  <div class="grid2">
+    <figure><pre class="doc" tabindex="0">DISCHARGE MEDICATIONS:
+- NEW: Cefpodoxime 200 mg by mouth twice daily
+  for 5 more days
+- HOLD: Lisinopril 20 mg - do not take until your
+  primary care doctor rechecks kidney function
+- STOP: Diphenhydramine (Benadryl, ZzzQuil,
+  Tylenol PM) - causes confusion and falls in
+  older adults
+- CONTINUE: Amlodipine 5 mg by mouth once daily
+- CONTINUE: Acetaminophen 500 mg every 6 hours
+  as needed for pain
+
+FOLLOW-UP:
+- Primary care in 1 week, with a kidney function
+  blood test
+- Home safety evaluation by physical therapy
+
+PENDING RESULTS:
+- Final urine culture pending
+
+SAFETY:
+- Use the walker every time you get up
+- A family member should stay for the first week
+- Night lights in the hallway and bathroom
+
+RETURN TO THE EMERGENCY DEPARTMENT IF:
+- Confusion comes back or gets worse
+- Fever, or another fall</pre><figcaption style="color:inherit">Input: data/notes/note-09.txt (excerpt)</figcaption></figure>
+    <figure><ul class="ck" id="ck"></ul><figcaption style="color:inherit">Output: run-tight/checklists/orchestrator/note-09.md (shortened). Pink rows are STOP/HOLD, moved first by the merge. Dashed rows repeat a warning the follow-up worker already wrote: the merge only removes exact duplicates, and the scorer can't see this.</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="run"><div class="wrap grid2">
+  <div>
+    <h2>Run it offline first, then with a real model</h2>
+    <p>You need the .NET 10 SDK and NuGet access (Microsoft.Agents.AI, .Workflows, .OpenAI, .Anthropic, all 1.29.0). The mock run needs no key.</p>
+    <p>Pass your provider's price per million tokens with <code>--price-in</code> / <code>--price-out</code> to get dollar costs. Other options: <code>--patterns chain,router</code>, <code>--notes note-01,note-10</code>, <code>--limit 3</code>, <code>--out results-run2</code>.</p>
+    <p>Outputs: <code>summary.md</code> (one row per pattern plus every missed item), <code>results.csv</code> (one row per pattern per note) and <code>checklists/&lt;pattern&gt;/&lt;note&gt;.md</code>.</p>
+  </div>
+  <div id="cmds"></div>
+</div></section>
+
+<section id="files" style="background:var(--soft)"><div class="wrap">
+  <h2>Where everything lives</h2>
+  <div class="files" id="filelist"></div>
+</div></section>
+
+<section id="watch"><div class="wrap">
+  <h2>Six questions the project is built to answer</h2>
+  <ol class="watch" id="watchlist"></ol>
+  <h3 style="margin-top:40px">Known limits</h3>
+  <ul class="tight">
+    <li>Recall only. Precision (wrong or invented lines) needs a person or an LLM judge.</li>
+    <li>The Azure path uses the v1 endpoint (<code>/openai/v1/</code>) with an API key; older resources need <code>Azure.AI.OpenAI</code> or Foundry's <code>AIProjectClient</code>.</li>
+    <li>If a provider call fails, the error is printed for that note and the other notes still run; the exit code is 1.</li>
+    <li>With 10 notes, one or two items of difference is noise. Run each configuration at least twice.</li>
+  </ul>
+</div></section>
+</main>
+
+<footer><div class="wrap">Week 1 build · DischargeChecklist · all patient data is synthetic. Figures on this page come from run-tight/summary.md and results.csv.</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const notes=[
+ ['note-01','cardiac','Heart failure (HFrEF, EF 30%)'],['note-02','cardiac','New atrial fibrillation, rapid rate'],['note-03','cardiac','NSTEMI, stent to the LAD'],
+ ['note-04','surgical','Laparoscopic gallbladder removal'],['note-05','surgical','Right total hip replacement'],['note-06','general','COPD exacerbation'],
+ ['note-07','general','Severe high sugar, type 2 diabetes'],['note-08','general','Cellulitis, left lower leg'],['note-09','general','UTI with delirium, fall, kidney injury'],['note-10','general','Pneumonia · free text, warfarin + doxycycline']];
+document.getElementById('notes').innerHTML=notes.map(([id,c,d])=>`<div class="note"><b>${id}</b><span class="cat c-${c}">${c}</span><div>${esc(d)}</div></div>`).join('');
+
+const P=['chain','router','orchestrator'];
+const M=[
+ ['Recall',[100,100,100],100,v=>v+'%'],
+ ['Avg input tokens',[1780,1629,3906],4000,v=>v.toLocaleString('en-US')],
+ ['Avg output tokens',[1127,586,2392],4000,v=>v.toLocaleString('en-US')],
+ ['Avg time per note',[7.2,4.8,14.3],16,v=>v+' s'],
+ ['Model calls per note',[2,2,3],3,v=>v.toFixed(1)],
+ ['Checklist lines',[13.7,15.4,18.1],20,v=>v]];
+document.getElementById('metrics').innerHTML=M.map(([t,vals,max,f])=>`<div class="metric"><h3>${t}</h3>${vals.map((v,i)=>`<div class="row"><span>${P[i]}</span><div class="bar"><i class="p-${P[i]}" style="width:${v/max*100}%"></i></div><span class="v">${f(v)}</span></div>`).join('')}</div>`).join('');
+
+const T={chain:[7795,6583,8688,6536,7264,10245,6446,4817,6573,6790],router:[4564,4258,4548,6716,4207,9199,4159,2947,4057,3805],orchestrator:[15337,15381,15695,12281,13035,15815,14499,7921,16692,16284]};
+document.getElementById('pernote').innerHTML=notes.map(([id],n)=>`<div class="nrow"><span>${id}</span><div class="nbars">${P.map(p=>`<i class="p-${p}" style="width:${T[p][n]/20000*100}%" title="${p}: ${(T[p][n]/1000).toFixed(1)} s"></i>`).join('')}</div></div>`).join('');
+
+const ck=[
+ ['stop','HOLD lisinopril 20 mg. Do not take it until your primary care doctor rechecks your kidney function.'],
+ ['stop','STOP diphenhydramine. It causes confusion and falls in older adults.'],
+ ['stop','STOP Benadryl, ZzzQuil, and Tylenol PM. They contain diphenhydramine.'],
+ ['','START cefpodoxime 200 mg by mouth twice daily for 5 more days.'],
+ ['','CONTINUE amlodipine 5 mg by mouth once daily.'],
+ ['','CONTINUE plain acetaminophen 500 mg every 6 hours as needed. This is different from Tylenol PM.'],
+ ['','Go to the ER if your confusion comes back or gets worse.'],
+ ['','Go to the ER if you have a fever or another fall.'],
+ ['','See your primary care doctor in 1 week.'],
+ ['','Get a kidney function blood test at the 1-week visit.'],
+ ['','Know that the final urine culture result is still pending.'],
+ ['','Use your walker every time you get up.'],
+ ['dup','Go to the ER if you have a fever.'],
+ ['dup','Go to the ER if you have another fall.']];
+document.getElementById('ck').innerHTML=ck.map(([c,t])=>`<li class="${c}">${esc(t)}</li>`).join('');
+
+const cmds=[
+ ['Offline mock (no key)','cd DischargeChecklist\ndotnet run -- --provider mock'],
+ ['Anthropic, cheaper small model','$env:ANTHROPIC_API_KEY = "..."\ndotnet run -- --provider anthropic --model claude-sonnet-5-5 --small-model claude-haiku-5-5 `\n  --price-in 0 --price-out 0 --small-price-in 0 --small-price-out 0'],
+ ['Azure OpenAI (model = deployment name)','$env:AZURE_OPENAI_ENDPOINT = "https://your-resource.openai.azure.com"\n$env:AZURE_OPENAI_API_KEY  = "..."\ndotnet run -- --provider azure --model your-deployment'],
+ ['OpenAI','$env:OPENAI_API_KEY = "..."\ndotnet run -- --provider openai --model your-model']];
+document.getElementById('cmds').innerHTML=cmds.map(([t,c],i)=>`<h3>${esc(t)}</h3><div class="cmd"><pre><code id="c${i}">${esc(c)}</code></pre><button type="button" data-c="c${i}">Copy</button></div>`).join('');
+document.getElementById('cmds').addEventListener('click',async e=>{
+ const b=e.target.closest('button');if(!b)return;
+ try{await navigator.clipboard.writeText(document.getElementById(b.dataset.c).textContent);b.textContent='Copied'}catch(err){b.textContent='Select & copy'}
+ setTimeout(()=>{b.textContent='Copy'},1600);
+});
+
+const files=[
+ ['Program.cs','CLI options, the note × pattern loop, writes results'],
+ ['Domain/Prompts.cs','Every system prompt side by side, plus shared checklist style rules'],
+ ['Domain/Models.cs','Typed messages between steps; checklist line parser'],
+ ['Domain/Json.cs','Snake-case JSON options; pulls the object out of fenced replies'],
+ ['Patterns/PromptChainPattern.cs','extract → gate → write, one retry'],
+ ['Patterns/RouterPattern.cs','classify → AddSwitch → specialist'],
+ ['Patterns/OrchestratorPattern.cs','lead → fan-out → barrier → merge'],
+ ['Patterns/WorkflowParts.cs','Executor helpers, in-process runner, AskAsync'],
+ ['Llm/ClientFactory.cs','OpenAI / Azure / Anthropic / mock IChatClient'],
+ ['Llm/UsageMeter.cs','Middleware counting calls, tokens, time, cost'],
+ ['Llm/MockChatClient.cs','Rule-based offline model with fake token counts'],
+ ['Eval/Scorer.cs · Report.cs','Keyword recall, summary.md and results.csv'],
+ ['data/notes/*.txt','The 10 synthetic discharge notes'],
+ ['data/expected.json','8–12 expected items per note, regex groups, critical flags']];
+document.getElementById('filelist').innerHTML=files.map(([f,d])=>`<div><code>${esc(f)}</code><br>${esc(d)}</div>`).join('');
+
+const watch=[
+ ['Free text (note-10)','Which pattern copes best when the headings disappear?'],
+ ['HOLD and STOP (note-09)','Does each pattern keep them as separate lines that start with the word?'],
+ ['Drug interaction (note-10)','Does the orchestrator\'s brief catch warfarin + doxycycline, and does it reach the checklist?'],
+ ['The chain\'s gate','gate_retries in the CSV counts how often the code check saved a bad extraction.'],
+ ['Router misroutes','Does sending a note to the wrong specialist actually cost recall?'],
+ ['The small model','Run with and without --small-model. Where does the cheap model hurt?']];
+document.getElementById('watchlist').innerHTML=watch.map(([t,d])=>`<li><b>${esc(t)}</b>${esc(d)}</li>`).join('');
+}
+</script>
+</body>
+</html>

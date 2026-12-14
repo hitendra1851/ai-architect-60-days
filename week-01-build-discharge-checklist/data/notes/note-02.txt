@@ -1,0 +1,28 @@
+SYNTHETIC TEST NOTE - FICTIONAL PATIENT - NOT REAL PHI
+Patient: Test Patient 02 (fictional), 74-year-old
+Admitting diagnosis: New-onset atrial fibrillation with rapid ventricular response
+
+HOSPITAL COURSE:
+Presented with palpitations. Heart rate 140s, converted to rate control with IV diltiazem. Echo normal EF. CHA2DS2-VASc score 3, started on anticoagulation. Thyroid studies sent.
+
+DISCHARGE MEDICATIONS:
+- NEW: Apixaban 5 mg by mouth twice daily - blood thinner to prevent stroke; do not skip doses
+- NEW: Diltiazem extended-release 120 mg by mouth once daily
+- STOP: Aspirin 81 mg - not needed while taking apixaban and raises bleeding risk
+- CONTINUE: Atorvastatin 20 mg by mouth at bedtime
+
+FOLLOW-UP:
+- Cardiology clinic in 2 weeks
+- Primary care in 4 weeks
+
+PENDING RESULTS:
+- TSH (thyroid test) - result pending at discharge; cardiology will review
+
+ACTIVITY:
+- No restrictions
+- Avoid contact sports while on apixaban
+
+RETURN TO THE EMERGENCY DEPARTMENT IF:
+- Signs of bleeding: black or bloody stools, vomiting blood, blood in urine, bleeding that will not stop
+- Face drooping, arm weakness, or trouble speaking
+- Racing heartbeat with dizziness or fainting
