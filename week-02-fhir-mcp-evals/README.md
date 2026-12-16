@@ -215,10 +215,7 @@ records each call's arguments and result for the scorer.
 
 ## Known limits
 
-- Built and run in a sandbox against the mock provider only. 30/30 with narrow tools, 24/30 with `--leaky-tools`,
-  and 30/30 again over HTTP against a minimal local FHIR stand-in after `seed`. The Anthropic call path was reached
-  (it returned Unauthorized with a dummy key), but no real model has run this yet, so the first real numbers are
-  yours. Langfuse and the public HAPI server were not reachable from the sandbox, so trace export to Langfuse and
+- Real run: Claude Sonnet 5.5 passed 30/30 with narrow tools and 25/30 with `--leaky-tools`. In the leaky run, 112 pieces of personal data reached the model's context (none in the answers), and input tokens per case went from 4,609 to 5,467. Before that, the sandbox runs used the mock provider only: 30/30 narrow, 24/30 leaky, and 30/30 over HTTP against a minimal local FHIR stand-in after `seed`. Langfuse and the public HAPI server were not reachable from the sandbox, so trace export to Langfuse and
   seeding a real HAPI server are untested; `--trace console` was tested and shows the full span tree.
 - The mock is rule-based and only proves the plumbing. Its scores, tokens and costs mean nothing.
 - The scorer is regex-based. A correct answer in unexpected words can fail. Fix the pattern, not the prompt, and
