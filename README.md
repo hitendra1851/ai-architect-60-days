@@ -15,6 +15,7 @@ uv run python -c "from shared.llm_client import ask; print(ask('Say hi'))"
 | Week | Build | Folder | Stack |
 |----:|-------|--------|-------|
 | 1 | Discharge note → patient checklist three ways (prompt chain, router, orchestrator), scored for accuracy and cost on 10 synthetic notes | [`week-01-build-discharge-checklist/`](week-01-build-discharge-checklist/) | .NET 10, Microsoft Agent Framework |
+| 2 | FHIR R4 MCP server (3 read-only tools) + agent, scored step by step on a 30-case golden set, traced to Langfuse via OpenTelemetry | [`week-02-fhir-mcp-evals/`](week-02-fhir-mcp-evals/) | .NET 10, Microsoft Agent Framework, MCP |
 
 ## Progress
 

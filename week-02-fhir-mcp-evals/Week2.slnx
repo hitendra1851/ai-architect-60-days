@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/FhirAgent/FhirAgent.csproj" />
+    <Project Path="src/FhirMcpServer/FhirMcpServer.csproj" />
+  </Folder>
+</Solution>
