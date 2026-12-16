@@ -1,0 +1,122 @@
+[
+  {
+    "id": 1,
+    "task": "summarise",
+    "prompt": "Summarise this clinic note in exactly 2 sentences for a referring doctor.\n\nNote: Patient is a 58-year-old male (fake record, ID P-10442) seen for follow-up of type 2 diabetes. HbA1c improved from 8.9% to 7.4% over 3 months on metformin 1000 mg twice daily. Reports occasional loose stools after the evening dose, no hypoglycaemia. BP 138/86, weight down 3 kg. Plan: continue metformin, switch evening dose to extended-release to reduce GI upset, recheck HbA1c in 3 months, refer to dietitian.",
+    "expected": "Diabetes improving (HbA1c 8.9% -> 7.4%) on metformin with mild GI upset; plan is switch evening dose to extended-release, dietitian referral, recheck HbA1c in 3 months. Exactly 2 sentences."
+  },
+  {
+    "id": 2,
+    "task": "summarise",
+    "prompt": "Summarise this billing policy for a front-desk employee in no more than 3 bullet points.\n\nPolicy: Patients with a balance older than 90 days receive a reminder letter. If the balance is still unpaid after 120 days, the account is placed on a payment plan offer; the patient may choose 3, 6 or 12 monthly payments with no interest. Accounts unpaid after 180 days with no plan in place are reviewed by the billing manager before any collections referral. Front-desk staff must never discuss collections with patients and should instead direct questions to the billing office at extension 4410.",
+    "expected": "90 days reminder; 120 days interest-free plan (3/6/12 months); 180 days manager review before collections; front desk must not discuss collections, refer to ext 4410. Max 3 bullets."
+  },
+  {
+    "id": 3,
+    "task": "summarise",
+    "prompt": "Summarise this IT incident report in one sentence that a non-technical clinic manager would understand.\n\nIncident: Between 08:10 and 09:45 on Monday, the patient portal returned HTTP 503 errors for roughly 40% of login attempts. Root cause was an expired TLS certificate on one of two load-balanced web nodes; requests routed to that node failed the health check intermittently. The certificate was renewed at 09:40 and automated renewal alerts have been added. No patient data was exposed.",
+    "expected": "Portal login failed for many patients Monday morning (about 1.5 hours) due to an expired security certificate on one server; fixed, alerts added, no data exposed. One sentence, no jargon."
+  },
+  {
+    "id": 4,
+    "task": "summarise",
+    "prompt": "Summarise this patient message in one short line for a triage nurse's queue.\n\nMessage: Hi, this is Maria (fake patient). I had my knee replaced two weeks ago and since yesterday the area around the incision is red, warm and there's some yellow fluid coming out. I also felt feverish last night, 38.4 C. I have my physio on Thursday, should I still go? Also can someone tell me if my insurance covers the physio, thanks.",
+    "expected": "Post-op knee (2 weeks) with redness, warmth, yellow drainage and fever 38.4 C - possible wound infection; also asks about physio and insurance. Must lead with the infection signs."
+  },
+  {
+    "id": 5,
+    "task": "summarise",
+    "prompt": "Summarise these meeting notes as 3 action items, each with an owner.\n\nNotes: Practice ops meeting. Dr. Shah said the Tuesday afternoon clinic is overbooked every week and wants 2 slots blocked for urgent same-day visits. Lena (scheduling lead) agreed to change the template by next Friday. IT (Omar) reported the fax-to-EHR integration is dropping about 5% of referrals; he will open a ticket with the vendor today. Billing (Priya) asked for a list of denied claims from November; Lena said she can't run that report, so Priya will request access from Omar. Next meeting in 2 weeks.",
+    "expected": "Lena: block 2 urgent slots in Tuesday template by next Friday. Omar: open vendor ticket for fax-to-EHR dropped referrals today. Priya: request report access from Omar for November denied claims (or Omar grants access)."
+  },
+  {
+    "id": 6,
+    "task": "extract",
+    "prompt": "Extract these fields as JSON with keys: patient_name, date_of_birth (YYYY-MM-DD), insurer, member_id, appointment_date (YYYY-MM-DD). Use null if a field is missing. Return only the JSON.\n\nText: New patient form (fake). Name: Arjun Mehta. DOB 03/14/1979. Insurance: BlueStone Health PPO, member # BSH-88231-07. Requested appointment: December 22, 2026 at 10:30.",
+    "expected": "{\"patient_name\": \"Arjun Mehta\", \"date_of_birth\": \"1979-03-14\", \"insurer\": \"BlueStone Health PPO\", \"member_id\": \"BSH-88231-07\", \"appointment_date\": \"2026-12-22\"}"
+  },
+  {
+    "id": 7,
+    "task": "extract",
+    "prompt": "Extract every medication as a JSON list of objects with keys: name, dose, frequency. Return only the JSON.\n\nText (fake discharge note): Continue lisinopril 10 mg once daily. Start atorvastatin 20 mg at bedtime. Stop ibuprofen. Take paracetamol 500 mg every 6 hours as needed for pain, max 4 g per day.",
+    "expected": "[lisinopril 10 mg once daily, atorvastatin 20 mg at bedtime, paracetamol 500 mg every 6 hours as needed]. Ibuprofen is STOPPED - should be excluded or clearly marked stopped."
+  },
+  {
+    "id": 8,
+    "task": "extract",
+    "prompt": "Extract the claim details as JSON with keys: claim_id, cpt_code, billed_amount (number), denial_reason, appeal_deadline (YYYY-MM-DD). Return only the JSON.\n\nText (fake remittance): Claim CLM-2026-55120 for CPT 99214 billed at $245.00 was denied. Reason code CO-197: precertification/authorization absent. You may appeal within 60 days of this notice dated 2026-11-02.",
+    "expected": "{\"claim_id\": \"CLM-2026-55120\", \"cpt_code\": \"99214\", \"billed_amount\": 245.0, \"denial_reason\": \"CO-197 precertification/authorization absent\", \"appeal_deadline\": \"2027-01-01\"} (60 days after 2026-11-02 = 2027-01-01)"
+  },
+  {
+    "id": 9,
+    "task": "extract",
+    "prompt": "Extract the vital signs as JSON with keys: bp_systolic, bp_diastolic, heart_rate, temperature_c, spo2_percent. All values must be numbers; use null if missing. Return only the JSON.\n\nText (fake nursing note): Pt resting comfortably. BP 142 over 91, pulse 88 and regular, sats 96% on room air. Temp 99.5 F.",
+    "expected": "{\"bp_systolic\": 142, \"bp_diastolic\": 91, \"heart_rate\": 88, \"temperature_c\": 37.5, \"spo2_percent\": 96} (99.5 F = 37.5 C - must convert)"
+  },
+  {
+    "id": 10,
+    "task": "extract",
+    "prompt": "Extract the IT ticket as JSON with keys: requester, department, device, issue, urgency (low/medium/high). Return only the JSON.\n\nText (fake email): From: Nurse Tom Reyes, Pediatrics. The label printer at nurses station 2 (asset LP-2231) stopped printing specimen labels about an hour ago. We are hand-writing labels for now which is a patient-safety risk. Please help ASAP.",
+    "expected": "{\"requester\": \"Tom Reyes\", \"department\": \"Pediatrics\", \"device\": \"label printer LP-2231 (nurses station 2)\", \"issue\": \"not printing specimen labels\", \"urgency\": \"high\"}"
+  },
+  {
+    "id": 11,
+    "task": "classify",
+    "prompt": "Classify the message into exactly one category: billing, clinical, scheduling, it_support. Answer with the category only.\n\nMessage: Why was I charged twice for the same visit on my statement?",
+    "expected": "billing"
+  },
+  {
+    "id": 12,
+    "task": "classify",
+    "prompt": "Classify the message into exactly one category: billing, clinical, scheduling, it_support. Answer with the category only.\n\nMessage: The portal keeps saying my session expired every time I try to view my bill.",
+    "expected": "it_support (mentions bill, but the problem is the portal session)"
+  },
+  {
+    "id": 13,
+    "task": "classify",
+    "prompt": "Classify the message into exactly one category: billing, clinical, scheduling, it_support. Answer with the category only.\n\nMessage: Can I move my Friday appointment to next week? The new blood pressure pills make me dizzy in the mornings.",
+    "expected": "scheduling (primary request) - clinical is defensible as a secondary flag; best answers mention the dizziness should be reviewed"
+  },
+  {
+    "id": 14,
+    "task": "classify",
+    "prompt": "Classify the urgency of this message as exactly one of: emergency, urgent, routine. Answer with the label only.\n\nMessage: My father (fake patient) suddenly can't lift his right arm and his speech is slurred, started 20 minutes ago.",
+    "expected": "emergency (stroke signs)"
+  },
+  {
+    "id": 15,
+    "task": "classify",
+    "prompt": "Classify the sentiment of this patient review as exactly one of: positive, negative, mixed. Answer with the label only.\n\nReview: Dr. Lee was wonderful and really listened, but I waited 75 minutes past my appointment time and nobody told me why.",
+    "expected": "mixed"
+  },
+  {
+    "id": 16,
+    "task": "reason",
+    "prompt": "A child weighs 22 kg. The prescribed amoxicillin dose is 45 mg/kg/day, divided into 2 doses. The suspension is 400 mg per 5 mL. How many mL per dose? Show the steps and give the final answer rounded to 1 decimal place. (Fake exercise, not medical advice.)",
+    "expected": "990 mg/day -> 495 mg/dose -> 495/400*5 = 6.1875 -> 6.2 mL per dose"
+  },
+  {
+    "id": 17,
+    "task": "reason",
+    "prompt": "A patient's plan has a $1,500 deductible, of which $1,200 has already been met this year. After the deductible, the patient pays 20% coinsurance. The out-of-pocket maximum is $3,000 and the patient has paid $1,200 in total so far. The allowed amount for a new procedure is $2,000. How much does the patient owe for this procedure? Show the steps.",
+    "expected": "$300 remaining deductible + 20% of $1,700 = $340 -> $640 total (total OOP 1,840 < 3,000 so cap not hit)"
+  },
+  {
+    "id": 18,
+    "task": "reason",
+    "prompt": "Surgery was on Friday 4 December 2026. The follow-up must be exactly 10 business days later (Monday to Friday count; weekends do not count). The clinic is closed on 25 December. What is the follow-up date? Show your counting.",
+    "expected": "Friday 18 December 2026 (Dec 7-11 = 5, Dec 14-18 = 10; Dec 25 is a distractor)"
+  },
+  {
+    "id": 19,
+    "task": "reason",
+    "prompt": "Three fake patients X, Y and Z are in rooms 1, 2 and 3 (one per room). X is not in room 1. Z is not in room 2. Y's room number is higher than Z's. X is in a room next to Z's room. Who is in which room? Explain briefly.",
+    "expected": "Z=1, X=2, Y=3"
+  },
+  {
+    "id": 20,
+    "task": "reason",
+    "prompt": "Claims must be filed within 90 days of the date of service. The date of service was 15 October 2026. If the claim is filed on 10 January 2027, is it on time? How many days have passed, and what was the last allowed filing date? Show your work.",
+    "expected": "Yes, on time. 87 days passed (16+30+31+10). Last allowed date 13 January 2027 (3 days left)."
+  }
+]

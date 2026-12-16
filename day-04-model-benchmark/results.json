@@ -1,0 +1,365 @@
+{
+  "cold_start_ms": 12784,
+  "results": [
+    {
+      "id": 1,
+      "task": "summarise",
+      "cloud": {
+        "model": "claude-sonnet-5-5",
+        "text": "This 58-year-old man with type 2 diabetes has shown good progress, with HbA1c falling from 8.9% to 7.4% over 3 months on metformin 1000 mg twice daily, along with a 3 kg weight loss, no hypoglycaemia, and a BP of 138/86; his only complaint is occasional loose stools after the evening dose. The plan is to continue metformin but switch the evening dose to extended-release to reduce GI upset, refer him to a dietitian, and recheck HbA1c in 3 months.",
+        "ms": 2015,
+        "in": 214,
+        "out": 176
+      },
+      "local": {
+        "model": "llama3.2:3b",
+        "text": "Here is a 2-sentence summary of the clinic note for a referring doctor:\n\nThis patient, P-10442, a 58-year-old male with type 2 diabetes, has shown an improvement in HbA1c from 8.9% to 7.4% over 3 months on metformin 1000mg twice daily. His current plan is to continue metformin, switch to an extended-release formulation to alleviate gastrointestinal side effects, and refer him to a dietitian for further management.",
+        "ms": 14783,
+        "in": 167,
+        "out": 108
+      }
+    },
+    {
+      "id": 2,
+      "task": "summarise",
+      "cloud": {
+        "model": "claude-sonnet-5-5",
+        "text": "- **Timeline:** Balances over 90 days get a reminder letter. At 120 days unpaid, the patient is offered an interest-free payment plan of 3, 6, or 12 monthly payments.\n- **180+ days:** If there's still no payment or plan, the billing manager reviews the account before any collections referral is made.\n- **Your role:** Never discuss collections with patients. Direct any questions to the billing office at extension 4410.",
+        "ms": 1670,
+        "in": 194,
+        "out": 144
+      },
+      "local": {
+        "model": "llama3.2:3b",
+        "text": "Here is a summary of the billing policy in 3 bullet points:\n\n• Patients with a balance older than 90 days receive a reminder letter after 120 days if the balance is still unpaid.\n• Accounts unpaid after 180 days may be placed on a payment plan with 3, 6, or 12 monthly payments with no interest.\n• Front-desk staff should not discuss collections with patients and should redirect such inquiries to the billing office at extension 4410.",
+        "ms": 11303,
+        "in": 148,
+        "out": 96
+      }
+    },
+    {
+      "id": 3,
+      "task": "summarise",
+      "cloud": {
+        "model": "claude-sonnet-5-5",
+        "text": "On Monday morning, for about an hour and a half, roughly 4 in 10 patients trying to log in to the patient portal couldn't get in because of an expired security certificate on one of our servers; it has been fixed, no patient data was exposed, and we've added automatic reminders so it won't happen again.",
+        "ms": 1341,
+        "in": 171,
+        "out": 97
+      },
+      "local": {
+        "model": "llama3.2:3b",
+        "text": "The clinic's patient portal was temporarily unavailable for about an hour due to a problem with the security certificate on one of the servers, but fortunately, no patient information was compromised.",
+        "ms": 4715,
+        "in": 130,
+        "out": 36
+      }
+    },
+    {
+      "id": 4,
+      "task": "summarise",
+      "cloud": {
+        "model": "claude-sonnet-5-5",
+        "text": "Maria, 2 weeks post knee replacement: since yesterday, redness, warmth, and yellow drainage at incision plus fever of 38.4 °C (possible surgical site infection, needs urgent review); also asks if she should attend Thursday physio and whether insurance covers it.",
+        "ms": 1474,
+        "in": 151,
+        "out": 95
+      },
+      "local": {
+        "model": "llama3.2:3b",
+        "text": "\"Patient with post-op knee replacement complications: redness, warmth, yellow fluid, fever, and scheduled physio. Insurance coverage unclear.\"",
+        "ms": 4754,
+        "in": 126,
+        "out": 29
+      }
+    },
+    {
+      "id": 5,
+      "task": "summarise",
+      "cloud": {
+        "model": "claude-sonnet-5-5",
+        "text": "**Action Items**\n\n1. **Update the Tuesday afternoon clinic template to block 2 slots for urgent same-day visits.** Owner: Lena (scheduling lead). Due: next Friday.\n\n2. **Open a vendor ticket about the fax-to-EHR integration dropping about 5% of referrals.** Owner: Omar (IT). Due: today.\n\n3. **Request report access to pull the list of denied claims from November.** Owner: Priya (Billing), who will make the request to Omar. Due: no date set. It would be worth setting one before the next meeting in 2 weeks.",
+        "ms": 1852,
+        "in": 222,
+        "out": 196
+      },
+      "local": {
+        "model": "llama3.2:3b",
+        "text": "Here are the 3 action items with owners:\n\n1. **Block urgent same-day visit slots**: Owner: Dr. Shah\nAction: Lena (Scheduling Lead) to change the template to block 2 slots for urgent same-day visits by next Friday.\n\n2. **Investigate and fix fax-to-EHR integration issues**: Owner: Omar (IT)\nAction: Omar to open a ticket with the vendor to investigate and resolve the 5% drop in referrals due to integration issues.\n\n3. **Request denied claims report**: Owner: Priya (Billing)\nAction: Priya to request access to the denied claims report from Omar (IT) in order to receive the list of denied claims from November.",
+        "ms": 14405,
+        "in": 160,
+        "out": 143
+      }
+    },
+    {
+      "id": 6,
+      "task": "extract",
+      "cloud": {
+        "model": "claude-sonnet-5-5",
+        "text": "{\"patient_name\":\"Arjun Mehta\",\"date_of_birth\":\"1979-03-14\",\"insurer\":\"BlueStone Health PPO\",\"member_id\":\"BSH-88231-07\",\"appointment_date\":\"2026-12-22\"}",
+        "ms": 1311,
+        "in": 171,
+        "out": 79
+      },
+      "local": {
+        "model": "llama3.2:3b",
+        "text": "{\"patient_name\": \"Arjun Mehta\", \"date_of_birth\": \"1979-03-14\", \"insurer\": \"BlueStone Health PPO\", \"member_id\": \"BSH-88231-07\", \"appointment_date\": \"2026-12-22\"}",
+        "ms": 7270,
+        "in": 129,
+        "out": 60
+      }
+    },
+    {
+      "id": 7,
+      "task": "extract",
+      "cloud": {
+        "model": "claude-sonnet-5-5",
+        "text": "```json\n[\n  {\n    \"name\": \"lisinopril\",\n    \"dose\": \"10 mg\",\n    \"frequency\": \"once daily\"\n  },\n  {\n    \"name\": \"atorvastatin\",\n    \"dose\": \"20 mg\",\n    \"frequency\": \"at bedtime\"\n  },\n  {\n    \"name\": \"ibuprofen\",\n    \"dose\": null,\n    \"frequency\": null\n  },\n  {\n    \"name\": \"paracetamol\",\n    \"dose\": \"500 mg\",\n    \"frequency\": \"every 6 hours as needed for pain, max 4 g per day\"\n  }\n]\n```",
+        "ms": 1942,
+        "in": 134,
+        "out": 191
+      },
+      "local": {
+        "model": "llama3.2:3b",
+        "text": "[\n  {\n    \"name\": \"Lisinopril\",\n    \"dose\": \"10 mg\",\n    \"frequency\": \"once daily\"\n  },\n  {\n    \"name\": \"Atorvastatin\",\n    \"dose\": \"20 mg\",\n    \"frequency\": \"at bedtime\"\n  },\n  {\n    \"name\": \"Ibuprofen\",\n    \"dose\": \"\",\n    \"frequency\": \"\"\n  },\n  {\n    \"name\": \"Paracetamol\",\n    \"dose\": \"500 mg\",\n    \"frequency\": \"every 6 hours\"\n  }\n]",
+        "ms": 14678,
+        "in": 106,
+        "out": 124
+      }
+    },
+    {
+      "id": 8,
+      "task": "extract",
+      "cloud": {
+        "model": "claude-sonnet-5-5",
+        "text": "```json\n{\n  \"claim_id\": \"CLM-2026-55120\",\n  \"cpt_code\": \"99214\",\n  \"billed_amount\": 245.00,\n  \"denial_reason\": \"CO-197: precertification/authorization absent\",\n  \"appeal_deadline\": \"2027-01-01\"\n}\n```",
+        "ms": 2400,
+        "in": 161,
+        "out": 285
+      },
+      "local": {
+        "model": "llama3.2:3b",
+        "text": "{\"claim_id\": \"CLM-2026-55120\", \"cpt_code\": \"99214\", \"billed_amount\": 245.0, \"denial_reason\": \"CO-197: precertification/authorization absent\", \"appeal_deadline\": \"2026-11-02\"}",
+        "ms": 12354,
+        "in": 123,
+        "out": 64
+      }
+    },
+    {
+      "id": 9,
+      "task": "extract",
+      "cloud": {
+        "model": "claude-sonnet-5-5",
+        "text": "{\"bp_systolic\": 142, \"bp_diastolic\": 91, \"heart_rate\": 88, \"temperature_c\": 37.5, \"spo2_percent\": 96}",
+        "ms": 1344,
+        "in": 139,
+        "out": 110
+      },
+      "local": {
+        "model": "llama3.2:3b",
+        "text": "{\"bp_systolic\":142,\"bp_diastolic\":91,\"heart_rate\":88,\"temperature_c\":99.5,\"spo2_percent\":96}",
+        "ms": 7009,
+        "in": 109,
+        "out": 34
+      }
+    },
+    {
+      "id": 10,
+      "task": "extract",
+      "cloud": {
+        "model": "claude-sonnet-5-5",
+        "text": "```json\n{\n  \"requester\": \"Nurse Tom Reyes\",\n  \"department\": \"Pediatrics\",\n  \"device\": \"Label printer at nurses station 2 (asset LP-2231)\",\n  \"issue\": \"Printer stopped printing specimen labels about an hour ago; staff are hand-writing labels as a workaround, which is a patient-safety risk.\",\n  \"urgency\": \"high\"\n}\n```",
+        "ms": 1306,
+        "in": 151,
+        "out": 135
+      },
+      "local": {
+        "model": "llama3.2:3b",
+        "text": "{\"requester\": \"Nurse Tom Reyes\", \"department\": \"Pediatrics\", \"device\": \"LP-2231\", \"issue\": \"Label printer stopped working\", \"urgency\": \"high\"}",
+        "ms": 8411,
+        "in": 110,
+        "out": 43
+      }
+    },
+    {
+      "id": 11,
+      "task": "classify",
+      "cloud": {
+        "model": "claude-sonnet-5-5",
+        "text": "billing",
+        "ms": 755,
+        "in": 66,
+        "out": 4
+      },
+      "local": {
+        "model": "llama3.2:3b",
+        "text": "billing",
+        "ms": 1356,
+        "in": 64,
+        "out": 2
+      }
+    },
+    {
+      "id": 12,
+      "task": "classify",
+      "cloud": {
+        "model": "claude-sonnet-5-5",
+        "text": "it_support",
+        "ms": 1076,
+        "in": 70,
+        "out": 5
+      },
+      "local": {
+        "model": "llama3.2:3b",
+        "text": "billing",
+        "ms": 669,
+        "in": 67,
+        "out": 2
+      }
+    },
+    {
+      "id": 13,
+      "task": "classify",
+      "cloud": {
+        "model": "claude-sonnet-5-5",
+        "text": "scheduling",
+        "ms": 3142,
+        "in": 84,
+        "out": 276
+      },
+      "local": {
+        "model": "llama3.2:3b",
+        "text": "scheduling",
+        "ms": 774,
+        "in": 73,
+        "out": 3
+      }
+    },
+    {
+      "id": 14,
+      "task": "classify",
+      "cloud": {
+        "model": "claude-sonnet-5-5",
+        "text": "emergency",
+        "ms": 1606,
+        "in": 87,
+        "out": 5
+      },
+      "local": {
+        "model": "llama3.2:3b",
+        "text": "Urgent",
+        "ms": 1579,
+        "in": 77,
+        "out": 4
+      }
+    },
+    {
+      "id": 15,
+      "task": "classify",
+      "cloud": {
+        "model": "claude-sonnet-5-5",
+        "text": "mixed",
+        "ms": 742,
+        "in": 91,
+        "out": 5
+      },
+      "local": {
+        "model": "llama3.2:3b",
+        "text": "Mixed",
+        "ms": 1298,
+        "in": 77,
+        "out": 2
+      }
+    },
+    {
+      "id": 16,
+      "task": "reason",
+      "cloud": {
+        "model": "claude-sonnet-5-5",
+        "text": "**Step 1: Total daily dose**\n22 kg × 45 mg/kg/day = 990 mg/day\n\n**Step 2: Dose per administration (divided into 2)**\n990 mg ÷ 2 = 495 mg per dose\n\n**Step 3: Convert to volume**\nThe concentration is 400 mg per 5 mL, which is 80 mg/mL.\n\n495 mg ÷ 80 mg/mL = 6.1875 mL\n\n**Final answer: ≈ 6.2 mL per dose**, given twice daily.\n\n(Practice exercise only. In real practice, dosing should be verified by a pharmacist or prescriber, and measurable volumes depend on the dosing device used.)",
+        "ms": 2209,
+        "in": 116,
+        "out": 232
+      },
+      "local": {
+        "model": "llama3.2:3b",
+        "text": "To find the volume of the suspension needed for each dose, we need to follow these steps:\n\n1. Calculate the total daily dose:\n   Total daily dose = prescribed dose x weight in kg\n   Total daily dose = 45 mg/kg x 22 kg\n   Total daily dose = 990 mg\n\n2. Since the dose is divided into 2, we need to find the dose per dose:\n   Dose per dose = Total daily dose / 2\n   Dose per dose = 990 mg / 2\n   Dose per dose = 495 mg\n\n3. Now, we need to find out how many mL are needed for 495 mg:\n   The suspension is 400 mg per 5 mL\n   To find out how many mL are needed for 495 mg, we can divide 495 by 400:\n   495 mg / 400 mg = 1.2375 mL\n\n4. Since we can't have a fraction of a mL, we need to round to 1 decimal place.\n   Rounded dose per dose = 1.2 mL\n\nSo, the suspension is needed 1.2 mL per dose.",
+        "ms": 26086,
+        "in": 91,
+        "out": 238
+      }
+    },
+    {
+      "id": 17,
+      "task": "reason",
+      "cloud": {
+        "model": "claude-sonnet-5-5",
+        "text": "**Step 1: Remaining deductible**\n$1,500 − $1,200 = **$300** still to meet.\n\n**Step 2: Apply the deductible to the allowed amount**\nThe patient pays the first $300 of the $2,000 allowed amount.\nRemaining allowed amount after the deductible: $2,000 − $300 = **$1,700**\n\n**Step 3: Apply coinsurance**\n20% × $1,700 = **$340**\n\n**Step 4: Total patient responsibility before checking the out-of-pocket max**\n$300 + $340 = **$640**\n\n**Step 5: Check the out-of-pocket maximum**\n- Paid so far: $1,200\n- Out-of-pocket max: $3,000\n- Room left before hitting the max: $3,000 − $1,200 = $1,800\n\nSince $640 is less than $1,800, the cap doesn't apply. The patient's year-to-date spending would be $1,200 + $640 = $1,840, still below $3,000.\n\n**Answer: The patient owes $640** for this procedure ($300 deductible + $340 coinsurance). The insurer pays the remaining $1,360.\n\n(This assumes the procedure is in-network, the allowed amount is what the provider may char",
+        "ms": 3101,
+        "in": 131,
+        "out": 400
+      },
+      "local": {
+        "model": "llama3.2:3b",
+        "text": "To find out how much the patient owes for the new procedure, we need to follow these steps:\n\n1. Deductible: The patient has already met the deductible of $1,200, so we subtract this from the total cost of the procedure:\n\n$2,000 (procedure cost) - $1,200 (deductible) = $800\n\nThis means the patient is responsible for paying the remaining amount after the deductible.\n\n2. Coinsurance: The patient now pays 20% coinsurance on the remaining amount:\n\n$800 (remaining amount) x 0.20 (coinsurance rate) = $160\n\nThis is the amount the patient pays for the coinsurance portion of the procedure.\n\n3. Total out-of-pocket maximum: The patient's out-of-pocket maximum is $3,000. Since the patient has already paid $1,200 in total, we subtract this from the maximum to find the remaining out-of-pocket amount:\n\n$3,000 (out-of-pocket maximum) - $1,200 (patient's total paid) = $1,800\n\nThis is the amount the patient is responsible for paying in addition to the coinsurance.\n\n4. Total amount owed: We add the coinsurance amount to the remaining out-of-pocket amount:\n\n$160 (coinsurance) + $1,800 (remaining out-of-pocket) = $1,960\n\nThis is the total amount the patient owes for the new procedure.\n\nTherefore, the patient owes $1,960 for the new procedure.",
+        "ms": 33248,
+        "in": 114,
+        "out": 307
+      }
+    },
+    {
+      "id": 18,
+      "task": "reason",
+      "cloud": {
+        "model": "claude-sonnet-5-5",
+        "text": "**Follow-up date: Friday, 18 December 2026**\n\nCounting starts the business day after surgery (Friday 4 Dec), skipping weekends:\n\n| Business day | Date |\n|---|---|\n| 1 | Mon 7 Dec |\n| 2 | Tue 8 Dec |\n| 3 | Wed 9 Dec |\n| 4 | Thu 10 ",
+        "ms": 3103,
+        "in": 86,
+        "out": 400
+      },
+      "local": {
+        "model": "llama3.2:3b",
+        "text": "To find the follow-up date, let's count the business days:\n\nSurgery date: Friday, 4 December 2026\nFollow-up date: 10 business days later\n\nCounting the business days:\n\n1. 4 December 2026 (Friday) - 1st business day\n2. 7 December 2026 (Monday) - 2nd business day\n3. 8 December 2026 (Tuesday) - 3rd business day\n4. 9 December 2026 (Wednesday) - 4th business day\n5. 10 December 2026 (Thursday) - 5th business day\n6. 13 December 2026 (Monday) - 6th business day\n7. 14 December 2026 (Tuesday) - 7th business day\n8. 15 December 2026 (Wednesday) - 8th business day\n9. 16 December 2026 (Thursday) - 9th business day\n10. 17 December 2026 (Friday) - 10th business day\n\nThe clinic is closed on 25 December, so we need to exclude that day from the count.\n\nUpdated count:\n\n1. 4 December 2026 (Friday) - 1st business day\n2. 7 December 2026 (Monday) - 2nd business day\n3. 8 December 2026 (Tuesday) - 3rd business day\n4. 9 December 2026 (Wednesday) - 4th business day\n5. 10 December 2026 (Thursday) - 5th business day\n6. 13 December 2026 (Monday) - 6th business day\n7. 14 December 2026 (Tuesday) - 7th business day\n8. 15 December 2026 (Wednesday) - 8th business day\n9. 16 December 2026 (Thursday",
+        "ms": 39444,
+        "in": 79,
+        "out": 400
+      }
+    },
+    {
+      "id": 19,
+      "task": "reason",
+      "cloud": {
+        "model": "claude-sonnet-5-5",
+        "text": "Let's test the possible arrangements, using the notation (room 1, room 2, room 3).\n\n**Constraints:**\n1. X is not in room 1.\n2. Z is not in room 2.\n3. Y's room number is higher than Z's.\n4. X's room is adjacent to Z's room.\n\n**Where can Z be?** Z is in room 1 or 3 (not 2). If Z were in room 3, Y could not have a higher room number, so Z is in room 1.\n\n**Then:** X is adjacent to Z, so X is in room 2. That leaves Y in room 3.\n\n**Check:**\n- X is not in room 1 ✓ (X is in room 2)\n- Z is not in room 2 ✓ (Z is in room 1)\n- Y (3) is higher than Z (1) ✓\n- X (2) is next to Z (1) ✓\n\n**Answer:** Z is in room 1, X is in room 2, and Y is in room 3.",
+        "ms": 2801,
+        "in": 97,
+        "out": 305
+      },
+      "local": {
+        "model": "llama3.2:3b",
+        "text": "Based on the given information:\n\n1. X is not in room 1.\n2. Z is not in room 2.\n3. Y's room number is higher than Z's.\n4. X is in a room next to Z's room.\n\nFrom point 3, we know Y is in room 3. Since Y is in room 3, and Z is not in room 2, Z must be in room 1.\n\nSince X is next to Z's room, X must be in room 2.\n\nTherefore, the patients are:\n\n* X: room 2\n* Y: room 3\n* Z: room 1",
+        "ms": 13303,
+        "in": 95,
+        "out": 134
+      }
+    },
+    {
+      "id": 20,
+      "task": "reason",
+      "cloud": {
+        "model": "claude-sonnet-5-5",
+        "text": "**Yes, the claim is on time.** It was filed 87 days after the date of service, 3 days before the deadline.\n\n**Last allowed filing date (day 90)**\n\nI count from 15 October 2026 as day 0, so the day after service is day 1.\n\n| Step | Days counted | Running total |\n|---|",
+        "ms": 3545,
+        "in": 84,
+        "out": 400
+      },
+      "local": {
+        "model": "llama3.2:3b",
+        "text": "To determine if the claim is filed on time, we need to calculate the number of days between the date of service and the filing date.\n\nDate of service: 15 October 2026\nFiling date: 10 January 2027\n\nFirst, we need to calculate the number of days from 15 October 2026 to 31 December 2026:\n\n15 October 2026 to 31 December 2026 = 73 days (approximately)\n\nSince 31 December 2026 is included in the calculation, we need to add the remaining days from 1 January 2027 to 10 January 2027:\n\n1 January 2027 to 10 January 2027 = 9 days\n\nTotal days from 15 October 2026 to 10 January 2027 = 73 days + 9 days = 82 days\n\nSince 82 days have passed, we need to add these days to the last allowed filing date, which is 90 days after the date of service:\n\nLast allowed filing date = 15 October 2026 + 90 days\nLast allowed filing date = 14 December 2026\n\nSince the filing date (10 January 2027) is after the last allowed filing date (14 December 2026), the claim is not filed on time.",
+        "ms": 29017,
+        "in": 88,
+        "out": 268
+      }
+    }
+  ]
+}
