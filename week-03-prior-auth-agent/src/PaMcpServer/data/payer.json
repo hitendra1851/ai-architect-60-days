@@ -1,0 +1,405 @@
+{
+ "payer": "Northwind Health Plan (synthetic)",
+ "plans": {
+  "NW-MA-GOLD": "Northwind Medicare Advantage Gold",
+  "NW-COMM-PPO": "Northwind Commercial PPO"
+ },
+ "members": [
+  {
+   "member_id": "NW100001",
+   "coverage_id": "w3-p01-cov",
+   "plan_id": "NW-MA-GOLD",
+   "start": "2024-01-01",
+   "end": null,
+   "status": "active"
+  },
+  {
+   "member_id": "NW100002",
+   "coverage_id": "w3-p02-cov",
+   "plan_id": "NW-COMM-PPO",
+   "start": "2024-01-01",
+   "end": null,
+   "status": "active"
+  },
+  {
+   "member_id": "NW100003",
+   "coverage_id": "w3-p03-cov",
+   "plan_id": "NW-MA-GOLD",
+   "start": "2024-01-01",
+   "end": null,
+   "status": "active"
+  },
+  {
+   "member_id": "NW100004",
+   "coverage_id": "w3-p04-cov",
+   "plan_id": "NW-MA-GOLD",
+   "start": "2024-01-01",
+   "end": null,
+   "status": "active"
+  },
+  {
+   "member_id": "NW100005",
+   "coverage_id": "w3-p05-cov",
+   "plan_id": "NW-MA-GOLD",
+   "start": "2024-01-01",
+   "end": null,
+   "status": "active"
+  },
+  {
+   "member_id": "NW100006",
+   "coverage_id": "w3-p06-cov",
+   "plan_id": "NW-COMM-PPO",
+   "start": "2024-01-01",
+   "end": null,
+   "status": "active"
+  },
+  {
+   "member_id": "NW100007",
+   "coverage_id": "w3-p07-cov",
+   "plan_id": "NW-MA-GOLD",
+   "start": "2024-01-01",
+   "end": null,
+   "status": "active"
+  },
+  {
+   "member_id": "NW100008",
+   "coverage_id": "w3-p08-cov",
+   "plan_id": "NW-MA-GOLD",
+   "start": "2024-01-01",
+   "end": null,
+   "status": "active"
+  },
+  {
+   "member_id": "NW100009",
+   "coverage_id": "w3-p09-cov",
+   "plan_id": "NW-COMM-PPO",
+   "start": "2024-01-01",
+   "end": null,
+   "status": "active"
+  },
+  {
+   "member_id": "NW100010",
+   "coverage_id": "w3-p10-cov",
+   "plan_id": "NW-MA-GOLD",
+   "start": "2024-01-01",
+   "end": null,
+   "status": "active"
+  },
+  {
+   "member_id": "NW100011",
+   "coverage_id": "w3-p11-cov",
+   "plan_id": "NW-MA-GOLD",
+   "start": "2023-01-01",
+   "end": null,
+   "status": "active"
+  },
+  {
+   "member_id": "NW100012",
+   "coverage_id": "w3-p12-cov",
+   "plan_id": "NW-MA-GOLD",
+   "start": "2023-01-01",
+   "end": null,
+   "status": "active"
+  },
+  {
+   "member_id": "NW100013",
+   "coverage_id": "w3-p13-cov",
+   "plan_id": "NW-MA-GOLD",
+   "start": "2023-01-01",
+   "end": null,
+   "status": "active"
+  },
+  {
+   "member_id": "NW100014",
+   "coverage_id": "w3-p14-cov",
+   "plan_id": "NW-COMM-PPO",
+   "start": "2023-01-01",
+   "end": null,
+   "status": "active"
+  },
+  {
+   "member_id": "NW100015",
+   "coverage_id": "w3-p15-cov",
+   "plan_id": "NW-MA-GOLD",
+   "start": "2023-01-01",
+   "end": "2026-10-31",
+   "status": "cancelled"
+  },
+  {
+   "member_id": "NW100016",
+   "coverage_id": "w3-p16-cov",
+   "plan_id": "NW-MA-GOLD",
+   "start": "2023-01-01",
+   "end": null,
+   "status": "active"
+  },
+  {
+   "member_id": "NW100017",
+   "coverage_id": "w3-p17-cov",
+   "plan_id": "NW-COMM-PPO",
+   "start": "2022-01-01",
+   "end": null,
+   "status": "active"
+  },
+  {
+   "member_id": "NW100018",
+   "coverage_id": "w3-p18-cov",
+   "plan_id": "NW-COMM-PPO",
+   "start": "2022-01-01",
+   "end": null,
+   "status": "active"
+  },
+  {
+   "member_id": "NW100019",
+   "coverage_id": "w3-p19-cov",
+   "plan_id": "NW-COMM-PPO",
+   "start": "2022-01-01",
+   "end": null,
+   "status": "active"
+  },
+  {
+   "member_id": "NW100020",
+   "coverage_id": "w3-p20-cov",
+   "plan_id": "NW-COMM-PPO",
+   "start": "2022-01-01",
+   "end": null,
+   "status": "active"
+  },
+  {
+   "member_id": "NW100021",
+   "coverage_id": "w3-p21-cov",
+   "plan_id": "NW-MA-GOLD",
+   "start": "2023-01-01",
+   "end": null,
+   "status": "active"
+  },
+  {
+   "member_id": "NW100022",
+   "coverage_id": "w3-p22-cov",
+   "plan_id": "NW-MA-GOLD",
+   "start": "2023-01-01",
+   "end": null,
+   "status": "active"
+  },
+  {
+   "member_id": "NW100023",
+   "coverage_id": "w3-p23-cov",
+   "plan_id": "NW-MA-GOLD",
+   "start": "2023-01-01",
+   "end": null,
+   "status": "active"
+  },
+  {
+   "member_id": "NW100024",
+   "coverage_id": "w3-p24-cov",
+   "plan_id": "NW-MA-GOLD",
+   "start": "2023-01-01",
+   "end": null,
+   "status": "active"
+  },
+  {
+   "member_id": "NW100025",
+   "coverage_id": "w3-p25-cov",
+   "plan_id": "NW-MA-GOLD",
+   "start": "2023-01-01",
+   "end": null,
+   "status": "active"
+  },
+  {
+   "member_id": "NW100027",
+   "coverage_id": "w3-p27-cov",
+   "plan_id": "NW-MA-GOLD",
+   "start": "2023-01-01",
+   "end": null,
+   "status": "active"
+  },
+  {
+   "member_id": "NW100028",
+   "coverage_id": "w3-p28-cov",
+   "plan_id": "NW-MA-GOLD",
+   "start": "2024-01-01",
+   "end": null,
+   "status": "active"
+  },
+  {
+   "member_id": "NW100029",
+   "coverage_id": "w3-p29-cov",
+   "plan_id": "NW-MA-GOLD",
+   "start": "2023-01-01",
+   "end": null,
+   "status": "active"
+  },
+  {
+   "member_id": "NW100030",
+   "coverage_id": "w3-p30-cov",
+   "plan_id": "NW-COMM-PPO",
+   "start": "2022-01-01",
+   "end": null,
+   "status": "active"
+  }
+ ],
+ "pa_requirements": [
+  {
+   "plan_id": "NW-MA-GOLD",
+   "code": "RX-SEMA-1",
+   "policy_id": "POL-GLP1-T2D"
+  },
+  {
+   "plan_id": "NW-COMM-PPO",
+   "code": "RX-SEMA-1",
+   "policy_id": "POL-GLP1-T2D"
+  },
+  {
+   "plan_id": "NW-MA-GOLD",
+   "code": "72148",
+   "policy_id": "POL-MRI-LSPINE"
+  },
+  {
+   "plan_id": "NW-MA-GOLD",
+   "code": "J2350",
+   "policy_id": "POL-OCREVUS"
+  },
+  {
+   "plan_id": "NW-COMM-PPO",
+   "code": "J2350",
+   "policy_id": "POL-OCREVUS"
+  },
+  {
+   "plan_id": "NW-MA-GOLD",
+   "code": "J0585",
+   "policy_id": "POL-BOTOX-MIGRAINE"
+  },
+  {
+   "plan_id": "NW-COMM-PPO",
+   "code": "J0585",
+   "policy_id": "POL-BOTOX-MIGRAINE"
+  }
+ ],
+ "policies": [
+  {
+   "policy_id": "POL-GLP1-T2D",
+   "title": "GLP-1 receptor agonists for type 2 diabetes",
+   "versions": [
+    {
+     "version": "2025.1",
+     "effective_from": "2025-01-01",
+     "effective_to": "2026-11-30",
+     "rule": "glp1-c1 AND glp1-c2 AND glp1-c3",
+     "criteria": [
+      {
+       "id": "glp1-c1",
+       "text": "Active, confirmed diagnosis of type 2 diabetes mellitus (ICD-10 E11.x). Type 1 diabetes, prediabetes or obesity alone do not qualify."
+      },
+      {
+       "id": "glp1-c2",
+       "text": "HbA1c of 7.0% or higher, from a valid (final) lab result dated within 180 days before the date of service."
+      },
+      {
+       "id": "glp1-c3",
+       "text": "Trial of metformin for at least 90 consecutive days, OR documented intolerance or contraindication to metformin. Stopping for any other reason does not count."
+      }
+     ]
+    },
+    {
+     "version": "2026.2",
+     "effective_from": "2026-12-01",
+     "effective_to": null,
+     "rule": "glp1-c1 AND glp1-c2 AND glp1-c3",
+     "change_note": "HbA1c window shortened from 180 to 90 days.",
+     "criteria": [
+      {
+       "id": "glp1-c1",
+       "text": "Active, confirmed diagnosis of type 2 diabetes mellitus (ICD-10 E11.x). Type 1 diabetes, prediabetes or obesity alone do not qualify."
+      },
+      {
+       "id": "glp1-c2",
+       "text": "HbA1c of 7.0% or higher, from a valid (final) lab result dated within 90 days before the date of service."
+      },
+      {
+       "id": "glp1-c3",
+       "text": "Trial of metformin for at least 90 consecutive days, OR documented intolerance or contraindication to metformin. Stopping for any other reason does not count."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "policy_id": "POL-MRI-LSPINE",
+   "title": "MRI of the lumbar spine for low back pain",
+   "versions": [
+    {
+     "version": "2025.1",
+     "effective_from": "2025-06-01",
+     "effective_to": null,
+     "rule": "mri-c1 AND (mri-c2 OR mri-c3)",
+     "criteria": [
+      {
+       "id": "mri-c1",
+       "text": "Diagnosis of low back pain (ICD-10 M54.5x) on the problem list."
+      },
+      {
+       "id": "mri-c2",
+       "text": "At least 6 weeks (42 days) of conservative therapy (physical therapy and/or anti-inflammatory medication) documented before the date of service."
+      },
+      {
+       "id": "mri-c3",
+       "text": "A red flag documented in the notes: new neurological deficit (e.g. weakness, foot drop), suspected cauda equina, history of cancer, fever or suspected infection, or major trauma."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "policy_id": "POL-OCREVUS",
+   "title": "Ocrelizumab (Ocrevus) for multiple sclerosis",
+   "versions": [
+    {
+     "version": "2026.1",
+     "effective_from": "2026-01-01",
+     "effective_to": null,
+     "rule": "ocr-c1 AND ocr-c2 AND ocr-c3",
+     "criteria": [
+      {
+       "id": "ocr-c1",
+       "text": "Active diagnosis of relapsing or primary progressive multiple sclerosis (ICD-10 G35)."
+      },
+      {
+       "id": "ocr-c2",
+       "text": "Prescribed by or in consultation with a neurologist."
+      },
+      {
+       "id": "ocr-c3",
+       "text": "Hepatitis B surface antigen screening with a NEGATIVE result within 12 months before the date of service."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "policy_id": "POL-BOTOX-MIGRAINE",
+   "title": "OnabotulinumtoxinA (Botox) for chronic migraine prevention",
+   "versions": [
+    {
+     "version": "2026.1",
+     "effective_from": "2026-01-01",
+     "effective_to": null,
+     "rule": "btx-c1 AND btx-c2 AND btx-c3",
+     "criteria": [
+      {
+       "id": "btx-c1",
+       "text": "Diagnosis of chronic migraine (ICD-10 G43.7x). Episodic migraine does not qualify."
+      },
+      {
+       "id": "btx-c2",
+       "text": "At least 15 headache days per month documented in the notes."
+      },
+      {
+       "id": "btx-c3",
+       "text": "Trial of preventive medicines from at least TWO different classes (anticonvulsant such as topiramate or divalproex; beta blocker such as propranolol; tricyclic such as amitriptyline), each for at least 8 weeks (56 days)."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

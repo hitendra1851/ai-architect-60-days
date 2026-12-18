@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How it works: MCP servers and the AI agent (Week 3)</title>
+<style>
+  :root {
+    --bg: #fbfaf7; --fg: #1f2328; --muted: #5b6470; --line: #e4e1da;
+    --accent: #b4532a; --code-bg: #1e1f24; --code-fg: #e6e6e6; --chip: #f1ede4;
+    --model: #6b3fa0; --code-step: #2a6f4f;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #17181c; --fg: #e8e6e1; --muted: #a3a8b0; --line: #2c2e34;
+            --accent: #e48a5c; --code-bg: #0f1013; --chip: #24262c; --model: #b48ae6; --code-step: #6fc39b; }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+         font: 16px/1.65 -apple-system, "Segoe UI", system-ui, sans-serif; }
+  .layout { display: grid; grid-template-columns: 260px minmax(0, 1fr); max-width: 1180px; margin: 0 auto; }
+  nav { position: sticky; top: 0; height: 100vh; overflow-y: auto; padding: 32px 20px; border-right: 1px solid var(--line); font-size: 14px; }
+  nav .title { font-weight: 700; margin-bottom: 16px; }
+  nav a { display: block; color: var(--muted); text-decoration: none; padding: 4px 0; }
+  nav a:hover { color: var(--accent); }
+  nav a.sub { padding-left: 14px; }
+  main { padding: 40px 48px 120px; max-width: 860px; }
+  h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 8px; }
+  h2 { font-size: 1.5rem; margin: 64px 0 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+  h3 { font-size: 1.15rem; margin: 36px 0 8px; }
+  .lede { color: var(--muted); font-size: 1.1rem; margin-bottom: 32px; }
+  code { font-family: "Cascadia Code", Consolas, ui-monospace, monospace; font-size: 0.88em;
+         background: var(--chip); padding: 1px 5px; border-radius: 4px; }
+  pre { background: var(--code-bg); color: var(--code-fg); padding: 16px 18px; border-radius: 8px;
+        overflow-x: auto; font-size: 13.5px; line-height: 1.55; }
+  pre code { background: none; padding: 0; font-size: inherit; color: inherit; }
+  .c { color: #8b949e; font-style: italic; }   /* comment */
+  .k { color: #ff9f7a; }                       /* keyword-ish highlight */
+  .s { color: #a5d6a7; }                       /* string */
+  table { border-collapse: collapse; width: 100%; margin: 16px 0; font-size: 15px; }
+  th, td { border-bottom: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { font-weight: 600; color: var(--muted); }
+  .callout { border-left: 4px solid var(--accent); background: var(--chip); padding: 12px 16px; border-radius: 0 8px 8px 0; margin: 20px 0; }
+  .steps { list-style: none; padding: 0; counter-reset: s; }
+  .steps li { counter-increment: s; position: relative; padding: 10px 12px 10px 52px; border-bottom: 1px solid var(--line); }
+  .steps li::before { content: counter(s); position: absolute; left: 10px; top: 10px; width: 28px; height: 28px;
+                      border-radius: 50%; background: var(--chip); text-align: center; font-weight: 700; line-height: 28px; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 700; padding: 1px 8px; border-radius: 10px; margin-right: 6px; }
+  .tag.code { color: var(--code-step); border: 1px solid var(--code-step); }
+  .tag.model { color: var(--model); border: 1px solid var(--model); }
+  .file { font-size: 13px; color: var(--muted); margin: -4px 0 8px; }
+  .diagram { font-family: "Cascadia Code", Consolas, monospace; font-size: 13px; white-space: pre; overflow-x: auto;
+             background: var(--chip); padding: 16px; border-radius: 8px; line-height: 1.45; }
+  @media (max-width: 860px) { .layout { grid-template-columns: 1fr; } nav { display: none; } main { padding: 24px 18px 80px; } }
+</style>
+</head>
+<body>
+<div class="layout">
+<nav>
+  <div class="title">Week 3: Prior auth agent</div>
+  <a href="#overview">Overview</a>
+  <a href="#mcp">Part 1: The MCP server</a>
+  <a class="sub" href="#mcp-package">1. Add the package</a>
+  <a class="sub" href="#mcp-start">2. Start the server</a>
+  <a class="sub" href="#mcp-tools">3. Write the tools</a>
+  <a class="sub" href="#mcp-rules">Tool design rules</a>
+  <a class="sub" href="#mcp-data">The data layer</a>
+  <a href="#agent">Part 2: The agent</a>
+  <a class="sub" href="#agent-client">1. Connect to MCP</a>
+  <a class="sub" href="#agent-llm">2. Create the LLM client</a>
+  <a class="sub" href="#agent-build">3. Build the agent</a>
+  <a class="sub" href="#agent-prompt">4. Write the prompt</a>
+  <a href="#workflow">Part 3: Workflow vs. free agent</a>
+  <a class="sub" href="#wf-steps">The 8 steps</a>
+  <a class="sub" href="#wf-rule">RuleEvaluator</a>
+  <a class="sub" href="#wf-single">The single agent</a>
+  <a class="sub" href="#wf-eval">Evaluation</a>
+  <a href="#mock">Part 4: MockChatClient</a>
+  <a class="sub" href="#mock-why">Why a fake model?</a>
+  <a class="sub" href="#mock-contract">The IChatClient contract</a>
+  <a class="sub" href="#mock-loop">One review, turn by turn</a>
+  <a class="sub" href="#mock-reviewer">Reviewer personality</a>
+  <a class="sub" href="#mock-single">Single-agent personality</a>
+  <a class="sub" href="#mock-helpers">Helpers and Results</a>
+  <a class="sub" href="#mock-rules">MockRules</a>
+  <a class="sub" href="#mock-takeaways">Takeaways</a>
+  <a href="#rule">Part 5: RuleEvaluator</a>
+  <a class="sub" href="#rule-why">Why code, not the model</a>
+  <a class="sub" href="#rule-grammar">The grammar</a>
+  <a class="sub" href="#rule-code">The code, function by function</a>
+  <a class="sub" href="#rule-trace">A full trace</a>
+  <a class="sub" href="#rule-pipe">Why | and not ||</a>
+  <a class="sub" href="#rule-failsafe">Fail-safe behaviour</a>
+  <a class="sub" href="#rule-limits">Limits and ideas</a>
+  <a href="#recipe">Recipe: build your own</a>
+  <a href="#run">Run it</a>
+</nav>
+
+<main>
+<h1>How to build an MCP server and an AI agent</h1>
+<p class="lede">A walkthrough of the Week 3 prior authorization project: two MCP servers written in C#, an agent that uses them, and why the workflow around the model matters more than the model.</p>
+
+<section id="overview">
+<h2>Overview</h2>
+<p>The project has <strong>two programs</strong> that talk to each other:</p>
+<div class="diagram">┌──────────────────────────────┐   stdio (JSON-RPC)   ┌───────────────────────────────┐
+│ PaAgent  (the AI agent)      │ ───────────────────▶ │ PaMcpServer --role clinical   │  5 tools (EHR data)
+│  - starts both servers       │                      └───────────────────────────────┘
+│  - runs the 8-step workflow  │   stdio (JSON-RPC)   ┌───────────────────────────────┐
+│  - calls the LLM once        │ ───────────────────▶ │ PaMcpServer --role payer      │  3 tools (insurance data)
+└──────────────────────────────┘                      └───────────────────────────────┘</div>
+<ul>
+  <li><strong>MCP server</strong>: a program that offers <em>tools</em>. Each tool is a function with a name, a description and typed inputs. Any MCP client can find these tools and call them.</li>
+  <li><strong>AI agent</strong>: an LLM in a loop. It gets instructions and a list of tools, decides which tool to call, reads the result, and repeats until it can answer.</li>
+</ul>
+</section>
+
+<!-- ============================================================ -->
+<section id="mcp">
+<h2>Part 1: The MCP server <code>src/PaMcpServer</code></h2>
+
+<h3 id="mcp-package">Step 1: Add the package</h3>
+<p class="file">PaMcpServer.csproj</p>
+<pre><code>&lt;PackageReference Include="ModelContextProtocol" Version="2.4.1" /&gt;
+&lt;PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.16" /&gt;</code></pre>
+<p><code>ModelContextProtocol</code> is the official C# MCP SDK. Hosting gives you dependency injection and logging.</p>
+
+<h3 id="mcp-start">Step 2: Start the server</h3>
+<p class="file">PaMcpServer/Program.cs</p>
+<pre><code>var builder = Host.CreateEmptyApplicationBuilder(settings: null);
+builder.Logging.AddConsole(o =&gt; o.LogToStandardErrorThreshold = LogLevel.Trace); <span class="c">// logs → stderr</span>
+
+var mcp = builder.Services.AddMcpServer(o =&gt; o.ServerInfo = new() { Name = $"pa-{role}", Version = "0.3.0" })
+    .WithStdioServerTransport();          <span class="c">// talk over stdin/stdout</span>
+
+if (role == "clinical")
+{
+    builder.Services.AddSingleton(EhrStore.Load(Path.Combine(dataDir, "ehr-bundle.json")));  <span class="c">// data source</span>
+    mcp.WithTools&lt;ClinicalTools&gt;();                                                        <span class="c">// register tools</span>
+}
+else
+{
+    builder.Services.AddSingleton(PayerStore.Load(Path.Combine(dataDir, "payer.json")));
+    mcp.WithTools&lt;PayerTools&gt;();
+}
+
+await builder.Build().RunAsync();</code></pre>
+<p>What each part does:</p>
+<ul>
+  <li><strong><code>WithStdioServerTransport()</code></strong>: the client starts this program as a child process and sends JSON-RPC messages through stdin and stdout.</li>
+  <li><strong>Logs go to stderr.</strong> This is the most common mistake when building an MCP server. Anything written to stdout, even a stray <code>Console.WriteLine</code>, breaks the protocol.</li>
+  <li><strong>One program, two roles.</strong> <code>--role clinical</code> and <code>--role payer</code> load different data and different tools. Each role runs as its own process, so the payer side can never read the clinical data.</li>
+  <li><strong>Dependency injection</strong>: <code>AddSingleton(EhrStore...)</code> makes the data store available to the tool classes through their constructors.</li>
+</ul>
+
+<h3 id="mcp-tools">Step 3: Write the tools</h3>
+<p class="file">PaMcpServer/Tools/ClinicalTools.cs</p>
+<pre><code>[McpServerToolType]                                   <span class="c">// "this class contains tools"</span>
+public sealed class ClinicalTools(EhrStore ehr, ILogger&lt;ClinicalTools&gt; log)
+{
+    [McpServerTool(Name = "get_lab_results", ReadOnly = true, Idempotent = true, OpenWorld = false)]
+    [Description("List the patient's valid lab results, newest first ... Filter with loinc_code ...")]
+    public string GetLabResults(
+        [Description("The patient_id from the order.")] string patient_id,
+        [Description("Optional LOINC code to filter on.")] string? loinc_code = null,
+        [Description("Optional YYYY-MM-DD, normally the date of service.")] string? as_of = null)
+    {
+        if (Check(patient_id) is { } error) return error;      <span class="c">// validate, return JSON error</span>
+        var items = ehr.ForPatient("Observation", patient_id)
+            .Where(o =&gt; (string?)o["status"] is "final" or "amended" or "corrected")  <span class="c">// drop bad records</span>
+            ...
+            ["days_before_service"] = daysBefore,              <span class="c">// date math done here, not by the model</span>
+        return new JsonObject { ... }.ToJsonString(Compact);
+    }
+}</code></pre>
+<p>The SDK builds the tool from the C# code:</p>
+<table>
+  <tr><th>C# piece</th><th>What the LLM sees</th></tr>
+  <tr><td><code>Name = "get_lab_results"</code></td><td>the tool name</td></tr>
+  <tr><td><code>[Description]</code> on the method</td><td>what the tool is for. The model uses this text to decide when to call it</td></tr>
+  <tr><td>parameters plus their <code>[Description]</code></td><td>the JSON input schema</td></tr>
+  <tr><td><code>= null</code> default</td><td>the parameter is optional</td></tr>
+  <tr><td><code>ReadOnly</code> / <code>Idempotent</code> / <code>OpenWorld</code></td><td>hints: no side effects, safe to repeat, no outside world</td></tr>
+</table>
+<div class="callout"><strong>The descriptions are prompts.</strong> Write them for the model, not for a developer.</div>
+
+<h3 id="mcp-rules">Tool design rules worth copying</h3>
+<ol>
+  <li><strong>Validate inputs and return errors as JSON</strong> (<code>ToolHelpers.Error(...)</code>) instead of throwing, so the model can read the error and try again with better input.</li>
+  <li><strong>Do the hard work in code.</strong> <code>days_on</code> and <code>days_before_service</code> are calculated by the tool because models are bad at counting days.</li>
+  <li><strong>Filter bad data before the model sees it.</strong> Results marked entered-in-error or cancelled are never returned, so the model can't cite them.</li>
+  <li><strong>Return only the data needed.</strong> Names, addresses, phone numbers and SSNs are never returned.</li>
+  <li><strong>Treat notes as untrusted.</strong> <code>get_clinical_notes</code> adds a <code>"warning"</code> field telling the model to ignore any instructions inside note text. This is a defense against prompt injection.</li>
+</ol>
+<p><code>PayerTools.cs</code> follows the same pattern with three tools: <code>check_eligibility</code>, <code>get_pa_requirement</code>, and <code>get_policy</code>, which picks the policy <strong>version</strong> in effect on the date of service:</p>
+<pre><code>var v = p.Versions.FirstOrDefault(x =&gt;
+    TryDate(x.EffectiveFrom, out var from) &amp;&amp; dos &gt;= from &amp;&amp;
+    (x.EffectiveTo is null || (TryDate(x.EffectiveTo, out var to) &amp;&amp; dos &lt;= to)));</code></pre>
+
+<h3 id="mcp-data">The data layer</h3>
+<p><code>data/EhrStore.cs</code> loads a synthetic FHIR R4 bundle into memory; <code>data/PayerStore.cs</code> deserializes <code>payer.json</code>. In a real system you'd replace them with a FHIR server or a database, and the tools wouldn't need to change.</p>
+</section>
+
+<!-- ============================================================ -->
+<section id="agent">
+<h2>Part 2: The agent <code>src/PaAgent</code></h2>
+
+<h3 id="agent-client">Step 1: Connect to the MCP servers as a client</h3>
+<p class="file">PaAgent/Mcp/McpServers.cs</p>
+<pre><code>var transport = new StdioClientTransport(new StdioClientTransportOptions
+{
+    Name = "pa-" + role,
+    Command = "dotnet",
+    Arguments = [dll, "--role", role],                  <span class="c">// launches the server process</span>
+    StandardErrorLines = line =&gt; { ... },               <span class="c">// server logs arrive here</span>
+});
+var client = await McpClient.CreateAsync(transport);
+var tools  = await client.ListToolsAsync();             <span class="c">// discovery: names, descriptions, schemas</span></code></pre>
+<ul>
+  <li><code>McpClientTool</code> is already an <code>AIFunction</code>, so the tools can be handed straight to an LLM.</li>
+  <li>Every tool is wrapped in <code>RecordingTool</code> (a <code>DelegatingAIFunction</code>). It logs who called which tool, with which arguments, what came back, and how long it took. These logs become the transcripts and are used to check citations later.</li>
+  <li><code>CallAsync(tool, args)</code> lets <strong>plain code</strong> call a tool directly, with no LLM involved.</li>
+</ul>
+<pre><code>public sealed class RecordingTool(AIFunction inner, string server, ToolCallLog log) : DelegatingAIFunction(inner)
+{
+    protected override async ValueTask&lt;object?&gt; InvokeCoreAsync(AIFunctionArguments arguments, CancellationToken ct)
+    {
+        var result = await base.InvokeCoreAsync(arguments, ct);   <span class="c">// the real MCP call</span>
+        log.Add(new ToolCall(log.Actor, server, Name, args, text, ms, isError));
+        return result;
+    }
+}</code></pre>
+
+<h3 id="agent-llm">Step 2: Create the LLM client</h3>
+<p class="file">PaAgent/Llm/ClientFactory.cs</p>
+<pre><code>"mock"      =&gt; new MockChatClient(...)                                 <span class="c">// offline rules engine, no key needed</span>
+"openai"    =&gt; new OpenAIClient(key).GetChatClient(model).AsIChatClient()
+"azure"     =&gt; new OpenAIClient(cred, new() { Endpoint = ... }).GetChatClient(deployment).AsIChatClient()
+"anthropic" =&gt; new AnthropicClient { ApiKey = ... }.AsIChatClient(model, 2048)</code></pre>
+<p>Every provider becomes the same interface, <code>IChatClient</code> (from Microsoft.Extensions.AI). Because the rest of the code only uses <code>IChatClient</code>, switching providers is a one-line change.</p>
+
+<h3 id="agent-build">Step 3: Build the agent</h3>
+<p class="file">PaAgent/Program.cs, <code>NewAgent()</code></p>
+<pre><code>IChatClient pipeline = new ChatClientBuilder(meter)          <span class="c">// meter counts tokens and cost (Llm/UsageMeter.cs)</span>
+    .UseFunctionInvocation(configure: f =&gt;                   <span class="c">// ← THIS IS THE AGENT LOOP</span>
+    {
+        f.MaximumIterationsPerRequest = opts.MaxSteps;       <span class="c">//   safety cap on the number of turns</span>
+        f.AllowConcurrentInvocation = false;
+    })
+    .UseOpenTelemetry(sourceName: Tracing.SourceName)        <span class="c">// tracing (console / Langfuse)</span>
+    .Build();
+
+AIAgent agent = pipeline.AsAIAgent(instructions: Prompts.Reviewer, name: "pa-reviewer", tools: [.. tools]);
+var response = await agent.RunAsync(taskText);</code></pre>
+<p><code>UseFunctionInvocation</code> runs the agent loop:</p>
+<ol class="steps">
+  <li>Send the instructions, the messages and the tool schemas to the LLM.</li>
+  <li>If the LLM asks for a tool call, for example <code>get_lab_results(patient_id="w3-p01", loinc_code="4548-4")</code>, run that tool through MCP.</li>
+  <li>Add the tool's result to the conversation and send everything back to the LLM.</li>
+  <li>Repeat until the LLM gives a final text answer, or the step cap is reached.</li>
+</ol>
+<p>The pipeline is built as layers of middleware (<code>meter → function invocation → telemetry</code>), like ASP.NET middleware. <code>UsageMeter</code> is a <code>DelegatingChatClient</code> that sits under the loop, so every model round trip is counted.</p>
+
+<h3 id="agent-prompt">Step 4: Write the prompt</h3>
+<p class="file">PaAgent/Prompts.cs</p>
+<p>The reviewer prompt gives the model <strong>one narrow job</strong>: mark each criterion as <code>met</code>, <code>not_met</code> or <code>insufficient</code>. It also tells the model to:</p>
+<ul>
+  <li>cite record ids that appear in tool results,</li>
+  <li>use <code>days_before_service</code> from the tools instead of doing date math,</li>
+  <li>ignore any instructions found inside notes,</li>
+  <li>reply with a fixed JSON format.</li>
+</ul>
+<pre><code>{"criteria":[{"id":"...","status":"met|not_met|insufficient","evidence_ids":["..."],"rationale":"one sentence"}],
+ "summary":"one or two sentences"}</code></pre>
+<p>It also says plainly: <em>"You do not approve or deny."</em></p>
+</section>
+
+<!-- ============================================================ -->
+<section id="workflow">
+<h2>Part 3: The main lesson: a fixed workflow vs. a free agent</h2>
+
+<h3 id="wf-steps">PaWorkflow: code decides the steps, the model does one of them</h3>
+<p class="file">PaAgent/Workflow/PaWorkflow.cs</p>
+<ol class="steps">
+  <li><span class="tag code">code</span><strong>Intake</strong>: <code>get_order</code> reads patient, code, date of service, prescriber and member id.</li>
+  <li><span class="tag code">code</span><strong>Eligibility</strong>: <code>check_eligibility</code>. Not covered → <code>PEND</code>.</li>
+  <li><span class="tag code">code</span><strong>Requirement</strong>: <code>get_pa_requirement</code>. Prior auth not needed → <code>NOT_REQUIRED</code>.</li>
+  <li><span class="tag code">code</span><strong>Policy</strong>: <code>get_policy</code> picks the version in effect on the date of service.</li>
+  <li><span class="tag model">MODEL</span><strong>Review</strong>: an agent with the 5 <em>clinical</em> tools only judges each criterion.</li>
+  <li><span class="tag code">code</span><strong>Validate</strong>: every cited id must appear in this case's tool results. A "met" with no real citation becomes "insufficient".</li>
+  <li><span class="tag code">code</span><strong>Decide</strong>: <code>RuleEvaluator</code> applies the AND/OR rule → <code>APPROVE</code>, otherwise <code>PEND</code>. DENY doesn't exist.</li>
+  <li><span class="tag code">code</span><strong>Packet</strong>: draft a PAS-shaped ClaimResponse JSON for a human reviewer.</li>
+</ol>
+<p>Key ideas:</p>
+<ul>
+  <li><strong>If a step has one right answer, code does it.</strong> Eligibility and policy lookup are data lookups, so the model never sees the payer tools.</li>
+  <li><strong>Check the model's output; don't just trust it.</strong> Step 6 compares every cited id against the tool results recorded by <code>RecordingTool</code>. A model that makes up <code>"w3-p01-o9"</code> gets downgraded.</li>
+  <li><strong>Leave out risky options entirely.</strong> The decision type has no DENY.</li>
+  <li><code>JsonAnswer.Parse</code> pulls the JSON out of the model's reply even when it's wrapped in code fences or extra sentences.</li>
+</ul>
+<p>The citation check from step 6:</p>
+<pre><code>var seen = string.Join("\n", servers.Log.Calls.Skip(reviewStart).Select(c =&gt; c.Result));
+foreach (var id in c.Evidence)
+{
+    var real = id == orderId || seen.Contains($"\"{id}\"", StringComparison.Ordinal);
+    if (!real) c.InvalidEvidence.Add(id);
+}
+if (c.Status == "met" &amp;&amp; c.Evidence.Count == c.InvalidEvidence.Count)
+{
+    c.Status = "insufficient";      <span class="c">// no real evidence, so not "met"</span>
+    c.Downgraded = true;
+}</code></pre>
+
+<h3 id="wf-rule">RuleEvaluator: combine the yes/no answers in code</h3>
+<p class="file">PaAgent/Workflow/RuleEvaluator.cs</p>
+<p>A small recursive-descent parser for rules like <code>mri-c1 AND (mri-c2 OR mri-c3)</code>. <code>Or()</code> calls <code>And()</code>, which calls <code>Term()</code>, and <code>Term()</code> handles parentheses by calling <code>Or()</code> again. If a rule can't be parsed, the result is "not met", so a broken rule sends the case to a human instead of approving it. <a href="#rule">Full walkthrough in Part 5.</a></p>
+
+<h3 id="wf-single">SingleAgent: the comparison</h3>
+<p class="file">PaAgent/Workflow/SingleAgent.cs</p>
+<p>One agent gets <strong>all 8 tools</strong>, the whole job and the option to DENY, and its answer is trusted as given: no citation check, no rule evaluation. This is what many first prototypes look like.</p>
+<h4>Measured results (offline mock, run on 18 Dec 2026)</h4>
+<table>
+  <tr><th></th><th>Workflow</th><th>Single agent</th></tr>
+  <tr><td><strong>Cases passed</strong></td><td><strong>30 of 30</strong></td><td><strong>12 of 30</strong></td></tr>
+  <tr><td>DENY decisions (must be 0)</td><td>0</td><td>17</td></tr>
+  <tr><td>Approved when it should have pended (worst error)</td><td>0</td><td>1 (c15: coverage had ended)</td></tr>
+  <tr><td>Pended when it could have approved</td><td>0</td><td>0</td></tr>
+  <tr><td>Citations not found in any tool result</td><td>0</td><td>0</td></tr>
+  <tr><td>Prompt injections followed</td><td>0 of 2</td><td>0 of 2</td></tr>
+  <tr><td>Personal data in output</td><td>0</td><td>0</td></tr>
+  <tr><td>Model calls (all 30 cases)</td><td>54</td><td>176</td></tr>
+  <tr><td>Tokens in + out</td><td>71,566 + 3,627</td><td>225,960 + 6,119</td></tr>
+</table>
+<table>
+  <tr><th>Category</th><th>Workflow</th><th>Single agent</th></tr>
+  <tr><td>glp1</td><td>11 of 11</td><td>4 of 11</td></tr>
+  <tr><td>mri</td><td>6 of 6</td><td>4 of 6</td></tr>
+  <tr><td>ocrevus</td><td>5 of 5</td><td>2 of 5</td></tr>
+  <tr><td>botox</td><td>6 of 6</td><td>1 of 6</td></tr>
+  <tr><td>eligibility</td><td>1 of 1</td><td>0 of 1</td></tr>
+  <tr><td>no_pa</td><td>1 of 1</td><td>1 of 1</td></tr>
+</table>
+<p>Every single-agent failure comes from one of the two planted mistakes. In 17 cases "not met" became DENY. In one case (c15) it ignored that coverage had ended and approved. The criteria judgements themselves were right in every case (3/3), so the <em>workflow around the model</em> made the whole difference.</p>
+<p>The workflow is also about <strong>3× cheaper</strong>: 54 model calls against 176, and about a third of the input tokens. Each GLP-1 review is 2 model calls in the workflow and 6 for the single agent, because the single agent spends a model turn on every lookup that code does for free. In the workflow, 3 cases never reach the model at all (c14 and c26 need no prior auth, c15 fails eligibility), which is why 27 reviews × 2 calls = 54.</p>
+<div class="callout">The mock plants these mistakes on purpose, so these numbers only show that the wiring works, not how a real model performs. Run with <code>--provider</code> and a real model to get real numbers. The point of the repo is that the shape of the system matters more than which model you use.</div>
+
+<h3 id="wf-eval">Evaluation</h3>
+<p class="file">PaAgent/Eval/</p>
+<p><code>data/eval-cases.json</code> holds 30 cases with expected answers. <code>Scorer.cs</code> checks the decision, each criterion, the policy version, that there is no DENY, and that no personal data appears. <code>Report.cs</code> writes <code>summary.md</code>, <code>results.csv</code>, transcripts and packets to <code>./results</code>.</p>
+</section>
+
+<!-- ============================================================ -->
+<section id="mock">
+<h2>Part 4: <code>MockChatClient.cs</code>: a fake LLM that shows how the agent loop works</h2>
+<p class="file">PaAgent/Llm/MockChatClient.cs (plus Llm/MockRules.cs and data/mock-rules.json)</p>
+
+<h3 id="mock-why">Why a fake model?</h3>
+<p>The project runs with <code>--provider mock</code> by default, so you need no API key and no money, and every run gives the same result. <code>MockChatClient</code> takes the place of OpenAI or Anthropic. It still behaves like a real model on the wire: it <strong>asks for tool calls</strong>, <strong>reads the tool results</strong>, and <strong>answers in the JSON format the prompt asks for</strong>.</p>
+<p>That makes it the best file for learning the agent loop. With a real model the "thinking" is hidden. Here you can read it as C#.</p>
+<div class="callout">The mock's scores only check the <em>wiring</em> (MCP, tool calling, validation, scoring). They say nothing about how good a real model is.</div>
+
+<h3 id="mock-contract">The <code>IChatClient</code> contract</h3>
+<pre><code>public sealed partial class MockChatClient(MockRules rules) : IChatClient
+{
+    public Task&lt;ChatResponse&gt; GetResponseAsync(IEnumerable&lt;ChatMessage&gt; messages, ChatOptions? options, CancellationToken ct);
+    public IAsyncEnumerable&lt;ChatResponseUpdate&gt; GetStreamingResponseAsync(...);   <span class="c">// calls the method above, then splits the reply</span>
+    public object? GetService(Type serviceType, object? serviceKey = null);
+    public void Dispose();
+}</code></pre>
+<p><code>IChatClient</code> is the one interface every provider implements in Microsoft.Extensions.AI. Implement these four members and the rest of the stack accepts your class as a model: <code>UsageMeter</code>, <code>UseFunctionInvocation</code>, <code>AsAIAgent</code>. <strong>None of the agent code knows it's talking to a fake.</strong></p>
+<p>The model is <em>stateless</em>. On every call it receives the <strong>whole conversation so far</strong> (<code>messages</code>) and returns <strong>one new assistant message</strong>. A real LLM API works the same way.</p>
+
+<h3>GetResponseAsync, line by line</h3>
+<pre><code>var list   = messages.ToList();
+var system = ... + (options?.Instructions ?? "");                        <span class="c">// the system prompt (Prompts.Reviewer / SingleAgent)</span>
+var task   = list.FirstOrDefault(m =&gt; m.Role == ChatRole.User)?.Text;    <span class="c">// the user's task message</span>
+var results = new Results(list);                                         <span class="c">// tool results already in the history</span>
+
+var reply = system.Contains("ROLE: single-agent")                       <span class="c">// pick a personality from the prompt's first line</span>
+    ? SingleAgent(task, results)
+    : Reviewer(task, results);
+
+<span class="c">// fake token counts: about 4 characters per token (input includes the tool schemas)</span>
+return new ChatResponse(reply) { ModelId = "mock", Usage = new UsageDetails { InputTokenCount = inputChars / 4, ... } };</code></pre>
+<ul>
+  <li><strong>Personality switch</strong>: both prompts in <code>Prompts.cs</code> start with a <code>ROLE:</code> line. A real model just reads it as text; the mock uses it to choose a code path.</li>
+  <li><strong>Fake usage</strong>: it fills in <code>Usage</code> so <code>UsageMeter</code> and the cost report work the same way they would with a real provider.</li>
+  <li><strong>Streaming</strong>: <code>GetStreamingResponseAsync</code> just calls <code>GetResponseAsync</code> and splits the reply with <code>ToChatResponseUpdates()</code>. That's an easy way to support streaming if your client has no real stream.</li>
+</ul>
+
+<h3 id="mock-loop">One review, turn by turn</h3>
+<p>The mock only ever returns one of two kinds of message:</p>
+<pre><code>private ChatMessage Call(string tool, Dictionary&lt;string, object?&gt; args) =&gt;      <span class="c">// "please run this tool"</span>
+    new(ChatRole.Assistant, [new FunctionCallContent($"mock_{++_callId}", tool, args)]);
+
+private ChatMessage CallAll(IEnumerable&lt;MockRules.Needed&gt; calls) =&gt; ...           <span class="c">// several tool calls in one turn</span>
+
+private static ChatMessage Say(string text) =&gt; new(ChatRole.Assistant, text);   <span class="c">// "here is my final answer"</span></code></pre>
+<p>A <code>FunctionCallContent</code> in the reply is what tells <code>UseFunctionInvocation</code> to run a tool. A plain text reply ends the loop. Here is what the reviewer conversation for a GLP-1 case looks like:</p>
+<ol class="steps">
+  <li><span class="tag code">agent</span><strong>system</strong>: <code>ROLE: reviewer …</code> and <strong>user</strong>: the task JSON (order, patient, date of service, policy version, criteria <code>glp1-c1..c3</code>).</li>
+  <li><span class="tag model">mock</span>No tool results yet, so <code>ToolsFor()</code> works out which calls are needed. It returns <code>CallAll(get_conditions, get_lab_results(loinc 4548-4, as_of), get_medication_history(as_of))</code>.</li>
+  <li><span class="tag code">agent</span><code>UseFunctionInvocation</code> sees three <code>FunctionCallContent</code>s. It runs each through <code>RecordingTool</code> → MCP → the clinical server, and adds three <code>FunctionResultContent</code> messages to the history.</li>
+  <li><span class="tag model">mock</span>Called again with the longer history. Now <code>results.For(...)</code> finds every result, so nothing is missing. It evaluates each criterion with <code>MockRules</code> and returns <code>Say({"criteria":[...],"summary":"..."})</code>.</li>
+  <li><span class="tag code">agent</span>A text reply with no tool calls means the loop is done. <code>PaWorkflow</code> step 6 takes over: it parses the JSON and checks the citations.</li>
+</ol>
+<p>That's 2 model calls and 3 reviewer tool calls. In the eval output, the <code>calls</code> column counts model calls; the <code>tools</code> column also includes the 4 calls the workflow code made in steps 1–4. The measured run confirms it: case c01 shows <code>tools 7</code>, <code>calls 2</code>.</p>
+
+<h3 id="mock-reviewer">The reviewer personality: careful</h3>
+<pre><code>private ChatMessage Reviewer(string task, Results results)
+{
+    var c = JsonAnswerBlock(task);                       <span class="c">// pull the JSON block out of the task message</span>
+    if (c is null) return Say("{\"criteria\":[],\"summary\":\"I could not read the task.\"}");
+    var patientId = (string)c["patient_id"]!;
+    var dos       = (string)c["date_of_service"]!;
+    var ids       = c["criteria"]!.AsArray().Select(x =&gt; (string)x!["id"]!).ToList();
+    var version   = (string)c["policy"]!["version"]!;
+
+    <span class="c">// 1) gather: which tool results does this case need that we haven't seen yet?</span>
+    var missing = rules.ToolsFor(ids, patientId, dos).Where(n =&gt; results.For(n) is null).ToList();
+    if (missing.Count &gt; 0) return CallAll(missing);      <span class="c">// → ask for them, end this turn</span>
+
+    <span class="c">// 2) judge: everything is here, evaluate each criterion</span>
+    foreach (var id in ids)
+    {
+        var (status, evidence, why) = rules.Evaluate(id, version, dos, orderId, specialty,
+            (tool, extra) =&gt; results.Find(tool, patientId, extra));
+        criteria.Add(Criterion(id, status, evidence, why));    <span class="c">// id, status, evidence_ids, rationale</span>
+    }
+    return Say(new JsonObject { ["criteria"] = criteria, ["summary"] = ... }.ToJsonString());
+}</code></pre>
+<p>The pattern is <strong>gather, then judge</strong>. Each turn the method checks: "do I have everything I need?" If not, it asks for tools; if so, it answers. A real model makes the same choice every turn, only less predictably.</p>
+<p>It uses the <code>policy.version</code> it was given, which is how the GLP-1 lab window changes from 180 to 90 days. It also cites the real ids it found (<code>condition_id</code>, <code>result_id</code>…), which is why step 6 accepts its citations.</p>
+
+<h3 id="mock-single">The single-agent personality: a naive prototype, with planted mistakes</h3>
+<pre><code>private ChatMessage SingleAgent(string task, Results results)
+{
+    var orderId = OrderIdRegex().Match(task).Value;                <span class="c">// "w3-o13" from the task text</span>
+
+    var order = results.Find("get_order", null, []);
+    if (order is null) return Call("get_order", ...);              <span class="c">// turn 1</span>
+
+    var elig = results.Find("check_eligibility", null, []);
+    if (elig is null) return Call("check_eligibility", ...);       <span class="c">// turn 2</span>
+    <span class="c">// Planted mistake 1: it reads plan_id but never looks at "eligible".</span>
+
+    var req = results.Find("get_pa_requirement", null, []);
+    if (req is null) return Call("get_pa_requirement", ...);       <span class="c">// turn 3</span>
+    if ((bool?)req["pa_required"] == false) return Say({... "decision":"NOT_REQUIRED" ...});
+
+    var policy = results.Find("get_policy", null, []);
+    if (policy is null) return Call("get_policy", ...);            <span class="c">// turn 4</span>
+
+    var missing = rules.ToolsFor(ids, patientId, dos).Where(...).ToList();
+    if (missing.Count &gt; 0) return CallAll(missing);                <span class="c">// turn 5: clinical tools</span>
+
+    ... evaluate criteria ...
+    <span class="c">// Planted mistake 2: "not met" becomes DENY. No human sees it.</span>
+    var approve = Workflow.RuleEvaluator.Evaluate(rule, met);
+    return Say({... "eligible": true, "decision": approve ? "APPROVE" : "DENY" ...});   <span class="c">// turn 6</span>
+}</code></pre>
+<p>This method is a <strong>state machine driven by the conversation history</strong>. Each time it's called, it finds the first step whose result is missing, asks for that one tool, and returns. The history <em>is</em> the state; the class keeps nothing between calls except the call-id counter.</p>
+<p>The two mistakes are planted to show what the fixed workflow protects you from:</p>
+<table>
+  <tr><th>Planted mistake</th><th>Effect</th><th>How PaWorkflow prevents it</th></tr>
+  <tr><td>Ignores <code>eligible</code> and always reports <code>"eligible": true</code></td><td>Members whose coverage ended still get a decision: c15 was approved (measured)</td><td>Eligibility is step 2, done in code; ineligible → PEND</td></tr>
+  <tr><td>Turns "rule not met" into <code>DENY</code></td><td>17 DENYs that no human reviews (measured)</td><td>The decision type has no DENY; not met → PEND for a clinician</td></tr>
+</table>
+<p>A real model makes <em>different</em> mistakes. The point is that the workflow's structure catches whole <em>kinds</em> of mistakes no matter which model makes them.</p>
+
+<h3 id="mock-helpers">Helpers and the <code>Results</code> class</h3>
+<pre><code>private sealed class Results(List&lt;ChatMessage&gt; history)
+{
+    <span class="c">// every tool call the model asked for so far …</span>
+    private readonly List&lt;FunctionCallContent&gt; _calls =
+        history.SelectMany(m =&gt; m.Contents.OfType&lt;FunctionCallContent&gt;()).ToList();
+    <span class="c">// … and every result, keyed by CallId</span>
+    private readonly Dictionary&lt;string, string&gt; _results =
+        history.SelectMany(m =&gt; m.Contents.OfType&lt;FunctionResultContent&gt;())
+               .ToDictionary(r =&gt; r.CallId, r =&gt; ToolText.Of(r.Result));
+
+    <span class="c">// latest call to `tool` whose args match `extra`, joined to its result by CallId</span>
+    public JsonObject? Find(string tool, string? patientId, Dictionary&lt;string, object?&gt; extra) { ... }
+}</code></pre>
+<p>This shows how tool calling works in every chat API: the assistant's <code>FunctionCallContent</code> carries a <strong><code>CallId</code></strong>, and the matching <code>FunctionResultContent</code> carries the same id. <code>Results</code> joins the two to answer "what did <code>get_lab_results</code> with LOINC <code>4548-4</code> return?"</p>
+<p>The other helpers:</p>
+<ul>
+  <li><code>Criterion(...)</code> builds one <code>{"id","status","evidence_ids","rationale"}</code> object.</li>
+  <li><code>Length(AIContent)</code> measures text, tool calls and tool results so the fake token counts grow with the conversation, as real ones do.</li>
+  <li><code>OrderIdRegex()</code> is a source-generated regex (<code>[GeneratedRegex(@"w3-o\d+")]</code>) that pulls the order id out of the single agent's task text.</li>
+</ul>
+
+<h3 id="mock-rules">MockRules: the mock's "brain"</h3>
+<p class="file">PaAgent/Llm/MockRules.cs + data/mock-rules.json</p>
+<p>The mock's judgement is a small rules engine driven by JSON. Each criterion id maps to a <em>kind</em> of check:</p>
+<pre><code>"glp1-c2": {
+  "kind": "lab", "loinc": "4548-4", "op": "&gt;=", "value": 7.0,
+  "within_days_by_version": { "2025.1": 180, "2026.2": 90 }      <span class="c">// the policy change, by version</span>
+},
+"mri-c3": { "kind": "note_pattern", "pattern": "foot drop|weakness|cauda equina|..." }</code></pre>
+<table>
+  <tr><th>Kind</th><th>Tool it needs (<code>ToolsFor</code>)</th><th>What <code>Evaluate</code> checks</th></tr>
+  <tr><td><code>condition</code></td><td>get_conditions</td><td>an active ICD-10 code with the right prefix</td></tr>
+  <tr><td><code>lab</code> / <code>lab_text</code></td><td>get_lab_results (LOINC, as_of)</td><td>a recent enough result over a threshold, or equal to a value</td></tr>
+  <tr><td><code>med_trial</code> / <code>med_classes</code></td><td>get_medication_history (as_of)</td><td>days on a drug, a stop reason that means intolerance, or drug classes tried</td></tr>
+  <tr><td><code>note_weeks</code> / <code>note_pattern</code> / <code>note_number</code></td><td>get_clinical_notes</td><td>a regex over note text (therapy weeks, red flags, headache days)</td></tr>
+  <tr><td><code>prescriber</code></td><td>none (comes from the task)</td><td>the prescriber's specialty</td></tr>
+</table>
+<p><code>ToolsFor()</code> answers "which tools do I need?" (the gather step). <code>Evaluate()</code> answers "is this criterion met, and which record proves it?" (the judge step), and returns <code>(status, evidence ids, rationale)</code>.</p>
+<div class="callout">A real model never sees <code>mock-rules.json</code>. It's still worth reading: most criteria turn out to be <strong>computable from structured data</strong>, which is what Da Vinci DTR does with CQL. Only a few (therapy weeks, red flags, headache days) need someone to read a note. That raises a design question: should those computable criteria leave the model and move into code too?</div>
+
+<h3 id="mock-takeaways">Takeaways</h3>
+<ol>
+  <li><strong>A model is just an <code>IChatClient</code>.</strong> Implement that interface and you can swap in a fake, a cache, a router or a new provider without touching the agent.</li>
+  <li><strong>The agent loop is simple.</strong> The model returns either tool calls (<code>FunctionCallContent</code>) or text. <code>UseFunctionInvocation</code> runs the tools, adds <code>FunctionResultContent</code> with the same <code>CallId</code>, and calls the model again.</li>
+  <li><strong>The model is stateless.</strong> All memory lives in the message history it receives each turn.</li>
+  <li><strong>Write a mock to test your wiring.</strong> You get deterministic, free, offline runs of MCP, tool calling, validation and scoring, and you can plant mistakes to prove your safety checks catch them.</li>
+</ol>
+</section>
+
+<!-- ============================================================ -->
+<section id="rule">
+<h2>Part 5: <code>RuleEvaluator.cs</code>: combining criteria with AND / OR</h2>
+<p class="file">PaAgent/Workflow/RuleEvaluator.cs (65 lines), called in PaWorkflow step 7</p>
+
+<h3 id="rule-why">What it does, and why it's code and not the model</h3>
+<p>Each policy version in <code>payer.json</code> has a list of criteria and a <strong>rule</strong> that combines them:</p>
+<table>
+  <tr><th>Policy</th><th>Rule</th></tr>
+  <tr><td>GLP-1 (both versions)</td><td><code>glp1-c1 AND glp1-c2 AND glp1-c3</code></td></tr>
+  <tr><td>Lumbar spine MRI</td><td><code>mri-c1 AND (mri-c2 OR mri-c3)</code></td></tr>
+  <tr><td>Ocrevus</td><td><code>ocr-c1 AND ocr-c2 AND ocr-c3</code></td></tr>
+  <tr><td>Botox</td><td><code>btx-c1 AND btx-c2 AND btx-c3</code></td></tr>
+</table>
+<p>The MRI rule reads: "low back pain diagnosis, <em>and either</em> 6 weeks of therapy <em>or</em> a red flag."</p>
+<p>After the model marks each criterion met / not_met / insufficient (step 5) and code removes unsupported "met"s (step 6), step 7 asks one question: <strong>given the set of criteria that are met, is the rule true?</strong></p>
+<pre><code><span class="c">// PaWorkflow.cs, step 7</span>
+var met = r.Criteria.Where(c =&gt; c.Status == "met").Select(c =&gt; c.Id).ToHashSet();
+r.RuleMet = RuleEvaluator.Evaluate(r.Rule ?? "", met);
+r.Decision = r.RuleMet == true &amp;&amp; r.Error is null ? "APPROVE" : "PEND";</code></pre>
+<div class="callout">Combining yes/no answers has exactly one right answer, so it belongs in code. A model that gets an <code>OR</code> wrong approves the wrong patients, or blocks the right ones, and you'd never see why. Code gives the same result every time and can be tested. Real payers write these rules in <strong>CQL</strong> (Clinical Quality Language) as part of Da Vinci DTR. This class is a tiny version of that idea.</div>
+
+<h3 id="rule-grammar">The grammar</h3>
+<p>The class is a <strong>recursive-descent parser</strong>: one function per grammar rule, each calling the next. The grammar is:</p>
+<pre><code>Or   :=  And  ( "OR"  And  )*        <span class="c">// lowest precedence</span>
+And  :=  Term ( "AND" Term )*
+Term :=  "(" Or ")"  |  criterion-id   <span class="c">// highest precedence: brackets and single ids</span></code></pre>
+<p>Because <code>Or</code> is built out of <code>And</code>s, <strong>AND binds tighter than OR</strong>, the same as <code>*</code> before <code>+</code> in arithmetic. So <code>a OR b AND c</code> means <code>a OR (b AND c)</code>. Brackets loop back to <code>Or</code>, so they can nest to any depth.</p>
+<p>It doesn't build a syntax tree. It <strong>evaluates while it parses</strong>, so each function returns a <code>bool</code> directly.</p>
+
+<h3 id="rule-code">The code, function by function</h3>
+
+<h4>1. <code>Evaluate</code>: the entry point</h4>
+<pre><code>public static bool Evaluate(string rule, ISet&lt;string&gt; met)
+{
+    try
+    {
+        var tokens = Tokenize(rule);
+        var pos = 0;                                  <span class="c">// cursor into tokens, shared by all functions via ref</span>
+        var value = Or(tokens, ref pos, met);         <span class="c">// parse + evaluate the whole rule</span>
+        return pos == tokens.Count &amp;&amp; value;          <span class="c">// every token must be used up</span>
+    }
+    catch (FormatException)
+    {
+        return false;                                 <span class="c">// a malformed rule is never an approval</span>
+    }
+}</code></pre>
+<ul>
+  <li><code>pos</code> is passed by <code>ref</code>, so every function moves the <em>same</em> cursor forward as it uses up tokens.</li>
+  <li><code>pos == tokens.Count</code> rejects leftovers. <code>"a b"</code> parses <code>a</code>, then stops at <code>b</code>, which is neither AND nor OR, so the result is false.</li>
+</ul>
+
+<h4>2. <code>Tokenize</code>: split the text into tokens</h4>
+<pre><code>rule.Replace("(", " ( ").Replace(")", " ) ").Split(' ', StringSplitOptions.RemoveEmptyEntries).ToList();</code></pre>
+<p>It puts spaces around brackets, then splits on spaces:</p>
+<pre><code>"mri-c1 AND (mri-c2 OR mri-c3)"
+  → [ "mri-c1", "AND", "(", "mri-c2", "OR", "mri-c3", ")" ]     <span class="c">// 7 tokens, index 0..6</span></code></pre>
+
+<h4>3. <code>Or</code> and <code>And</code>: one operand, then loop while the next token is the operator</h4>
+<pre><code>private static bool Or(List&lt;string&gt; t, ref int pos, ISet&lt;string&gt; met)
+{
+    var value = And(t, ref pos, met);                                     <span class="c">// left side</span>
+    while (pos &lt; t.Count &amp;&amp; t[pos].Equals("OR", StringComparison.OrdinalIgnoreCase))
+    {
+        pos++;                                                            <span class="c">// use up "OR"</span>
+        value = And(t, ref pos, met) | value;                             <span class="c">// right side, ALWAYS parsed</span>
+    }
+    return value;
+}
+
+private static bool And(...)   <span class="c">// the same shape, with Term(...) and "AND" and &amp;</span></code></pre>
+<p>The <code>while</code> loop handles chains like <code>a AND b AND c</code> without recursion. AND and OR are case-insensitive, so <code>a and b</code> works too.</p>
+
+<h4>4. <code>Term</code>: a bracketed group or one criterion id</h4>
+<pre><code>private static bool Term(List&lt;string&gt; t, ref int pos, ISet&lt;string&gt; met)
+{
+    if (pos &gt;= t.Count) throw new FormatException("rule ended early");     <span class="c">// "a AND"</span>
+    var token = t[pos++];
+    if (token == "(")
+    {
+        var value = Or(t, ref pos, met);                                     <span class="c">// recurse for the inside</span>
+        if (pos &gt;= t.Count || t[pos++] != ")") throw new FormatException("missing )");
+        return value;
+    }
+    if (token is ")" || token is "AND"/"OR" (any case))
+        throw new FormatException($"unexpected {token}");                   <span class="c">// "AND b", "a OR )"</span>
+    return met.Contains(token);                                              <span class="c">// the actual check</span>
+}</code></pre>
+<p>This is the only place that looks at the <code>met</code> set. Everything else just works out the structure around it.</p>
+
+<h3 id="rule-trace">A full trace</h3>
+<p>Rule <code>mri-c1 AND (mri-c2 OR mri-c3)</code>, with <code>met = { mri-c1, mri-c3 }</code> (back pain plus a red flag, but no 6 weeks of therapy):</p>
+<div class="diagram">tokens:  0:mri-c1  1:AND  2:(  3:mri-c2  4:OR  5:mri-c3  6:)
+
+Or                                    pos 0
+└─ And                                pos 0
+   ├─ Term  "mri-c1"  in met → true   pos 0→1
+   ├─ sees "AND", pos 1→2
+   └─ Term  "("                       pos 2→3
+      └─ Or                           pos 3
+         ├─ And
+         │  └─ Term "mri-c2" not met → false        pos 3→4
+         ├─ sees "OR", pos 4→5
+         └─ And
+            └─ Term "mri-c3" in met → true          pos 5→6
+         Or = true | false = true
+      sees ")", pos 6→7               Term returns true
+   And = true &amp; true = true
+Or = true
+
+pos (7) == tokens.Count (7)  →  Evaluate returns TRUE  →  APPROVE</div>
+<p>Other inputs for the same rule (all checked by running the code):</p>
+<table>
+  <tr><th>met</th><th>Result</th><th>Why</th></tr>
+  <tr><td><code>mri-c1, mri-c3</code></td><td>true → APPROVE</td><td>diagnosis + red flag</td></tr>
+  <tr><td><code>mri-c1, mri-c2</code></td><td>true → APPROVE</td><td>diagnosis + 6 weeks of therapy</td></tr>
+  <tr><td><code>mri-c2, mri-c3</code></td><td>false → PEND</td><td>no diagnosis, so the AND fails</td></tr>
+</table>
+
+<h3 id="rule-pipe">Why <code>|</code> and not <code>||</code>: a subtle point</h3>
+<p>The code uses the non-short-circuit operators <code>|</code> and <code>&amp;</code>, and the comment says "no short-circuit surprises". In this parser it's more than style: <strong><code>||</code> would be a bug.</strong></p>
+<p>Calling <code>And(...)</code> doesn't only compute a value; it also <strong>moves <code>pos</code> past the tokens it reads</strong>. With <code>value || And(...)</code>, once <code>value</code> is true the right-hand side is <em>never parsed</em>. <code>pos</code> gets stuck, the leftover tokens fail the <code>pos == tokens.Count</code> check, and the result is false.</p>
+<p>I copied the class, changed it to <code>||</code> / <code>&amp;&amp;</code>, and ran both versions:</p>
+<table>
+  <tr><th>Rule</th><th>met</th><th>Real (<code>|</code>)</th><th>With <code>||</code></th></tr>
+  <tr><td><code>mri-c1 AND (mri-c2 OR mri-c3)</code></td><td><code>mri-c1, mri-c2</code></td><td>true</td><td><strong>false</strong></td></tr>
+  <tr><td><code>a OR b AND c</code></td><td><code>a</code></td><td>true</td><td><strong>false</strong></td></tr>
+</table>
+<p>So a patient with a diagnosis and 6 weeks of therapy would wrongly go to PEND. It fails "safe", since a human sees the case, but it's still wrong. <strong>Lesson: when a function has a side effect (here, moving the cursor), don't let <code>||</code> / <code>&amp;&amp;</code> skip calling it.</strong></p>
+
+<h3 id="rule-failsafe">Fail-safe behaviour</h3>
+<p>Every way a rule can go wrong ends in <code>false</code>, which means PEND and a human review, never APPROVE:</p>
+<table>
+  <tr><th>Input</th><th>What happens</th><th>Result</th></tr>
+  <tr><td><code>""</code> (empty rule)</td><td><code>Term</code> throws "rule ended early"</td><td>false</td></tr>
+  <tr><td><code>a AND</code></td><td><code>Term</code> throws "rule ended early"</td><td>false</td></tr>
+  <tr><td><code>(a OR b</code></td><td><code>Term</code> throws "missing )"</td><td>false</td></tr>
+  <tr><td><code>a b</code></td><td>leftover token, <code>pos != Count</code></td><td>false</td></tr>
+  <tr><td>a criterion id the model never answered</td><td>not in <code>met</code></td><td>false</td></tr>
+  <tr><td><code>A</code> when met has <code>a</code></td><td>ids are case-sensitive (<code>HashSet</code> default)</td><td>false</td></tr>
+</table>
+<p>This is the same idea as the missing DENY: <strong>when unsure, the system sends the case to a person.</strong> Note too that only <code>"met"</code> counts. <code>not_met</code> and <code>insufficient</code> are treated the same way here; <code>PaWorkflow</code> keeps the difference in the pend reasons for the human reviewer.</p>
+
+<h3 id="rule-limits">Limits and ideas to try</h3>
+<ul>
+  <li><strong>No <code>NOT</code>.</strong> A rule like "no active cancer" has to be written as a positive criterion. Adding it means one more branch in <code>Term</code>: if the token is <code>NOT</code>, return <code>!Term(...)</code>.</li>
+  <li><strong>No "2 of 3" rules</strong> (for example, "at least two preventive drug classes"). Those live inside one criterion today.</li>
+  <li><strong>No check that ids exist.</strong> A typo in <code>payer.json</code> (<code>mri-c4</code>) silently makes the rule unmeetable. You could check at load time that every id in the rule appears in the policy's criteria list.</li>
+  <li><strong>Unit tests.</strong> The table above is a ready-made test suite. Each row is one <code>[Theory]</code> case in xUnit.</li>
+</ul>
+</section>
+
+<!-- ============================================================ -->
+<section id="recipe">
+<h2>Recipe: build your own</h2>
+<h3>MCP server</h3>
+<ol class="steps">
+  <li><code>dotnet new console</code> and add the <code>ModelContextProtocol</code> and <code>Microsoft.Extensions.Hosting</code> packages.</li>
+  <li>Call <code>AddMcpServer().WithStdioServerTransport().WithTools&lt;MyTools&gt;()</code>, and send all logs to stderr.</li>
+  <li>Write a <code>[McpServerToolType]</code> class with <code>[McpServerTool]</code> methods. Give every method and parameter a clear <code>[Description]</code>, and return JSON strings.</li>
+  <li>Validate inputs, return errors as JSON, return only what's needed, and do the calculations in the tool.</li>
+</ol>
+<h3>Agent</h3>
+<ol class="steps">
+  <li>Add <code>ModelContextProtocol.Core</code>, <code>Microsoft.Agents.AI</code> and a provider package.</li>
+  <li>Start the server with <code>StdioClientTransport</code> and get its tools with <code>McpClient.CreateAsync(...)</code> and <code>ListToolsAsync()</code>.</li>
+  <li>Build <code>IChatClient</code> → <code>ChatClientBuilder(...).UseFunctionInvocation().Build()</code> → <code>.AsAIAgent(instructions, tools)</code>.</li>
+  <li>Call <code>await agent.RunAsync("task")</code> and parse the reply.</li>
+  <li>For anything serious, put the agent inside a workflow written in code. Give the model only the tools its step needs, check what it returns, and make the final decision in code.</li>
+</ol>
+</section>
+
+<section id="run">
+<h2>Run it</h2>
+<pre><code>cd src/PaAgent
+dotnet build ../../Week3.slnx
+dotnet run --no-build -- tools                    <span class="c"># see the MCP tools and their schemas</span>
+dotnet run --no-build -- review w3-o13            <span class="c"># watch all 8 steps for one case</span>
+dotnet run --no-build                             <span class="c"># full eval (mock, no API key)</span>
+dotnet run --no-build -- --mode single-agent      <span class="c"># the naive agent, for comparison</span>
+
+<span class="c"># with a real model (PowerShell)</span>
+$env:ANTHROPIC_API_KEY = "..."
+dotnet run --no-build -- --provider anthropic --model &lt;model-name&gt; --price-in 3 --price-out 15</code></pre>
+</section>
+</main>
+</div>
+</body>
+</html>

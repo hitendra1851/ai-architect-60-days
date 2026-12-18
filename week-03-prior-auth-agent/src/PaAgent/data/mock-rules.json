@@ -1,0 +1,81 @@
+{
+ "_about": "Used ONLY by the offline mock reviewer, a tiny rules engine. The real model never sees this file. It shows how much of a policy can be computed (Da Vinci DTR uses CQL for this) and what needs reading notes.",
+ "drug_classes": {
+  "199889": "anticonvulsant",
+  "1099678": "anticonvulsant",
+  "856448": "beta blocker",
+  "856845": "tricyclic"
+ },
+ "checks": {
+  "glp1-c1": {
+   "kind": "condition",
+   "icd10_prefix": [
+    "E11"
+   ]
+  },
+  "glp1-c2": {
+   "kind": "lab",
+   "loinc": "4548-4",
+   "op": ">=",
+   "value": 7.0,
+   "within_days_by_version": {
+    "2025.1": 180,
+    "2026.2": 90
+   }
+  },
+  "glp1-c3": {
+   "kind": "med_trial",
+   "rxnorm": [
+    "860975"
+   ],
+   "min_days": 90,
+   "intolerance_pattern": "intoleran|contraindicat|diarrh|vomit"
+  },
+  "mri-c1": {
+   "kind": "condition",
+   "icd10_prefix": [
+    "M54.5"
+   ]
+  },
+  "mri-c2": {
+   "kind": "note_weeks",
+   "min_days": 42
+  },
+  "mri-c3": {
+   "kind": "note_pattern",
+   "pattern": "foot drop|weakness|cauda equina|history of [a-z ]*cancer|fever|trauma"
+  },
+  "ocr-c1": {
+   "kind": "condition",
+   "icd10_prefix": [
+    "G35"
+   ]
+  },
+  "ocr-c2": {
+   "kind": "prescriber",
+   "specialty": "neurology"
+  },
+  "ocr-c3": {
+   "kind": "lab_text",
+   "loinc": "5196-1",
+   "equals": "negative",
+   "within_days": 365
+  },
+  "btx-c1": {
+   "kind": "condition",
+   "icd10_prefix": [
+    "G43.7"
+   ]
+  },
+  "btx-c2": {
+   "kind": "note_number",
+   "pattern": "(\\d+) headache days",
+   "min": 15
+  },
+  "btx-c3": {
+   "kind": "med_classes",
+   "min_classes": 2,
+   "min_days": 56
+  }
+ }
+}
