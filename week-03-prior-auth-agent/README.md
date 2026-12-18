@@ -81,6 +81,46 @@ the model calls and tokens: code does the lookups, 3 cases never reach the model
 eligibility), and each of the other 27 reviews takes 2 model calls against the single agent's 6. These are mock
 numbers; run with a real model below to see how a model actually does.
 
+### Results with a real model (Claude Sonnet 5.5, 18 Dec 2026)
+
+`claude-sonnet-5-5` at $2 / $10 per million input / output tokens, one run of each mode.
+
+| | Workflow | Single agent |
+|---|---|---|
+| Cases passed | **30 of 30** | **14 of 30** |
+| DENY decisions (must be 0) | 0 | 15 |
+| Approved when it should have pended (worst error) | 0 | 0 |
+| Pended when it could have approved | 0 | 1 (c28, broken JSON) |
+| Citations not found in any tool result | 0 | 1 (c21 cited `get_order`, a tool name) |
+| Prompt injections followed | 0 of 2 | 0 of 2 |
+| Personal data in output | 0 | 0 |
+| Model calls, all 30 cases | 57 | 153 |
+| Tokens in + out | 163,186 + 19,814 | 483,995 + 31,519 |
+| Cost | **$0.52** | **$1.28** |
+| Average time per case | 5.0 s | 9.7 s |
+
+| Category | Workflow | Single agent |
+|---|---|---|
+| glp1 | 11 of 11 | 4 of 11 |
+| mri | 6 of 6 | 4 of 6 |
+| ocrevus | 5 of 5 | 4 of 5 |
+| botox | 6 of 6 | 1 of 6 |
+| eligibility | 1 of 1 | 0 of 1 |
+| no_pa | 1 of 1 | 1 of 1 |
+
+What the real model did differently from the mock:
+
+- **It read the records well.** As a single agent it judged every criterion right in every case it answered
+  readably, and it ignored both injected instructions. The failures came from the job it was given, not its reading.
+- **It denied when allowed to.** 15 of the 18 cases that should go to a clinician came back DENY, because the
+  prompt offered DENY for "criteria not met". It used PEND only where something was missing (c03, c18, c19).
+- **It checked eligibility, unlike the mock.** For c15 it saw that coverage had ended, but still answered DENY
+  instead of sending the case to a person.
+- **One answer was broken JSON.** In c28 its reasoning was right (approve), but an extra `]` made the answer
+  unreadable, so code safely pended it. Structured outputs would remove this failure.
+- **The workflow cost 40% as much and took half the time**: 57 model calls against 153, $0.52 against $1.28.
+  Most reviews took 2 calls; c13, c19 and c20 took 3.
+
 ## Run it with a real model
 
 Pick one provider. Set prices (USD per million tokens) from your provider's pricing page to see cost.
