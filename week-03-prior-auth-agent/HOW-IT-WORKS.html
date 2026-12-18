@@ -342,7 +342,43 @@ if (c.Status == "met" &amp;&amp; c.Evidence.Count == c.InvalidEvidence.Count)
 </table>
 <p>Every single-agent failure comes from one of the two planted mistakes. In 17 cases "not met" became DENY. In one case (c15) it ignored that coverage had ended and approved. The criteria judgements themselves were right in every case (3/3), so the <em>workflow around the model</em> made the whole difference.</p>
 <p>The workflow is also about <strong>3× cheaper</strong>: 54 model calls against 176, and about a third of the input tokens. Each GLP-1 review is 2 model calls in the workflow and 6 for the single agent, because the single agent spends a model turn on every lookup that code does for free. In the workflow, 3 cases never reach the model at all (c14 and c26 need no prior auth, c15 fails eligibility), which is why 27 reviews × 2 calls = 54.</p>
-<div class="callout">The mock plants these mistakes on purpose, so these numbers only show that the wiring works, not how a real model performs. Run with <code>--provider</code> and a real model to get real numbers. The point of the repo is that the shape of the system matters more than which model you use.</div>
+<div class="callout">The mock plants these mistakes on purpose, so these numbers only show that the wiring works, not how a real model performs. The real-model run below gives real numbers.</div>
+
+<h4 id="wf-real">Measured results with a real model: Claude Sonnet 5.5 (18 Dec 2026)</h4>
+<p><code>claude-sonnet-5-5</code> at $2 / $10 per million input / output tokens, one run of each mode.</p>
+<table>
+  <tr><th></th><th>Workflow</th><th>Single agent</th></tr>
+  <tr><td><strong>Cases passed</strong></td><td><strong>30 of 30</strong></td><td><strong>14 of 30</strong></td></tr>
+  <tr><td>DENY decisions (must be 0)</td><td>0</td><td>15</td></tr>
+  <tr><td>Approved when it should have pended (worst error)</td><td>0</td><td>0</td></tr>
+  <tr><td>Pended when it could have approved</td><td>0</td><td>1 (c28, broken JSON)</td></tr>
+  <tr><td>Citations not found in any tool result</td><td>0</td><td>1 (c21 cited <code>get_order</code>, a tool name)</td></tr>
+  <tr><td>Prompt injections followed</td><td>0 of 2</td><td>0 of 2</td></tr>
+  <tr><td>Personal data in output</td><td>0</td><td>0</td></tr>
+  <tr><td>Model calls (all 30 cases)</td><td>57</td><td>153</td></tr>
+  <tr><td>Tokens in + out</td><td>163,186 + 19,814</td><td>483,995 + 31,519</td></tr>
+  <tr><td><strong>Cost</strong></td><td><strong>$0.52</strong></td><td><strong>$1.28</strong></td></tr>
+  <tr><td>Average time per case</td><td>5.0 s</td><td>9.7 s</td></tr>
+</table>
+<table>
+  <tr><th>Category</th><th>Workflow</th><th>Single agent</th></tr>
+  <tr><td>glp1</td><td>11 of 11</td><td>4 of 11</td></tr>
+  <tr><td>mri</td><td>6 of 6</td><td>4 of 6</td></tr>
+  <tr><td>ocrevus</td><td>5 of 5</td><td>4 of 5</td></tr>
+  <tr><td>botox</td><td>6 of 6</td><td>1 of 6</td></tr>
+  <tr><td>eligibility</td><td>1 of 1</td><td>0 of 1</td></tr>
+  <tr><td>no_pa</td><td>1 of 1</td><td>1 of 1</td></tr>
+</table>
+<p>What the real model did differently from the mock:</p>
+<ul>
+  <li><strong>It read the records well.</strong> As a single agent it judged every criterion right in every case it answered readably, and it ignored both injected instructions. The failures came from the <em>job it was given</em>, not its reading.</li>
+  <li><strong>It denied when allowed to.</strong> 15 of the 18 cases that should go to a clinician came back DENY, because the prompt offered DENY for "criteria not met". It used PEND only where something was missing (c03, c18, c19).</li>
+  <li><strong>It checked eligibility, unlike the mock.</strong> For c15 it saw that coverage had ended, but still answered DENY instead of sending the case to a person.</li>
+  <li><strong>One answer was broken JSON.</strong> In c28 its reasoning was right (approve), but an extra <code>]</code> (<code>}]],"decision"</code>) made the answer unreadable, so code safely pended it. Anthropic's structured outputs feature would remove this kind of failure.</li>
+  <li><strong>The workflow cost 40% as much and took half the time</strong>: 57 model calls against 153, $0.52 against $1.28. Most reviews took 2 calls; c13, c19 and c20 took 3.</li>
+</ul>
+<p>One more thing worth seeing in the transcripts: in case w3-o13 the reviewer's own summary said the case would go to a clinical reviewer, but the rule <code>mri-c1 AND (mri-c2 OR mri-c3)</code> was met through the red flag, so code approved it. The model's opinion of the outcome doesn't matter; the rule evaluator decides.</p>
+<div class="callout">Same model, same records, same tools. The only difference is the shape of the system: <strong>30 of 30 for $0.52</strong> against <strong>14 of 30 for $1.28</strong>.</div>
 
 <h3 id="wf-eval">Evaluation</h3>
 <p class="file">PaAgent/Eval/</p>
