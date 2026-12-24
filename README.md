@@ -18,6 +18,12 @@ uv run python -c "from shared.llm_client import ask; print(ask('Say hi'))"
 | 2 | FHIR R4 MCP server (3 read-only tools) + agent, scored step by step on a 30-case golden set, traced to Langfuse via OpenTelemetry | [`week-02-fhir-mcp-evals/`](week-02-fhir-mcp-evals/) | .NET 10, Microsoft Agent Framework, MCP |
 | 3 | Prior authorization reviewer as a fixed 8-step workflow with one model step (never denies), two MCP servers (clinical and payer), compared against a single free agent on 30 synthetic cases | [`week-03-prior-auth-agent/`](week-03-prior-auth-agent/) | .NET 10, Microsoft Agent Framework, MCP |
 
+## Course projects
+
+| Project | Folder | Article | Stack |
+|---------|--------|---------|-------|
+| Travel insurance claims agent: four tools, a $1,000 payment limit enforced by the backend, and human sign-off, on 25 fictional claims | [`undercover-claims-agent/`](undercover-claims-agent/) | [The Model Decides. The Harness Holds the Money.](undercover-claims-agent/article.md) | Python, LangChain, FastAPI, React |
+
 ## Progress
 
 | Day | Topic | Folder | Article | API cost |

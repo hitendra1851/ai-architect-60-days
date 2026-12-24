@@ -1,0 +1,8 @@
+node_modules/
+.venv/
+__pycache__/
+.env
+*.db
+.coverage
+coverage/
+test-results/
