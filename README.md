@@ -22,7 +22,7 @@ uv run python -c "from shared.llm_client import ask; print(ask('Say hi'))"
 
 | Project | Folder | Article | Stack |
 |---------|--------|---------|-------|
-| Travel insurance claims agent: four tools, a $1,000 payment limit enforced by the backend, and human sign-off, on 25 fictional claims | [`undercover-claims-agent/`](undercover-claims-agent/) | [The Model Decides. The Harness Holds the Money.](undercover-claims-agent/article.md) | Python, LangChain, FastAPI, React |
+| Travel insurance claims agent: four tools, a $1,000 payment limit enforced by the backend, and human sign-off, on 25 fictional claims | [`undercover-claims-agent/`](undercover-claims-agent/) | [AI Agent Harness: How I Built a Claims Agent With a Hard Payment Limit](undercover-claims-agent/article.md) | Python, LangChain, FastAPI, React |
 
 ## Progress
 

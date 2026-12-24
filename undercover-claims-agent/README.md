@@ -4,7 +4,7 @@ An AI agent that works a queue of travel insurance claims: it reads each claim a
 
 ![One claim going through the harness](images/agent-run.gif)
 
-Read the write-up: [The Model Decides. The Harness Holds the Money.](article.md)
+Read the write-up: [AI Agent Harness: How I Built a Claims Agent With a Hard Payment Limit](article.md)
 
 ## Where things are
 
