@@ -19,6 +19,8 @@ reading_time: "5 min"
 
 *The model decides. The harness holds the money.*
 
+*A project from **AI Architect in 60 Days**, a hands-on series where an engineer with 15+ years of building production systems learns AI architecture in public.*
+
 ![An insurance claim approved by the agent and waiting for a handler's sign-off](images/hero.png)
 
 An insurance agent that can read a claim is a nice demo. An insurance agent that can *pay* a claim is an engineering problem.
@@ -60,13 +62,17 @@ Mine is built on LangChain's `create_agent`, with a FastAPI backend, and has fiv
 
 All my testing with the real model, including failed runs, cost less than three cents.
 
-My favorite was a stolen phone. The paperwork was fine and the payout came to $250. But the agent had also read the claim history, saw that $250 had already been paid for the same phone, and referred the claim to a person.
+The most interesting one was a stolen phone. The paperwork was fine and the payout came to $250. But the agent had also read the claim history, saw that $250 had already been paid for the same phone, and referred the claim to a person.
 
 **What these numbers don't show is accuracy.** They show that the agent finishes its work and stays inside its limits. Whether it agrees with experienced handlers is a separate question, and I haven't measured it yet.
 
 ## The learning curve: what broke in the first real runs
 
-**Plan first, then build.** I worked with a coding agent, Claude Code. I set the direction and reviewed the plan, and it wrote the code. The plan had six phases, each with success criteria that could be checked. Reviewing a plan turned out to be a much better use of my time than reviewing surprises.
+**Plan first, then build.** I worked with a coding agent, Claude Code. I set the direction and reviewed the plan, and it wrote the code. The plan had six phases, each with success criteria that could be checked. That meant the payment rules, and what was left out, were on the page for review before any code existed.
+
+**I'd seen this lesson before, with numbers.** In Week 3 of this series I built a [prior authorization reviewer](https://github.com/hitendra1851/ai-architect-60-days/tree/main/week-03-prior-auth-agent) for healthcare and ran it two ways with the same model on 30 synthetic cases. As a fixed workflow, where code owned the steps, it got all 30 right. As a single free agent, it got 14, mostly because it was allowed to deny cases that should have gone to a clinician. The model read the records well both times. What changed was the system around it.
+
+That comparison raises a question about this build. My Week 3 reviewer could never deny a request. This agent can decline a claim, and it declined 5 of the 25 with nobody signing off. The $1,000 limit protects the insurer's money. It does nothing for a customer who is wrongly declined, and a real system would need an answer for that.
 
 **Build the guardrail before the agent.** The $1,000 block was finished and tested before a model was connected. When the agent arrived, the model was the only new unknown.
 
@@ -85,7 +91,7 @@ None of these were about intelligence. All of them would have stopped the work.
 1. Put hard limits in code, not in the prompt.
 2. Give the agent the fewest tools that do the job.
 3. Write error messages for the model as well as for people.
-4. Decide where a person steps in before you write the agent.
+4. Decide where a person steps in before you write the agent, for the decisions that hurt customers as well as the ones that cost money.
 5. Run it for real early. Rate limits don't show up in unit tests.
 
 ## FAQ
