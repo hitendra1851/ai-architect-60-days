@@ -14,7 +14,7 @@ It runs fully offline with a fake model that makes planted mistakes. Switch to C
 
 Every list row here is made up, in the real column layout: names, NPIs, dates of birth, addresses. So are the 9 new test reports (16 to 24). Reports 01 to 15 are week 4's synthetic samples as approved in the week 4 lab.
 
-The real LEIE is public, but it names real people. If you load it (see "Real lists" below), keep it and its results in `data/` and `results-real/`, which git ignores, and never copy a row into notes, slides or a post. This is a private practice project: don't push it to a public repo.
+The real LEIE is public, but it names real people. If you load it (see "Real lists" below), keep it and its results in `data/` and `results-real/`, which git ignores, and never copy a row into notes, slides or a post. This repo is public: never commit the real lists, or any results made from them.
 
 ## What's inside
 
