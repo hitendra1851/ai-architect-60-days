@@ -6,6 +6,8 @@ An AI agent that works a queue of travel insurance claims. One agent plans the r
 
 The first version, shown above, had one agent and four tools: [AI Agent Harness: How I Built a Claims Agent With a Hard Payment Limit](article.md)
 
+What broke on the way to this version: [Every Test Passed. One Lost Reply Still Stopped My AI Agent.](article-harness.md)
+
 ## Where things are
 
 - `backend/`: FastAPI and SQLite. The rules are in `backend/claims.py`, and the agents' instructions are in `backend/instructions/`
