@@ -124,7 +124,7 @@ nav a[aria-current] {
 
 .counts {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   gap: 16px;
   margin: 0;
 }
@@ -146,7 +146,8 @@ nav a[aria-current] {
   white-space: nowrap;
 }
 
-.badge.waiting {
+.badge.waiting,
+.badge.to_do {
   background: var(--coral);
 }
 
@@ -159,8 +160,14 @@ nav a[aria-current] {
   background: var(--marigold);
 }
 
-.badge.decided {
+.badge.decided,
+.badge.done {
   background: var(--green);
+}
+
+.badge.left_for_handler {
+  background: var(--raspberry);
+  color: #ffffff;
 }
 
 .table {
@@ -270,8 +277,36 @@ td.number {
 }
 
 .steps time,
-.steps .tool_result {
+.steps .tool_result,
+.quiet {
   color: var(--quiet);
+}
+
+.steps .failure {
+  font-weight: 600;
+}
+
+.todos {
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.todos li {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  align-items: baseline;
+  gap: 12px;
+  padding: 5px 0;
+}
+
+.todos .badge {
+  justify-self: start;
+}
+
+.summary {
+  margin: 0;
+  white-space: pre-wrap;
 }
 
 form {

@@ -10,6 +10,9 @@ from backend.db import connect
 
 DATA = Path(__file__).parent.parent / "data"
 CLEAR = (
+    "DELETE FROM todos",
+    "DELETE FROM runs",
+    "DELETE FROM failures",
     "DELETE FROM payments",
     "DELETE FROM decisions",
     "DELETE FROM steps",

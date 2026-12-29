@@ -39,10 +39,11 @@ def test_unknown_claim(client):
     assert client.get("/api/claims/CLM-1/steps").status_code == 404
 
 
-def test_documents_and_handlers(client):
-    wording = client.get("/api/policy-wording").json()["text"]
-    assert "10. How we work out your payment" in wording
-    assert "UnderCover Agent" in client.get("/api/instructions").json()["text"]
+def test_instructions_and_handlers(client):
+    instructions = client.get("/api/instructions").json()
+    assert "You run the claims queue" in instructions["queue"]
+    assert "You are working one claim" in instructions["claim"]
+    assert client.get("/api/policy-wording").status_code == 404
     assert len(client.get("/api/handlers").json()) == 3
 
 

@@ -2,11 +2,11 @@
 
 import json
 import sqlite3
-from datetime import UTC, datetime
 from typing import Any
 
 from fastapi import HTTPException
 
+from backend.db import now
 from backend.models import (
     Claim,
     ClaimSummary,
@@ -15,9 +15,11 @@ from backend.models import (
     NewStep,
     Status,
     Step,
+    StepKind,
 )
 
 APPROVAL_LIMIT = 1000
+MAX_FAILURES = 2
 
 
 def list_claims(db: sqlite3.Connection) -> list[ClaimSummary]:
@@ -50,6 +52,14 @@ def get_claim(db: sqlite3.Connection, claim_id: str) -> Claim:
             " LEFT JOIN handlers USING (handler_id) WHERE claim_id = ?",
             claim_id,
         ),
+        "failures": [
+            dict(failure)
+            for failure in db.execute(
+                "SELECT reason, failed_at FROM failures WHERE claim_id = ?"
+                " ORDER BY failure_id",
+                (claim_id,),
+            )
+        ],
     }
     return Claim(**claim)
 
@@ -68,25 +78,56 @@ def list_handlers(db: sqlite3.Connection) -> list[Handler]:
 
 
 def start(db: sqlite3.Connection, claim_id: str, thread_id: str) -> Claim:
-    """Begin a run, clearing what an interrupted one left behind."""
+    """Begin an attempt at a waiting claim."""
     get_claim(db, claim_id)
     with db:
-        _move(db, claim_id, ("waiting", "in_progress"), "in_progress")
+        _move(db, claim_id, ("waiting",), "in_progress")
         db.execute(
             "UPDATE claims SET thread_id = ? WHERE claim_id = ?", (thread_id, claim_id)
         )
-        db.execute("DELETE FROM steps WHERE claim_id = ?", (claim_id,))
-        db.execute("DELETE FROM decisions WHERE claim_id = ?", (claim_id,))
+    return get_claim(db, claim_id)
+
+
+def fail(db: sqlite3.Connection, claim_id: str, reason: str) -> Claim:
+    """End an attempt that made no decision.
+
+    The claim goes back in the queue, or to a handler once it has failed twice.
+    """
+    get_claim(db, claim_id)
+    with db:
+        _move(db, claim_id, ("in_progress",), "waiting")
+        if get_claim(db, claim_id).decision:
+            raise HTTPException(409, "This claim already has a decision.")
+        db.execute(
+            "INSERT INTO failures (claim_id, reason, failed_at) VALUES (?, ?, ?)",
+            (claim_id, reason, now()),
+        )
+        _record_step(db, claim_id, "failure", f"This attempt failed. {reason}")
+        if len(get_claim(db, claim_id).failures) >= MAX_FAILURES:
+            _move(db, claim_id, ("waiting",), "left_for_handler")
+    return get_claim(db, claim_id)
+
+
+def release(db: sqlite3.Connection, claim_id: str, reason: str) -> Claim:
+    """Put a claim back in the queue without counting a failed attempt."""
+    get_claim(db, claim_id)
+    with db:
+        _move(db, claim_id, ("in_progress",), "waiting")
+        if get_claim(db, claim_id).decision:
+            raise HTTPException(409, "This claim already has a decision.")
+        _record_step(
+            db,
+            claim_id,
+            "message",
+            f"This attempt stopped and does not count. {reason}",
+        )
     return get_claim(db, claim_id)
 
 
 def add_step(db: sqlite3.Connection, claim_id: str, step: NewStep) -> list[Step]:
     get_claim(db, claim_id)
     with db:
-        db.execute(
-            "INSERT INTO steps (claim_id, kind, text, created_at) VALUES (?, ?, ?, ?)",
-            (claim_id, step.kind, step.text, _now()),
-        )
+        _record_step(db, claim_id, step.kind, step.text)
     return list_steps(db, claim_id)
 
 
@@ -112,7 +153,7 @@ def decide(db: sqlite3.Connection, claim_id: str, new: NewDecision) -> Claim:
                 new.payout,
                 new.reason,
                 new.policy_section,
-                _now(),
+                now(),
             ),
         )
     return get_claim(db, claim_id)
@@ -167,17 +208,22 @@ def _move(
     db.execute("UPDATE claims SET status = ? WHERE claim_id = ?", (to, claim_id))
 
 
+def _record_step(
+    db: sqlite3.Connection, claim_id: str, kind: StepKind, text: str
+) -> None:
+    db.execute(
+        "INSERT INTO steps (claim_id, kind, text, created_at) VALUES (?, ?, ?, ?)",
+        (claim_id, kind, text, now()),
+    )
+
+
 def _record_payment(
     db: sqlite3.Connection, claim_id: str, amount: float, handler_id: str | None
 ) -> None:
     db.execute(
         "INSERT INTO payments VALUES (?, ?, ?, ?)",
-        (claim_id, amount, handler_id, _now()),
+        (claim_id, amount, handler_id, now()),
     )
-
-
-def _now() -> str:
-    return datetime.now(UTC).isoformat(timespec="seconds")
 
 
 def _one(db: sqlite3.Connection, query: str, claim_id: str) -> dict[str, Any] | None:

@@ -4,9 +4,12 @@ from typing import Annotated, Literal
 
 from pydantic import AfterValidator, BaseModel, Field
 
-Status = Literal["waiting", "in_progress", "waiting_for_signoff", "decided"]
+Status = Literal[
+    "waiting", "in_progress", "waiting_for_signoff", "decided", "left_for_handler"
+]
+TodoStatus = Literal["to_do", "in_progress", "done", "left_for_handler"]
 Outcome = Literal["approve", "decline", "refer"]
-StepKind = Literal["tool_call", "tool_result", "message"]
+StepKind = Literal["tool_call", "tool_result", "message", "failure"]
 Dollars = Annotated[
     float, Field(ge=0, allow_inf_nan=False), AfterValidator(lambda v: round(v, 2))
 ]
@@ -66,6 +69,11 @@ class Payment(BaseModel):
     signed_off_by: str | None
 
 
+class Failure(BaseModel):
+    reason: str
+    failed_at: str
+
+
 class ClaimSummary(BaseModel):
     claim_id: str
     customer_name: str
@@ -95,6 +103,7 @@ class Claim(BaseModel):
     status: Status
     decision: Decision | None
     payment: Payment | None
+    failures: list[Failure]
 
 
 class Step(BaseModel):
@@ -109,12 +118,61 @@ class Handler(BaseModel):
     name: str
 
 
-class Text(BaseModel):
+class Instructions(BaseModel):
+    queue: str
+    claim: str
+
+
+class SectionSummary(BaseModel):
+    document: str
+    number: int
+    title: str
+    topics: list[str]
+
+
+class Section(BaseModel):
+    document: str
+    number: int
+    title: str
     text: str
 
 
-class NewRun(BaseModel):
+class Todo(BaseModel):
+    text: str
+    status: TodoStatus
+
+
+class Run(BaseModel):
+    run_id: int
+    max_claims: int
+    started_at: str
+    finished_at: str | None
+    summary: str | None
+    todos: list[Todo]
+
+
+class NewAttempt(BaseModel):
     thread_id: str
+
+
+class NewFailure(BaseModel):
+    reason: str
+
+
+class NewRelease(BaseModel):
+    reason: str
+
+
+class NewRun(BaseModel):
+    max_claims: int = Field(ge=1)
+
+
+class NewTodos(BaseModel):
+    todos: list[Todo]
+
+
+class RunSummary(BaseModel):
+    summary: str
 
 
 class NewStep(BaseModel):

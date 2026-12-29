@@ -101,13 +101,51 @@ def test_decision_rules(post, decide):
     assert again.json()["detail"] == "This claim already has a decision."
 
 
-def test_restart(client, post, decide):
-    decide("approve", 370)
-    assert post("steps", kind="message", text="Hello").json()[0]["text"] == "Hello"
-    assert post("start", thread_id="t2").json()["decision"] is None
-    assert client.get(f"{CLAIM}/steps").json() == []
-    decide("decline", 0)
+def test_a_claim_fails_twice(client, post):
+    assert post("failure", reason="Too early.").status_code == 409
+    for thread_id, status in [("t1", "waiting"), ("t2", "left_for_handler")]:
+        post("start", thread_id=thread_id)
+        post("steps", kind="message", text=f"Hello from {thread_id}")
+        failed = post("failure", reason="The model timed out.").json()
+        assert failed["status"] == status
+    assert [step["text"] for step in client.get(f"{CLAIM}/steps").json()] == [
+        "Hello from t1",
+        "This attempt failed. The model timed out.",
+        "Hello from t2",
+        "This attempt failed. The model timed out.",
+    ]
     assert post("start", thread_id="t3").status_code == 409
+
+
+@pytest.mark.parametrize(("decision", "payout"), [("approve", 370), ("decline", 0)])
+def test_a_decision_is_final(client, post, decide, decision, payout):
+    before = decide(decision, payout).json()
+    assert post("start", thread_id="t2").status_code == 409
+    assert post("failure", reason="Timed out.").status_code == 409
+    assert client.get(CLAIM).json() == before
+
+
+def test_a_released_claim_has_not_failed(client, post, decide):
+    assert post("release", reason="Too early.").status_code == 409
+    for _ in range(3):
+        post("start", thread_id="t1")
+        released = post("release", reason="No credit.").json()
+        assert released["status"] == "waiting"
+        assert released["failures"] == []
+    assert "No credit." in client.get(f"{CLAIM}/steps").json()[-1]["text"]
+    decide("approve", 370)
+    assert post("release", reason="No credit.").status_code == 409
+    assert client.get(CLAIM).json()["status"] == "in_progress"
+
+
+def test_two_failures_at_once_count_once(client, post):
+    post("start", thread_id="t1")
+    with ThreadPoolExecutor(4) as pool:
+        codes = list(
+            pool.map(lambda _: post("failure", reason="Lost.").status_code, range(4))
+        )
+    assert sorted(codes) == [200, 409, 409, 409]
+    assert client.get(CLAIM).json()["status"] == "waiting"
 
 
 def test_two_payments_at_once_pay_once(post, decide):

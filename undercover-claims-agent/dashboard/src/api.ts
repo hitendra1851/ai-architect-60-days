@@ -1,7 +1,12 @@
 import { useCallback, useEffect, useState } from "react";
 
 export type Status =
-  "waiting" | "in_progress" | "waiting_for_signoff" | "decided";
+  | "waiting"
+  | "in_progress"
+  | "waiting_for_signoff"
+  | "decided"
+  | "left_for_handler";
+export type TodoStatus = "to_do" | "in_progress" | "done" | "left_for_handler";
 export type Outcome = "approve" | "decline" | "refer";
 
 export interface ClaimSummary {
@@ -77,9 +82,23 @@ export interface Claim {
 
 export interface Step {
   step_id: number;
-  kind: "tool_call" | "tool_result" | "message";
+  kind: "tool_call" | "tool_result" | "message" | "failure";
   text: string;
   created_at: string;
+}
+
+export interface Run {
+  run_id: number;
+  max_claims: number;
+  started_at: string;
+  finished_at: string | null;
+  summary: string | null;
+  todos: { text: string; status: TodoStatus }[];
+}
+
+export interface Instructions {
+  queue: string;
+  claim: string;
 }
 
 export interface Handler {

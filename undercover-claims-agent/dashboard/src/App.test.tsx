@@ -36,11 +36,56 @@ it("shows the queue with a count for each status", async () => {
     "0",
     "0",
     "1",
+    "0",
   ]);
   expect(screen.getByRole("link", { name: "CLM-1003" })).toHaveProperty(
     "hash",
     "#/claims/CLM-1003",
   );
+});
+
+it("shows the current run's to-do list and its summary", async () => {
+  const todo = (text: string, status: string) => ({ text, status });
+  stubApi({
+    "/api/claims": [{ ...CLAIM, status: "left_for_handler" }],
+    "/api/runs/current": {
+      run_id: 1,
+      max_claims: 3,
+      started_at: "2026-07-07T10:00:00+00:00",
+      finished_at: null,
+      summary: "One claim needs a handler.",
+      todos: [
+        todo("CLM-1001", "done"),
+        todo("CLM-1003", "left_for_handler"),
+        todo("CLM-1002", "in_progress"),
+        todo("Write the summary", "to_do"),
+      ],
+    },
+  });
+  open("#/");
+  const panel = await screen.findByRole("region", {
+    name: "The agent's to-do list",
+  });
+  const items = within(panel).getAllByRole("listitem");
+  expect(items.map((item) => item.textContent)).toEqual([
+    "DoneCLM-1001",
+    "Left for a handlerCLM-1003",
+    "In progressCLM-1002",
+    "To doWrite the summary",
+  ]);
+  expect(within(panel).getByText(/2 of 4 items finished/)).toBeDefined();
+  expect(within(panel).getByText("One claim needs a handler.")).toBeDefined();
+  expect(screen.getAllByRole("definition").at(-1)?.textContent).toBe("1");
+});
+
+it("shows no run before the first one", async () => {
+  const fetch = stubApi({ "/api/claims": [CLAIM], "/api/runs/current": null });
+  open("#/");
+  await screen.findByText("CLM-1003");
+  await vi.waitFor(() => {
+    expect(fetch).toHaveBeenCalledWith("/api/runs/current", undefined);
+  });
+  expect(screen.queryByText("The agent's to-do list")).toBeNull();
 });
 
 it("shows a claim in full", async () => {
@@ -99,11 +144,12 @@ it("shows the decision, its reason and the payment", async () => {
 });
 
 it("shows the instructions, read only", async () => {
-  stubApi({ "/api/instructions": { text: "You are the UnderCover Agent." } });
+  stubApi({
+    "/api/instructions": { queue: "Run the queue.", claim: "Work the claim." },
+  });
   open("#/instructions");
-  expect(
-    await screen.findByText("You are the UnderCover Agent."),
-  ).toBeDefined();
+  expect(await screen.findByText("Run the queue.")).toBeDefined();
+  expect(screen.getByText("Work the claim.")).toBeDefined();
   expect(screen.queryByRole("textbox")).toBeNull();
   expect(screen.queryByRole("button")).toBeNull();
 });

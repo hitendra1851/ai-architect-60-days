@@ -42,12 +42,11 @@ export function stubApi(answers: Record<string, unknown>) {
   const fetch = vi.fn((path: string, init?: RequestInit) => {
     const key = init?.method ? `${init.method} ${path}` : path;
     const answer = answers[key];
+    if (answer instanceof Response) return Promise.resolve(answer.clone());
     return Promise.resolve(
-      answer instanceof Response
-        ? answer.clone()
-        : Response.json(answer ?? { detail: "Not found." }, {
-            status: answer ? 200 : 404,
-          }),
+      key in answers
+        ? Response.json(answer)
+        : Response.json({ detail: "Not found." }, { status: 404 }),
     );
   });
   vi.stubGlobal("fetch", fetch);

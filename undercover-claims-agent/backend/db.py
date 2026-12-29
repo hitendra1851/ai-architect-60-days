@@ -3,6 +3,7 @@
 import os
 import sqlite3
 from collections.abc import Iterator
+from datetime import UTC, datetime
 from pathlib import Path
 
 DEFAULT_PATH = Path(__file__).parent / "undercover.db"
@@ -50,6 +51,26 @@ CREATE TABLE IF NOT EXISTS payments (
     handler_id TEXT REFERENCES handlers,
     paid_at TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS failures (
+    failure_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    claim_id TEXT NOT NULL REFERENCES claims,
+    reason TEXT NOT NULL,
+    failed_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS runs (
+    run_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    max_claims INTEGER NOT NULL,
+    started_at TEXT NOT NULL,
+    finished_at TEXT,
+    summary TEXT
+);
+CREATE TABLE IF NOT EXISTS todos (
+    run_id INTEGER NOT NULL REFERENCES runs,
+    position INTEGER NOT NULL,
+    text TEXT NOT NULL,
+    status TEXT NOT NULL,
+    PRIMARY KEY (run_id, position)
+);
 """
 
 
@@ -61,6 +82,11 @@ def connect() -> sqlite3.Connection:
     db.execute("PRAGMA foreign_keys = ON")
     db.executescript(SCHEMA)
     return db
+
+
+def now() -> str:
+    """Return the time to record on a row."""
+    return datetime.now(UTC).isoformat(timespec="seconds")
 
 
 def get_db() -> Iterator[sqlite3.Connection]:

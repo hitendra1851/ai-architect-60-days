@@ -83,6 +83,60 @@ test("a payout over the limit waits for a handler", async ({
 test("the instructions are read only", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("link", { name: "Agent instructions" }).click();
-  await expect(page.getByText("You are the UnderCover Agent.")).toBeVisible();
+  await expect(page.getByText("You run the claims queue")).toBeVisible();
+  await expect(page.getByText("You are working one claim")).toBeVisible();
   await expect(page.getByRole("textbox")).toHaveCount(0);
+});
+
+test("the to-do list fills in and is ticked off", async ({ page, request }) => {
+  await page.goto("/");
+  await expect(page.getByRole("link", { name: /^CLM-/ })).toHaveCount(25);
+  await expect(page.getByText("The agent's to-do list")).toBeHidden();
+
+  const started = await request.post("/api/runs", { data: { max_claims: 2 } });
+  const { run_id } = (await started.json()) as { run_id: number };
+  const save = (first: string, second: string) =>
+    request.put(`/api/runs/${String(run_id)}/todos`, {
+      data: {
+        todos: [
+          { text: "CLM-1010: work the claim", status: first },
+          { text: "CLM-1011: work the claim", status: second },
+        ],
+      },
+    });
+  const items = page
+    .getByRole("region", { name: "The agent's to-do list" })
+    .getByRole("listitem");
+
+  await expect(page.getByText("The agent is planning its work.")).toBeVisible();
+  await save("in_progress", "to_do");
+  await expect(items).toHaveText([/^In progress/, /^To do/]);
+  await save("done", "left_for_handler");
+  await expect(items).toHaveText([/^Done/, /^Left for a handler/]);
+  await request.post(`/api/runs/${String(run_id)}/finish`, {
+    data: { summary: "One claim declined and one left for a handler." },
+  });
+  await expect(page.getByText("One claim declined and one left")).toBeVisible();
+});
+
+test("a failed claim shows both attempts and why", async ({
+  page,
+  request,
+}) => {
+  for (const [thread, reason] of [
+    ["t1", "The agent took too many steps."],
+    ["t2", "The agent stopped without a decision."],
+  ]) {
+    await post(request, "CLM-1012", "start", { thread_id: thread });
+    await post(request, "CLM-1012", "steps", {
+      kind: "tool_result",
+      text: "Read the claims manual: 9. Repeat claims",
+    });
+    await post(request, "CLM-1012", "failure", { reason });
+  }
+  await page.goto("/#/claims/CLM-1012");
+  await expect(page.getByText("Left for a handler")).toBeVisible();
+  await expect(page.getByText("9. Repeat claims")).toHaveCount(2);
+  await expect(page.getByText(/failed. The agent took too many/)).toBeVisible();
+  await expect(page.getByText(/failed. The agent stopped/)).toBeVisible();
 });

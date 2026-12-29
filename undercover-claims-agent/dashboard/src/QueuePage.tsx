@@ -1,5 +1,6 @@
 import { type ClaimSummary, type Status, useApi } from "./api";
 import { money, OUTCOME_LABELS, STATUS_LABELS, words } from "./format";
+import { RunPanel } from "./RunPanel";
 import { StatusBadge } from "./StatusBadge";
 
 function Row({ claim }: Readonly<{ claim: ClaimSummary }>) {
@@ -41,6 +42,7 @@ export function QueuePage() {
               </div>
             ))}
           </dl>
+          <RunPanel />
           <div className="panel table">
             <table>
               <thead>

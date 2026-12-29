@@ -31,7 +31,7 @@ function DecisionPanel({ claim }: Readonly<{ claim: Claim }>) {
       <p>{decision.reason}</p>
       <dl className="facts">
         <div>
-          <dt>Policy section</dt>
+          <dt>Section relied on</dt>
           <dd>{decision.policy_section}</dd>
         </div>
         {decision.decision === "approve" && (
