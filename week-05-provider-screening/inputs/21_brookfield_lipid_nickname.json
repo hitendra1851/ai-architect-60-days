@@ -1,0 +1,49 @@
+{
+  "file": "21_brookfield_lipid_nickname.pdf",
+  "sha256": null,
+  "language": "en",
+  "model": "fake",
+  "prompt_version": "lab-extract-v1",
+  "approved_by": "Week 4 reviewer",
+  "approved_at": "2026-11-23T10:00:00Z",
+  "data": {
+    "lab_name": "Brookfield Regional Laboratory",
+    "lab_address": "300 Meadow Street, Brookfield, TX 75000",
+    "report_status": "Final",
+    "patient_name": "MURRAY, JANET",
+    "patient_id": "BR-60471",
+    "ordering_provider": "Dr. Bob Kessler",
+    "provider_npi": "1473820193",
+    "specimen": "Serum",
+    "collected": "2026-11-21 08:45",
+    "report_date": "2026-11-21 16:00",
+    "results": [
+      {
+        "name": "Cholesterol",
+        "loinc": "2093-3",
+        "value": "212",
+        "unit": "mg/dL",
+        "reference_range": "<200",
+        "flag": "H"
+      },
+      {
+        "name": "HDL cholesterol",
+        "loinc": "2085-9",
+        "value": "52",
+        "unit": "mg/dL",
+        "reference_range": ">40",
+        "flag": null
+      },
+      {
+        "name": "Triglycerides",
+        "loinc": "2571-8",
+        "value": "138",
+        "unit": "mg/dL",
+        "reference_range": "<150",
+        "flag": null
+      }
+    ],
+    "critical_values": []
+  },
+  "note": "SYNTHETIC week 5 test report, written in week 4's published shape."
+}

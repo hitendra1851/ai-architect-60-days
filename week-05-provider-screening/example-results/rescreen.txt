@@ -1,0 +1,12 @@
+03_cedar_valley_liver_panel_fax                  provider_exclusion: possible_match -> cleared_by_review
+                                                  Your Name decided this row is not the same person (2026-12-28).
+08_cedar_valley_a1c_pending                      provider_exclusion: possible_match -> cleared_by_review
+                                                  Your Name decided this row is not the same person (2026-12-28).
+14_cedar_valley_lipid_a1c_fax_scan               provider_exclusion: possible_match -> cleared_by_review
+                                                  Your Name decided this row is not the same person (2026-12-28).
+19_lakeshore_bmp_added_next_month                provider_exclusion: clear -> match
+                                                  Excluded 2026-11-20, after this order was collected.
+22_cedar_valley_a1c_reinstated_later             provider_exclusion: match -> clear
+                                                  oig_leie/2026-10/line7 left the list: reinstated 2026-11-25 (2611rein.csv line 2)
+
+5 change(s) against 11-2026 Updated LEIE Database, NPPES Deactivated NPI Report 121426 V2

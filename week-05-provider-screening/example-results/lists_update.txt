@@ -1,0 +1,6 @@
+oig_leie: 2026-10 -> 2026-11 (11-2026 Updated LEIE Database): 3 rows added, 2 removed; supplements 2611excl.csv, 2611rein.csv
+nppes_deactivated: 2026-11-10 -> 2026-12-14 (NPPES Deactivated NPI Report 121426 V2): 3 rows added, 0 removed
+
+Next: python -m screen_agent rescreen
+oig_leie           11-2026 Updated LEIE Database              covers up to 2026-11-30      24 rows  sha256 e0128f34e7f1  SYNTHETIC
+nppes_deactivated  NPPES Deactivated NPI Report 121426 V2     covers up to 2026-12-14      10 rows  sha256 46861a660140  SYNTHETIC

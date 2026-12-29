@@ -1,0 +1,57 @@
+{
+  "file": "23_cedar_valley_bmp_npi_typo.pdf",
+  "sha256": null,
+  "language": "en",
+  "model": "fake",
+  "prompt_version": "lab-extract-v1",
+  "approved_by": "Week 4 reviewer",
+  "approved_at": "2026-11-23T10:00:00Z",
+  "data": {
+    "lab_name": "Cedar Valley Lab Services",
+    "lab_address": "1702 Orchard Lane, Cedar Valley, IA 52000",
+    "report_status": "Final",
+    "patient_name": "BAKER, TOMAS",
+    "patient_id": "CV-12004",
+    "ordering_provider": "Dr. Nadia Petrov",
+    "provider_npi": "1639201745",
+    "specimen": "Serum",
+    "collected": "2026-11-21 09:15",
+    "report_date": "2026-11-21 16:00",
+    "results": [
+      {
+        "name": "Glucose",
+        "loinc": "2345-7",
+        "value": "96",
+        "unit": "mg/dL",
+        "reference_range": "70-99",
+        "flag": null
+      },
+      {
+        "name": "Sodium",
+        "loinc": "2951-2",
+        "value": "140",
+        "unit": "mmol/L",
+        "reference_range": "136-145",
+        "flag": null
+      },
+      {
+        "name": "Potassium",
+        "loinc": "2823-3",
+        "value": "4.1",
+        "unit": "mmol/L",
+        "reference_range": "3.5-5.1",
+        "flag": null
+      },
+      {
+        "name": "Creatinine",
+        "loinc": "2160-0",
+        "value": "0.9",
+        "unit": "mg/dL",
+        "reference_range": "0.6-1.2",
+        "flag": null
+      }
+    ],
+    "critical_values": []
+  },
+  "note": "SYNTHETIC week 5 test report, written in week 4's published shape."
+}

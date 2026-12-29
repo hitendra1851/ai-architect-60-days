@@ -1,0 +1,57 @@
+{
+  "file": "11_nordstadt_schilddruese_de.pdf",
+  "sha256": "93d9967784445f46c645bca10de019d40039480b3148ce7e1e51e2f2a52fd20a",
+  "language": "de",
+  "model": "fake",
+  "prompt_version": "lab-extract-v1",
+  "approved_by": "Week 4 reviewer",
+  "approved_at": "2026-11-20T10:00:00Z",
+  "data": {
+    "lab_name": "Labor Nordstadt MVZ",
+    "lab_address": "Lindenallee 14, 30159 Musterstadt",
+    "report_status": "Endbefund",
+    "patient_name": "BECKER, SABINE",
+    "patient_id": "NS-40218",
+    "ordering_provider": "Dr. med. Jonas Hartmann",
+    "provider_npi": null,
+    "specimen": "Serum",
+    "collected": "13.11.2026 08:10",
+    "report_date": "13.11.2026 15:45",
+    "results": [
+      {
+        "name": "TSH",
+        "loinc": "3016-3",
+        "value": "5,8",
+        "unit": "mU/l",
+        "reference_range": "0,40-4,00",
+        "flag": "H"
+      },
+      {
+        "name": "Freies T4",
+        "loinc": "3024-7",
+        "value": "0,7",
+        "unit": "ng/dl",
+        "reference_range": "0,8-1,8",
+        "flag": "N"
+      },
+      {
+        "name": "Kreatinin",
+        "loinc": "2160-0",
+        "value": "0,9",
+        "unit": "mg/dl",
+        "reference_range": "0,5-1,0",
+        "flag": null
+      },
+      {
+        "name": "Glukose",
+        "loinc": "2345-7",
+        "value": "94",
+        "unit": "mg/dl",
+        "reference_range": "70-99",
+        "flag": null
+      }
+    ],
+    "critical_values": []
+  },
+  "note": "Week 4 sample, as approved in the week 4 lab (provenance trimmed)."
+}

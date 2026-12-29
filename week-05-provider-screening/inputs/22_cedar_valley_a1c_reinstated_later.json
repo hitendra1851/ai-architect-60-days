@@ -1,0 +1,33 @@
+{
+  "file": "22_cedar_valley_a1c_reinstated_later.pdf",
+  "sha256": null,
+  "language": "en",
+  "model": "fake",
+  "prompt_version": "lab-extract-v1",
+  "approved_by": "Week 4 reviewer",
+  "approved_at": "2026-11-23T10:00:00Z",
+  "data": {
+    "lab_name": "Cedar Valley Lab Services",
+    "lab_address": "1702 Orchard Lane, Cedar Valley, IA 52000",
+    "report_status": "Final",
+    "patient_name": "LINDQVIST, AXEL",
+    "patient_id": "CV-11990",
+    "ordering_provider": "Dr. Lucia Ferraro",
+    "provider_npi": "1209384753",
+    "specimen": "Whole blood",
+    "collected": "2026-11-12 11:05",
+    "report_date": "2026-11-12 16:00",
+    "results": [
+      {
+        "name": "Hemoglobin A1c",
+        "loinc": "4548-4",
+        "value": "6.1",
+        "unit": "%",
+        "reference_range": "4.0-5.6",
+        "flag": "H"
+      }
+    ],
+    "critical_values": []
+  },
+  "note": "SYNTHETIC week 5 test report, written in week 4's published shape."
+}

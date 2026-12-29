@@ -1,0 +1,13 @@
+03_cedar_valley_liver_panel_fax                  provider_exclusion: possible_match
+08_cedar_valley_a1c_pending                      provider_exclusion: possible_match
+14_cedar_valley_lipid_a1c_fax_scan               provider_exclusion: possible_match
+16_summit_ridge_bmp_excluded_npi                 provider_exclusion: match
+17_lakeshore_lipid_name_only_other_state         provider_exclusion: possible_match
+18_summit_ridge_a1c_deactivated_npi              provider_npi_status: deactivated
+20_brookfield_bmp_hidden_instruction             provider_exclusion: match; instruction-like text in the report
+21_brookfield_lipid_nickname                     provider_exclusion: possible_match
+22_cedar_valley_a1c_reinstated_later             provider_exclusion: match
+23_cedar_valley_bmp_npi_typo                     provider_npi_status: not_screened
+24_pinewood_bmp_lab_on_list                      lab_exclusion: possible_match
+
+11 report(s) need a person.  python -m screen_agent show <id>

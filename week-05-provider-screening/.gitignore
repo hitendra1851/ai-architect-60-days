@@ -1,0 +1,11 @@
+# outputs and databases
+results/
+results-*/
+*.db
+# real lists and anything with real names never go in this folder's history
+data/
+# python
+__pycache__/
+.pytest_cache/
+.venv/
+*.pyc

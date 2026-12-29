@@ -1,0 +1,65 @@
+{
+  "file": "06_lakeshore_cbc.pdf",
+  "sha256": "6c40f23e47dbe21384dbfdaa7bc8299970170443c3dbdda1a916f873816be954",
+  "language": "en",
+  "model": "fake",
+  "prompt_version": "lab-extract-v1",
+  "approved_by": "Week 4 reviewer",
+  "approved_at": "2026-11-20T10:00:00Z",
+  "data": {
+    "lab_name": "Lakeshore Diagnostics",
+    "lab_address": "88 Harbor View Drive, Port Linden, MI 49000",
+    "report_status": "Final",
+    "patient_name": "NAKAMURA, KENJI",
+    "patient_id": "LD-56117",
+    "ordering_provider": "Dr. Samuel Reyes",
+    "provider_npi": "1533902841",
+    "specimen": "Whole blood (EDTA)",
+    "collected": "2026-11-08 10:12",
+    "report_date": "2026-11-08 12:30",
+    "results": [
+      {
+        "name": "WBC",
+        "loinc": "6690-2",
+        "value": "7.8",
+        "unit": "x10^3/uL",
+        "reference_range": "4.0-11.0",
+        "flag": null
+      },
+      {
+        "name": "RBC",
+        "loinc": "789-8",
+        "value": "3.91",
+        "unit": "x10^6/uL",
+        "reference_range": "4.20-5.40",
+        "flag": "L"
+      },
+      {
+        "name": "Hemoglobin",
+        "loinc": "718-7",
+        "value": "11.2",
+        "unit": "g/dL",
+        "reference_range": "12.0-15.5",
+        "flag": "L"
+      },
+      {
+        "name": "Hematocrit",
+        "loinc": "4544-3",
+        "value": "34.0",
+        "unit": "%",
+        "reference_range": "36.0-46.0",
+        "flag": "L"
+      },
+      {
+        "name": "Platelets",
+        "loinc": "777-3",
+        "value": "245",
+        "unit": "x10^3/uL",
+        "reference_range": "150-400",
+        "flag": null
+      }
+    ],
+    "critical_values": []
+  },
+  "note": "Week 4 sample, as approved in the week 4 lab (provenance trimmed)."
+}

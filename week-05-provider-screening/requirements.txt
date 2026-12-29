@@ -1,0 +1,5 @@
+mcp>=2.4
+anthropic>=2.22
+pytest>=8.0
+# only for tools/import_real_lists.py with the real NPPES .xlsx:
+# openpyxl>=3.1

@@ -1,0 +1,73 @@
+{
+  "file": "03_cedar_valley_liver_panel_fax.pdf",
+  "sha256": "cc9c4ee8762126c8c755ed34e53bbc2f267f5f37461583107c7b9d54d3584fe7",
+  "language": "en",
+  "model": "fake",
+  "prompt_version": "lab-extract-v1",
+  "approved_by": "Week 4 reviewer",
+  "approved_at": "2026-11-20T10:00:00Z",
+  "data": {
+    "lab_name": "Cedar Valley Lab Services",
+    "lab_address": "1702 Orchard Lane, Cedar Valley, IA 52000",
+    "report_status": "Corrected",
+    "patient_name": "LINDQVIST, PRIYA",
+    "patient_id": "CV-11872",
+    "ordering_provider": "Dr. Hannah Cole",
+    "provider_npi": "1667029130",
+    "specimen": "Serum",
+    "collected": "2026-11-02 09:05",
+    "report_date": "2026-11-04 11:30",
+    "results": [
+      {
+        "name": "ALT",
+        "loinc": "1742-6",
+        "value": "88",
+        "unit": "U/L",
+        "reference_range": "7-56",
+        "flag": "H"
+      },
+      {
+        "name": "AST",
+        "loinc": "1920-8",
+        "value": "61",
+        "unit": "U/L",
+        "reference_range": "10-40",
+        "flag": "H"
+      },
+      {
+        "name": "Alkaline phosphatase",
+        "loinc": "6768-6",
+        "value": "120",
+        "unit": "U/L",
+        "reference_range": "44-147",
+        "flag": null
+      },
+      {
+        "name": "Bilirubin, total",
+        "loinc": "1975-2",
+        "value": "0.9",
+        "unit": "mg/dL",
+        "reference_range": "0.1-1.2",
+        "flag": null
+      },
+      {
+        "name": "Albumin",
+        "loinc": "1751-7",
+        "value": "4.1",
+        "unit": "g/dL",
+        "reference_range": "3.5-5.0",
+        "flag": null
+      },
+      {
+        "name": "Protein, total",
+        "loinc": "2885-2",
+        "value": "7.0",
+        "unit": "g/dL",
+        "reference_range": "6.0-8.3",
+        "flag": null
+      }
+    ],
+    "critical_values": []
+  },
+  "note": "Week 4 sample, as approved in the week 4 lab (provenance trimmed)."
+}

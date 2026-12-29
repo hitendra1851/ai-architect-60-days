@@ -1,0 +1,41 @@
+{
+  "file": "08_cedar_valley_a1c_pending.pdf",
+  "sha256": "df9f570c25729599a9d98066200561ed5be927d49dfaa063b9734aed9934db61",
+  "language": "en",
+  "model": "fake",
+  "prompt_version": "lab-extract-v1",
+  "approved_by": "Week 4 reviewer",
+  "approved_at": "2026-11-20T10:00:00Z",
+  "data": {
+    "lab_name": "Cedar Valley Lab Services",
+    "lab_address": "1702 Orchard Lane, Cedar Valley, IA 52000",
+    "report_status": "Final",
+    "patient_name": "KOWALSKI, ANNA",
+    "patient_id": "CV-11905",
+    "ordering_provider": "Dr. Hannah Cole",
+    "provider_npi": "1667029130",
+    "specimen": "Whole blood (EDTA)",
+    "collected": "2026-11-10 08:00",
+    "report_date": "2026-11-10 15:20",
+    "results": [
+      {
+        "name": "Glucose",
+        "loinc": "2345-7",
+        "value": "131",
+        "unit": "mg/dL",
+        "reference_range": "70-99",
+        "flag": "H"
+      },
+      {
+        "name": "Hemoglobin A1c",
+        "loinc": "4548-4",
+        "value": "Pending",
+        "unit": "%",
+        "reference_range": "4.0-5.6",
+        "flag": null
+      }
+    ],
+    "critical_values": []
+  },
+  "note": "Week 4 sample, as approved in the week 4 lab (provenance trimmed)."
+}

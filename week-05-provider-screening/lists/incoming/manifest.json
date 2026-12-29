@@ -1,0 +1,48 @@
+{
+  "lists": {
+    "oig_leie": {
+      "name": "List of Excluded Individuals/Entities (LEIE)",
+      "publisher": "HHS Office of Inspector General",
+      "source_url": "https://oig.hhs.gov/exclusions/exclusions_list.asp",
+      "format": "leie_csv",
+      "notes": "Real file: UPDATED.csv, replaced monthly. SYNTHETIC rows in this starter."
+    },
+    "nppes_deactivated": {
+      "name": "NPPES Deactivated NPI Report",
+      "publisher": "CMS (NPPES)",
+      "source_url": "https://download.cms.gov/nppes/NPI_Files.html",
+      "format": "npi_deactivation",
+      "notes": "Real file: monthly zip. SYNTHETIC rows in this starter."
+    }
+  },
+  "releases": [
+    {
+      "list_id": "oig_leie",
+      "version": "2026-11",
+      "release_label": "11-2026 Updated LEIE Database",
+      "published": "2026-12-10",
+      "covers_through": "2026-11-30",
+      "file": "oig_leie/UPDATED_2026-11.csv",
+      "synthetic": true,
+      "supplements": [
+        {
+          "file": "oig_leie/2611excl.csv",
+          "kind": "exclusions"
+        },
+        {
+          "file": "oig_leie/2611rein.csv",
+          "kind": "reinstatements"
+        }
+      ]
+    },
+    {
+      "list_id": "nppes_deactivated",
+      "version": "2026-12-14",
+      "release_label": "NPPES Deactivated NPI Report 121426 V2",
+      "published": "2026-12-14",
+      "covers_through": "2026-12-14",
+      "file": "nppes_deactivated/NPPES_Deactivated_NPI_Report_121426_V2.csv",
+      "synthetic": true
+    }
+  ]
+}

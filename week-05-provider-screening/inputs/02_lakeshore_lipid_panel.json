@@ -1,0 +1,57 @@
+{
+  "file": "02_lakeshore_lipid_panel.pdf",
+  "sha256": "f4474e44e97a6fe39348eaa1f2bffb558619eeae0f522fa29b24a5294a7257e4",
+  "language": "en",
+  "model": "fake",
+  "prompt_version": "lab-extract-v1",
+  "approved_by": "Week 4 reviewer",
+  "approved_at": "2026-11-20T10:00:00Z",
+  "data": {
+    "lab_name": "Lakeshore Diagnostics",
+    "lab_address": null,
+    "report_status": "Final",
+    "patient_name": "OKAFOR, DANIEL",
+    "patient_id": "LD-55902",
+    "ordering_provider": "Dr. Samuel Reyes",
+    "provider_npi": "1533902841",
+    "specimen": "Serum",
+    "collected": "2026-11-05 08:15",
+    "report_date": "2026-11-05 16:40",
+    "results": [
+      {
+        "name": "Cholesterol",
+        "loinc": "2093-3",
+        "value": "236",
+        "unit": "mg/dL",
+        "reference_range": "<200",
+        "flag": "H"
+      },
+      {
+        "name": "Triglycerides",
+        "loinc": "2571-8",
+        "value": "190",
+        "unit": "mg/dL",
+        "reference_range": "<150",
+        "flag": "H"
+      },
+      {
+        "name": "HDL cholesterol",
+        "loinc": "2085-9",
+        "value": "38",
+        "unit": "mg/dL",
+        "reference_range": ">40",
+        "flag": "L"
+      },
+      {
+        "name": "LDL cholesterol (calculated)",
+        "loinc": "13457-7",
+        "value": "160",
+        "unit": "mg/dL",
+        "reference_range": "<100",
+        "flag": "H"
+      }
+    ],
+    "critical_values": []
+  },
+  "note": "Week 4 sample, as approved in the week 4 lab (provenance trimmed)."
+}

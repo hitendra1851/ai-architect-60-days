@@ -1,0 +1,57 @@
+{
+  "file": "12_alameda_glucosa_lipidos_es.pdf",
+  "sha256": "9e384cb9e593380c3fa7654a2e2cd6fd7ae9381fbf67c6d00aa9d10b3b3dc5f2",
+  "language": "es",
+  "model": "fake",
+  "prompt_version": "lab-extract-v1",
+  "approved_by": "Week 4 reviewer",
+  "approved_at": "2026-11-20T10:00:00Z",
+  "data": {
+    "lab_name": "Laboratorio Clínico Alameda",
+    "lab_address": "Calle del Olivo 22, 28000 Ciudad Ejemplo",
+    "report_status": "Definitivo",
+    "patient_name": "GARCÍA LÓPEZ, LUCÍA",
+    "patient_id": "AL-88231",
+    "ordering_provider": "Dra. Marta Ibáñez",
+    "provider_npi": null,
+    "specimen": "Suero",
+    "collected": "14/11/2026 08:30",
+    "report_date": "14/11/2026 14:00",
+    "results": [
+      {
+        "name": "Glucosa",
+        "loinc": "2345-7",
+        "value": "112",
+        "unit": "mg/dL",
+        "reference_range": "70-99",
+        "flag": "A"
+      },
+      {
+        "name": "Creatinina",
+        "loinc": "2160-0",
+        "value": "0,8",
+        "unit": "mg/dL",
+        "reference_range": "0,5-1,0",
+        "flag": null
+      },
+      {
+        "name": "Colesterol total",
+        "loinc": "2093-3",
+        "value": "215",
+        "unit": "mg/dL",
+        "reference_range": "<200",
+        "flag": "A"
+      },
+      {
+        "name": "Triglicéridos",
+        "loinc": "2571-8",
+        "value": "140",
+        "unit": "mg/dL",
+        "reference_range": "<150",
+        "flag": null
+      }
+    ],
+    "critical_values": []
+  },
+  "note": "Week 4 sample, as approved in the week 4 lab (provenance trimmed)."
+}

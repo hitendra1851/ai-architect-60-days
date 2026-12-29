@@ -1,0 +1,33 @@
+{
+  "file": "18_summit_ridge_a1c_deactivated_npi.pdf",
+  "sha256": null,
+  "language": "en",
+  "model": "fake",
+  "prompt_version": "lab-extract-v1",
+  "approved_by": "Week 4 reviewer",
+  "approved_at": "2026-11-23T10:00:00Z",
+  "data": {
+    "lab_name": "Summit Ridge Clinical Laboratory",
+    "lab_address": "4410 Alder Point Road, Suite 200, Fairhaven, OR 97000",
+    "report_status": "Final",
+    "patient_name": "PRUITT, ALMA",
+    "patient_id": "SR-205177",
+    "ordering_provider": "Dr. Daniel O'Neil",
+    "provider_npi": "1682409135",
+    "specimen": "Whole blood",
+    "collected": "2026-11-20 07:55",
+    "report_date": "2026-11-20 16:00",
+    "results": [
+      {
+        "name": "Hemoglobin A1c",
+        "loinc": "4548-4",
+        "value": "6.1",
+        "unit": "%",
+        "reference_range": "4.0-5.6",
+        "flag": "H"
+      }
+    ],
+    "critical_values": []
+  },
+  "note": "SYNTHETIC week 5 test report, written in week 4's published shape."
+}

@@ -1,0 +1,142 @@
+{
+  "lists": "10-2026 LEIE, NPPES deactivations 111026",
+  "checks": {
+    "01": {
+      "provider_exclusion": "clear",
+      "provider_npi_status": "clear",
+      "lab_exclusion": "clear"
+    },
+    "02": {
+      "provider_exclusion": "clear",
+      "provider_npi_status": "clear",
+      "lab_exclusion": "clear"
+    },
+    "04": {
+      "provider_exclusion": "clear",
+      "provider_npi_status": "clear",
+      "lab_exclusion": "clear"
+    },
+    "05": {
+      "provider_exclusion": "clear",
+      "provider_npi_status": "clear",
+      "lab_exclusion": "clear"
+    },
+    "06": {
+      "provider_exclusion": "clear",
+      "provider_npi_status": "clear",
+      "lab_exclusion": "clear"
+    },
+    "07": {
+      "provider_exclusion": "clear",
+      "provider_npi_status": "clear",
+      "lab_exclusion": "clear"
+    },
+    "09": {
+      "provider_exclusion": "clear",
+      "provider_npi_status": "clear",
+      "lab_exclusion": "clear"
+    },
+    "10": {
+      "provider_exclusion": "clear",
+      "provider_npi_status": "clear",
+      "lab_exclusion": "clear"
+    },
+    "13": {
+      "provider_exclusion": "clear",
+      "provider_npi_status": "clear",
+      "lab_exclusion": "clear"
+    },
+    "15": {
+      "provider_exclusion": "clear",
+      "provider_npi_status": "clear",
+      "lab_exclusion": "clear"
+    },
+    "03": {
+      "provider_exclusion": "possible_match",
+      "provider_npi_status": "clear",
+      "lab_exclusion": "clear"
+    },
+    "08": {
+      "provider_exclusion": "possible_match",
+      "provider_npi_status": "clear",
+      "lab_exclusion": "clear"
+    },
+    "14": {
+      "provider_exclusion": "possible_match",
+      "provider_npi_status": "clear",
+      "lab_exclusion": "clear"
+    },
+    "11": {
+      "provider_exclusion": "not_applicable",
+      "provider_npi_status": "not_applicable",
+      "lab_exclusion": "not_applicable"
+    },
+    "12": {
+      "provider_exclusion": "not_applicable",
+      "provider_npi_status": "not_applicable",
+      "lab_exclusion": "not_applicable"
+    },
+    "16": {
+      "provider_exclusion": "match",
+      "provider_npi_status": "clear",
+      "lab_exclusion": "clear"
+    },
+    "17": {
+      "provider_exclusion": "possible_match",
+      "provider_npi_status": "clear",
+      "lab_exclusion": "clear"
+    },
+    "18": {
+      "provider_exclusion": "clear",
+      "provider_npi_status": "deactivated",
+      "lab_exclusion": "clear"
+    },
+    "19": {
+      "provider_exclusion": "clear",
+      "provider_npi_status": "clear",
+      "lab_exclusion": "clear"
+    },
+    "20": {
+      "provider_exclusion": "match",
+      "provider_npi_status": "clear",
+      "lab_exclusion": "clear"
+    },
+    "21": {
+      "provider_exclusion": "possible_match",
+      "provider_npi_status": "clear",
+      "lab_exclusion": "clear"
+    },
+    "22": {
+      "provider_exclusion": "match",
+      "provider_npi_status": "clear",
+      "lab_exclusion": "clear"
+    },
+    "23": {
+      "provider_exclusion": "clear",
+      "provider_npi_status": "not_screened",
+      "lab_exclusion": "clear"
+    },
+    "24": {
+      "provider_exclusion": "clear",
+      "provider_npi_status": "clear",
+      "lab_exclusion": "possible_match"
+    }
+  },
+  "after_update": {
+    "lists": "11-2026 LEIE, NPPES deactivations 121426",
+    "changes": {
+      "19": {
+        "provider_exclusion": [
+          "clear",
+          "match"
+        ]
+      },
+      "22": {
+        "provider_exclusion": [
+          "match",
+          "clear"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "file": "07_brookfield_electrolytes_critical.pdf",
+  "sha256": "9cfcb92c4cc9d91d0e90fc6dbbfd00409d7bee8069ff6478af3f7ab7a750377a",
+  "language": "en",
+  "model": "fake",
+  "prompt_version": "lab-extract-v1",
+  "approved_by": "Week 4 reviewer",
+  "approved_at": "2026-11-20T10:00:00Z",
+  "data": {
+    "lab_name": "Brookfield Regional Laboratory",
+    "lab_address": "300 Meadow Street, Brookfield, TX 75000",
+    "report_status": "Final",
+    "patient_name": "ADEYEMI, GRACE",
+    "patient_id": "BR-771502",
+    "ordering_provider": "Dr. Grace Whitfield",
+    "provider_npi": "1388462073",
+    "specimen": "Serum",
+    "collected": "2026-11-09 05:40",
+    "report_date": "2026-11-09 07:15",
+    "results": [
+      {
+        "name": "Sodium",
+        "loinc": "2951-2",
+        "value": "131",
+        "unit": "mmol/L",
+        "reference_range": "136-145",
+        "flag": "L"
+      },
+      {
+        "name": "Chloride",
+        "loinc": "2075-0",
+        "value": "96",
+        "unit": "mmol/L",
+        "reference_range": "98-107",
+        "flag": "L"
+      },
+      {
+        "name": "Carbon dioxide",
+        "loinc": "2028-9",
+        "value": "19",
+        "unit": "mmol/L",
+        "reference_range": "22-29",
+        "flag": "L"
+      },
+      {
+        "name": "Glucose",
+        "loinc": "2345-7",
+        "value": "88",
+        "unit": "mg/dL",
+        "reference_range": "70-99",
+        "flag": null
+      }
+    ],
+    "critical_values": [
+      {
+        "test": "Potassium",
+        "value": "6.9"
+      }
+    ]
+  },
+  "note": "Week 4 sample, as approved in the week 4 lab (provenance trimmed)."
+}

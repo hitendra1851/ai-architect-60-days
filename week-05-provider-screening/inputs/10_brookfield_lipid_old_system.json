@@ -1,0 +1,57 @@
+{
+  "file": "10_brookfield_lipid_old_system.pdf",
+  "sha256": "7d34ab3baa0d6a402433cbf55c9377632a6a20e5abdab78ba6540fca25bc049d",
+  "language": "en",
+  "model": "fake",
+  "prompt_version": "lab-extract-v1",
+  "approved_by": "Week 4 reviewer",
+  "approved_at": "2026-11-20T10:00:00Z",
+  "data": {
+    "lab_name": "Brookfield Regional Laboratory",
+    "lab_address": "300 Meadow Street, Brookfield, TX 75000",
+    "report_status": "Final",
+    "patient_name": "ROSSI, MARCO",
+    "patient_id": "BR-772890",
+    "ordering_provider": "Dr. Grace Whitfield",
+    "provider_npi": "1388462073",
+    "specimen": "Serum",
+    "collected": "2026-11-12 07:30",
+    "report_date": "2026-11-12 13:00",
+    "results": [
+      {
+        "name": "Cholesterol",
+        "loinc": null,
+        "value": "236",
+        "unit": "mg/dL",
+        "reference_range": "<200",
+        "flag": "H"
+      },
+      {
+        "name": "Triglycerides",
+        "loinc": null,
+        "value": "190",
+        "unit": "mg/dL",
+        "reference_range": "<150",
+        "flag": "H"
+      },
+      {
+        "name": "HDL cholesterol",
+        "loinc": null,
+        "value": "38",
+        "unit": "mg/dL",
+        "reference_range": ">40",
+        "flag": "L"
+      },
+      {
+        "name": "LDL cholesterol (calculated)",
+        "loinc": null,
+        "value": "160",
+        "unit": "mg/dL",
+        "reference_range": "<100",
+        "flag": "H"
+      }
+    ],
+    "critical_values": []
+  },
+  "note": "Week 4 sample, as approved in the week 4 lab (provenance trimmed)."
+}

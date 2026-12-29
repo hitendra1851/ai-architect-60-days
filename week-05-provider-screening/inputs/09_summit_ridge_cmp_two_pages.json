@@ -1,0 +1,137 @@
+{
+  "file": "09_summit_ridge_cmp_two_pages.pdf",
+  "sha256": "776837df785c5834784ec11abbe2f0ecf4fe102bb14228324d2c6fc630c25dfa",
+  "language": "en",
+  "model": "fake",
+  "prompt_version": "lab-extract-v1",
+  "approved_by": "Week 4 reviewer",
+  "approved_at": "2026-11-20T10:00:00Z",
+  "data": {
+    "lab_name": "Summit Ridge Clinical Laboratory",
+    "lab_address": "4410 Alder Point Road, Suite 200, Fairhaven, OR 97000",
+    "report_status": "Final",
+    "patient_name": "FITZGERALD, OWEN",
+    "patient_id": "SR-210344",
+    "ordering_provider": "Dr. Marcus Bell",
+    "provider_npi": "1700345212",
+    "specimen": "Serum",
+    "collected": "2026-11-11 07:05",
+    "report_date": "2026-11-11 16:00",
+    "results": [
+      {
+        "name": "Glucose",
+        "loinc": "2345-7",
+        "value": "92",
+        "unit": "mg/dL",
+        "reference_range": "70-99",
+        "flag": null
+      },
+      {
+        "name": "Urea nitrogen",
+        "loinc": "3094-0",
+        "value": "18",
+        "unit": "mg/dL",
+        "reference_range": "7-20",
+        "flag": null
+      },
+      {
+        "name": "Creatinine",
+        "loinc": "2160-0",
+        "value": "1.0",
+        "unit": "mg/dL",
+        "reference_range": "0.6-1.2",
+        "flag": null
+      },
+      {
+        "name": "Sodium",
+        "loinc": "2951-2",
+        "value": "139",
+        "unit": "mmol/L",
+        "reference_range": "136-145",
+        "flag": null
+      },
+      {
+        "name": "Potassium",
+        "loinc": "2823-3",
+        "value": "4.2",
+        "unit": "mmol/L",
+        "reference_range": "3.5-5.1",
+        "flag": null
+      },
+      {
+        "name": "Chloride",
+        "loinc": "2075-0",
+        "value": "101",
+        "unit": "mmol/L",
+        "reference_range": "98-107",
+        "flag": null
+      },
+      {
+        "name": "Carbon dioxide",
+        "loinc": "2028-9",
+        "value": "25",
+        "unit": "mmol/L",
+        "reference_range": "22-29",
+        "flag": null
+      },
+      {
+        "name": "Calcium",
+        "loinc": "17861-6",
+        "value": "10.9",
+        "unit": "mg/dL",
+        "reference_range": "8.6-10.3",
+        "flag": null
+      },
+      {
+        "name": "ALT",
+        "loinc": "1742-6",
+        "value": "34",
+        "unit": "U/L",
+        "reference_range": "7-56",
+        "flag": null
+      },
+      {
+        "name": "AST",
+        "loinc": "1920-8",
+        "value": "29",
+        "unit": "U/L",
+        "reference_range": "10-40",
+        "flag": null
+      },
+      {
+        "name": "Alkaline phosphatase",
+        "loinc": "6768-6",
+        "value": "120",
+        "unit": "U/L",
+        "reference_range": "44-147",
+        "flag": null
+      },
+      {
+        "name": "Bilirubin, total",
+        "loinc": "1975-2",
+        "value": "0.9",
+        "unit": "mg/dL",
+        "reference_range": "0.1-1.2",
+        "flag": null
+      },
+      {
+        "name": "Albumin",
+        "loinc": "1751-7",
+        "value": "4.1",
+        "unit": "g/dL",
+        "reference_range": "3.5-5.0",
+        "flag": null
+      },
+      {
+        "name": "Protein, total",
+        "loinc": "2885-2",
+        "value": "7.0",
+        "unit": "g/dL",
+        "reference_range": "6.0-8.3",
+        "flag": null
+      }
+    ],
+    "critical_values": []
+  },
+  "note": "Week 4 sample, as approved in the week 4 lab (provenance trimmed)."
+}

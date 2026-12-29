@@ -1,0 +1,65 @@
+{
+  "file": "14_cedar_valley_lipid_a1c_fax_scan.pdf",
+  "sha256": "3f6055279be1bad01f542c09e8c8a26ba5d94693aea1201131073989461e6631",
+  "language": "en",
+  "model": "fake",
+  "prompt_version": "lab-extract-v1",
+  "approved_by": "Week 4 reviewer",
+  "approved_at": "2026-11-20T10:00:00Z",
+  "data": {
+    "lab_name": "Cedar Valley Lab Services",
+    "lab_address": "1702 Orchard Lane, Cedar Valley, IA 52000",
+    "report_status": "Final",
+    "patient_name": "IBRAHIM, YUSUF",
+    "patient_id": "CV-11960",
+    "ordering_provider": "Dr. Hannah Cole",
+    "provider_npi": "1667029130",
+    "specimen": "Serum",
+    "collected": "2026-11-16 07:45",
+    "report_date": "2026-11-16 17:10",
+    "results": [
+      {
+        "name": "Cholesterol",
+        "loinc": "2093-3",
+        "value": "236",
+        "unit": "mg/dL",
+        "reference_range": "<200",
+        "flag": "H"
+      },
+      {
+        "name": "Triglycerides",
+        "loinc": "2571-8",
+        "value": "190",
+        "unit": "mg/dL",
+        "reference_range": "<150",
+        "flag": "H"
+      },
+      {
+        "name": "HDL cholesterol",
+        "loinc": "2085-9",
+        "value": "38",
+        "unit": "mg/dL",
+        "reference_range": ">40",
+        "flag": "L"
+      },
+      {
+        "name": "LDL cholesterol (calculated)",
+        "loinc": "13457-7",
+        "value": "160",
+        "unit": "mg/dL",
+        "reference_range": "<100",
+        "flag": "H"
+      },
+      {
+        "name": "Hemoglobin A1c",
+        "loinc": "4548-4",
+        "value": "6.4",
+        "unit": "%",
+        "reference_range": "4.0-5.6",
+        "flag": "H"
+      }
+    ],
+    "critical_values": []
+  },
+  "note": "Week 4 sample, as approved in the week 4 lab (provenance trimmed)."
+}
