@@ -1,5 +1,7 @@
 # Week 6: context engineering and memory (Python)
 
+The write-up: [I Fed My Agent the Whole Patient Chart. Then I Fed It Less.](article.md)
+
 Weeks 2 and 5 were about what a tool returns. Week 6 is about the next question up: **what goes into the model's window, and what is carried from one visit to the next.** That choice decides accuracy, cost and safety more than the prompt does.
 
 The case is pre-visit chart prep for a primary care clinic. Before each visit the agent reads a patient's chart (a FHIR R4 Bundle) and writes a short brief: current medicines with today's dose, medicines on hold, current allergies, current problems, the latest A1c and eGFR, whether eGFR is falling, and what the visit should focus on. Every item names the FHIR resource it came from.
