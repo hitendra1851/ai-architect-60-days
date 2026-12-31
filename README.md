@@ -18,6 +18,7 @@ uv run python -c "from shared.llm_client import ask; print(ask('Say hi'))"
 | 2 | FHIR R4 MCP server (3 read-only tools) + agent, scored step by step on a 30-case golden set, traced to Langfuse via OpenTelemetry | [`week-02-fhir-mcp-evals/`](week-02-fhir-mcp-evals/) | .NET 10, Microsoft Agent Framework, MCP |
 | 3 | Prior authorization reviewer as a fixed 8-step workflow with one model step (never denies), two MCP servers (clinical and payer), compared against a single free agent on 30 synthetic cases | [`week-03-prior-auth-agent/`](week-03-prior-auth-agent/) | .NET 10, Microsoft Agent Framework, MCP |
 | 5 | Provider and lab screening against the OIG exclusion and NPPES deactivation lists: the model searches over MCP, code decides, a person reviews, with a monthly re-screen, scored on 24 synthetic reports | [`week-05-provider-screening/`](week-05-provider-screening/) | Python, MCP, Claude API |
+| 6 | Pre-visit chart prep agent with its context built four ways (full chart, filtered by code, just-in-time tools, sub-agents) and two kinds of memory, scored on 12 synthetic FHIR charts with a stand-in model and with Claude | [`week-06-context-engineering/`](week-06-context-engineering/) | Python, Claude API, FHIR R4 |
 
 ## Course projects
 

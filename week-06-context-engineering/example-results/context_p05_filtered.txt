@@ -1,0 +1,69 @@
+== filtered: 614 tokens (estimated)
+   visit                          20
+   current_medications           110
+   medications_on_hold             2
+   current_allergies              37
+   current_problems               46
+   a1c_last_3                     41
+   egfr_last_4                    79
+   recent_notes                  209
+<visit>
+patient_id: p05
+visit_date: 2026-12-15
+chart_as_of: 2026-12-15
+age: 71
+sex: male
+</visit>
+
+<current_medications>
+[p05-medrx0005] name: Losartan 100 mg oral tablet | dose: 100 mg by mouth once daily | authored: 2018-11-06
+[p05-medrx0006] name: Metformin 1000 mg oral tablet | dose: 1000 mg by mouth twice daily | authored: 2018-11-06
+[p05-medrx0007] name: Atorvastatin 40 mg oral tablet | dose: 40 mg by mouth at bedtime | authored: 2018-11-06
+[p05-medrx0004] name: Amlodipine 10 mg oral tablet | dose: 10 mg by mouth once daily | authored: 2019-02-01
+</current_medications>
+
+<medications_on_hold>
+(none)
+</medications_on_hold>
+
+<current_allergies>
+[p05-allergy0008] substance: Aspirin | type: allergy | criticality: high | reaction: Lip and tongue swelling (angioedema) | verification: confirmed
+</current_allergies>
+
+<current_problems>
+[p05-cond0001] name: Type 2 diabetes mellitus | onset: 2018-11-06
+[p05-cond0002] name: Hypertensive disorder | onset: 2018-11-06
+[p05-cond0003] name: Hyperlipidemia | onset: 2018-11-06
+</current_problems>
+
+<a1c_last_3>
+[p05-obs0872] value: 7.9 | unit: % | date: 2026-05-01
+[p05-obs0876] value: 7.9 | unit: % | date: 2026-08-01
+[p05-obs0881] value: 7.9 | unit: % | date: 2026-11-01
+</a1c_last_3>
+
+<egfr_last_4>
+[p05-obs0850] value: 74 | unit: mL/min/1.73m2 | date: 2025-02-01
+[p05-obs0859] value: 72 | unit: mL/min/1.73m2 | date: 2025-08-01
+[p05-obs0868] value: 74 | unit: mL/min/1.73m2 | date: 2026-02-01
+[p05-obs0877] value: 72 | unit: mL/min/1.73m2 | date: 2026-08-01
+code check: falling over the last three results = false
+</egfr_last_4>
+
+<recent_notes>
+[p05-note0878] 2026-08-01 Progress note 2026-08-01
+PROGRESS NOTE 2026-08-01
+Subjective: here for routine follow-up. Taking medicines as listed. 
+Medications reviewed: amlodipine 10 mg daily, losartan 100 mg daily, metformin 1000 mg twice daily, atorvastatin 40 mg nightly.
+Assessment: stable chronic conditions.
+Plan: Continue current regimen. Recheck labs in 3 months. Reinforced diet and walking.
+
+
+[p05-note0882] 2026-11-01 Progress note 2026-11-01
+PROGRESS NOTE 2026-11-01
+Subjective: here for routine follow-up. Taking medicines as listed. Home readings mostly in the 140s.
+Medications reviewed: amlodipine 10 mg daily, losartan 100 mg daily, metformin 1000 mg twice daily, atorvastatin 40 mg nightly.
+Assessment: stable chronic conditions.
+Plan: Home BP above goal on two agents. Consider adding a third blood pressure medicine.
+
+</recent_notes>

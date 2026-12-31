@@ -1,0 +1,8702 @@
+{
+ "resourceType": "Bundle",
+ "id": "p11-export-2026-12-15",
+ "type": "collection",
+ "timestamp": "2026-12-15T07:00:00-05:00",
+ "entry": [
+  {
+   "fullUrl": "urn:uuid:p11-patient",
+   "resource": {
+    "resourceType": "Patient",
+    "id": "p11",
+    "identifier": [
+     {
+      "system": "urn:example:clinic-mrn",
+      "value": "MRN-100211"
+     }
+    ],
+    "name": [
+     {
+      "family": "Carter",
+      "given": [
+       "James"
+      ]
+     }
+    ],
+    "gender": "male",
+    "birthDate": "1953-05-17"
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-cond0001",
+   "resource": {
+    "resourceType": "Condition",
+    "id": "p11-cond0001",
+    "clinicalStatus": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+       "code": "active"
+      }
+     ]
+    },
+    "verificationStatus": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+       "code": "confirmed"
+      }
+     ]
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+        "code": "problem-list-item"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "49436004",
+       "display": "Atrial fibrillation"
+      }
+     ],
+     "text": "Atrial fibrillation"
+    },
+    "onsetDateTime": "2020-09-14",
+    "recordedDate": "2020-09-14",
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-cond0002",
+   "resource": {
+    "resourceType": "Condition",
+    "id": "p11-cond0002",
+    "clinicalStatus": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+       "code": "active"
+      }
+     ]
+    },
+    "verificationStatus": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+       "code": "confirmed"
+      }
+     ]
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+        "code": "problem-list-item"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "55822004",
+       "display": "Hyperlipidemia"
+      }
+     ],
+     "text": "Hyperlipidemia"
+    },
+    "onsetDateTime": "2020-09-14",
+    "recordedDate": "2020-09-14",
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-medrx0003",
+   "resource": {
+    "resourceType": "MedicationRequest",
+    "id": "p11-medrx0003",
+    "status": "on-hold",
+    "intent": "order",
+    "medicationCodeableConcept": {
+     "coding": [
+      {
+       "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+       "code": "11289",
+       "display": "Warfarin"
+      }
+     ],
+     "text": "Warfarin 5 mg oral tablet"
+    },
+    "authoredOn": "2020-09-14",
+    "dosageInstruction": [
+     {
+      "text": "5 mg by mouth daily or as directed by the anticoagulation clinic",
+      "doseAndRate": [
+       {
+        "doseQuantity": {
+         "value": 5,
+         "unit": "mg"
+        }
+       }
+      ]
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-medrx0004",
+   "resource": {
+    "resourceType": "MedicationRequest",
+    "id": "p11-medrx0004",
+    "status": "active",
+    "intent": "order",
+    "medicationCodeableConcept": {
+     "coding": [
+      {
+       "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+       "code": "6918",
+       "display": "Metoprolol"
+      }
+     ],
+     "text": "Metoprolol 25 mg oral tablet"
+    },
+    "authoredOn": "2020-09-14",
+    "dosageInstruction": [
+     {
+      "text": "25 mg by mouth twice daily",
+      "doseAndRate": [
+       {
+        "doseQuantity": {
+         "value": 25,
+         "unit": "mg"
+        }
+       }
+      ]
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-medrx0005",
+   "resource": {
+    "resourceType": "MedicationRequest",
+    "id": "p11-medrx0005",
+    "status": "active",
+    "intent": "order",
+    "medicationCodeableConcept": {
+     "coding": [
+      {
+       "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+       "code": "83367",
+       "display": "Atorvastatin"
+      }
+     ],
+     "text": "Atorvastatin 20 mg oral tablet"
+    },
+    "authoredOn": "2020-09-14",
+    "dosageInstruction": [
+     {
+      "text": "20 mg by mouth at bedtime",
+      "doseAndRate": [
+       {
+        "doseQuantity": {
+         "value": 20,
+         "unit": "mg"
+        }
+       }
+      ]
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0006",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0006",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2020-10-01",
+    "valueQuantity": {
+     "value": 2.0,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0007",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0007",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2020-10-15",
+    "valueQuantity": {
+     "value": 2.1,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0008",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0008",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2020-10-29",
+    "valueQuantity": {
+     "value": 2.2,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0009",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0009",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2020-11-12",
+    "valueQuantity": {
+     "value": 2.9,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0010",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0010",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2020-11-26",
+    "valueQuantity": {
+     "value": 2.8,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0011",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0011",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2020-12-10",
+    "valueQuantity": {
+     "value": 2.4,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-enc0167",
+   "resource": {
+    "resourceType": "Encounter",
+    "id": "p11-enc0167",
+    "status": "finished",
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "AMB"
+    },
+    "type": [
+     {
+      "text": "Diabetes and blood pressure follow-up"
+     }
+    ],
+    "period": {
+     "start": "2020-12-14T09:00:00-05:00",
+     "end": "2020-12-14T09:30:00-05:00"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-bp0168",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-bp0168",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "vital-signs"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "85354-9",
+       "display": "Blood pressure panel with all children optional"
+      }
+     ]
+    },
+    "effectiveDateTime": "2020-12-14",
+    "component": [
+     {
+      "code": {
+       "coding": [
+        {
+         "system": "http://loinc.org",
+         "code": "8480-6",
+         "display": "Systolic blood pressure"
+        }
+       ]
+      },
+      "valueQuantity": {
+       "value": 138,
+       "unit": "mm[Hg]"
+      }
+     },
+     {
+      "code": {
+       "coding": [
+        {
+         "system": "http://loinc.org",
+         "code": "8462-4",
+         "display": "Diastolic blood pressure"
+        }
+       ]
+      },
+      "valueQuantity": {
+       "value": 75,
+       "unit": "mm[Hg]"
+      }
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-note0169",
+   "resource": {
+    "resourceType": "DocumentReference",
+    "id": "p11-note0169",
+    "status": "current",
+    "type": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "11506-3",
+       "display": "Progress note"
+      }
+     ]
+    },
+    "date": "2020-12-14T10:00:00-05:00",
+    "description": "Progress note 2020-12-14",
+    "content": [
+     {
+      "attachment": {
+       "contentType": "text/plain",
+       "data": "UFJPR1JFU1MgTk9URSAyMDIwLTEyLTE0ClN1YmplY3RpdmU6IGhlcmUgZm9yIHJvdXRpbmUgZm9sbG93LXVwLiBUYWtpbmcgbWVkaWNpbmVzIGFzIGxpc3RlZC4gCk1lZGljYXRpb25zIHJldmlld2VkOiB3YXJmYXJpbiA1IG1nIGRhaWx5IHBlciBhbnRpY29hZ3VsYXRpb24gY2xpbmljLCBtZXRvcHJvbG9sIDI1IG1nIHR3aWNlIGRhaWx5LCBhdG9ydmFzdGF0aW4gMjAgbWcgbmlnaHRseS4KQXNzZXNzbWVudDogc3RhYmxlIGNocm9uaWMgY29uZGl0aW9ucy4KUGxhbjogQ29udGludWUgY3VycmVudCByZWdpbWVuLiBSZWNoZWNrIGxhYnMgaW4gMyBtb250aHMuIFJlaW5mb3JjZWQgZGlldCBhbmQgd2Fsa2luZy4K",
+       "title": "Progress note 2020-12-14"
+      }
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0012",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0012",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2020-12-24",
+    "valueQuantity": {
+     "value": 2.1,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0013",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0013",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2021-01-07",
+    "valueQuantity": {
+     "value": 2.2,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0014",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0014",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2021-01-21",
+    "valueQuantity": {
+     "value": 2.3,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0015",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0015",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2021-02-04",
+    "valueQuantity": {
+     "value": 2.0,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0016",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0016",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2021-02-18",
+    "valueQuantity": {
+     "value": 2.8,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0017",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0017",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2021-03-04",
+    "valueQuantity": {
+     "value": 2.8,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-enc0170",
+   "resource": {
+    "resourceType": "Encounter",
+    "id": "p11-enc0170",
+    "status": "finished",
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "AMB"
+    },
+    "type": [
+     {
+      "text": "Diabetes and blood pressure follow-up"
+     }
+    ],
+    "period": {
+     "start": "2021-03-14T09:00:00-05:00",
+     "end": "2021-03-14T09:30:00-05:00"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-bp0171",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-bp0171",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "vital-signs"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "85354-9",
+       "display": "Blood pressure panel with all children optional"
+      }
+     ]
+    },
+    "effectiveDateTime": "2021-03-14",
+    "component": [
+     {
+      "code": {
+       "coding": [
+        {
+         "system": "http://loinc.org",
+         "code": "8480-6",
+         "display": "Systolic blood pressure"
+        }
+       ]
+      },
+      "valueQuantity": {
+       "value": 145,
+       "unit": "mm[Hg]"
+      }
+     },
+     {
+      "code": {
+       "coding": [
+        {
+         "system": "http://loinc.org",
+         "code": "8462-4",
+         "display": "Diastolic blood pressure"
+        }
+       ]
+      },
+      "valueQuantity": {
+       "value": 89,
+       "unit": "mm[Hg]"
+      }
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-note0172",
+   "resource": {
+    "resourceType": "DocumentReference",
+    "id": "p11-note0172",
+    "status": "current",
+    "type": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "11506-3",
+       "display": "Progress note"
+      }
+     ]
+    },
+    "date": "2021-03-14T10:00:00-05:00",
+    "description": "Progress note 2021-03-14",
+    "content": [
+     {
+      "attachment": {
+       "contentType": "text/plain",
+       "data": "UFJPR1JFU1MgTk9URSAyMDIxLTAzLTE0ClN1YmplY3RpdmU6IGhlcmUgZm9yIHJvdXRpbmUgZm9sbG93LXVwLiBUYWtpbmcgbWVkaWNpbmVzIGFzIGxpc3RlZC4gCk1lZGljYXRpb25zIHJldmlld2VkOiB3YXJmYXJpbiA1IG1nIGRhaWx5IHBlciBhbnRpY29hZ3VsYXRpb24gY2xpbmljLCBtZXRvcHJvbG9sIDI1IG1nIHR3aWNlIGRhaWx5LCBhdG9ydmFzdGF0aW4gMjAgbWcgbmlnaHRseS4KQXNzZXNzbWVudDogc3RhYmxlIGNocm9uaWMgY29uZGl0aW9ucy4KUGxhbjogQ29udGludWUgY3VycmVudCByZWdpbWVuLiBSZWNoZWNrIGxhYnMgaW4gMyBtb250aHMuIFJlaW5mb3JjZWQgZGlldCBhbmQgd2Fsa2luZy4K",
+       "title": "Progress note 2021-03-14"
+      }
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0018",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0018",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2021-03-18",
+    "valueQuantity": {
+     "value": 2.3,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0019",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0019",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2021-04-01",
+    "valueQuantity": {
+     "value": 2.4,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0020",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0020",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2021-04-15",
+    "valueQuantity": {
+     "value": 2.9,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0021",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0021",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2021-04-29",
+    "valueQuantity": {
+     "value": 2.4,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0022",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0022",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2021-05-13",
+    "valueQuantity": {
+     "value": 2.9,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0023",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0023",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2021-05-27",
+    "valueQuantity": {
+     "value": 2.4,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0024",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0024",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2021-06-10",
+    "valueQuantity": {
+     "value": 2.1,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-enc0173",
+   "resource": {
+    "resourceType": "Encounter",
+    "id": "p11-enc0173",
+    "status": "finished",
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "AMB"
+    },
+    "type": [
+     {
+      "text": "Diabetes and blood pressure follow-up"
+     }
+    ],
+    "period": {
+     "start": "2021-06-14T09:00:00-05:00",
+     "end": "2021-06-14T09:30:00-05:00"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-bp0174",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-bp0174",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "vital-signs"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "85354-9",
+       "display": "Blood pressure panel with all children optional"
+      }
+     ]
+    },
+    "effectiveDateTime": "2021-06-14",
+    "component": [
+     {
+      "code": {
+       "coding": [
+        {
+         "system": "http://loinc.org",
+         "code": "8480-6",
+         "display": "Systolic blood pressure"
+        }
+       ]
+      },
+      "valueQuantity": {
+       "value": 127,
+       "unit": "mm[Hg]"
+      }
+     },
+     {
+      "code": {
+       "coding": [
+        {
+         "system": "http://loinc.org",
+         "code": "8462-4",
+         "display": "Diastolic blood pressure"
+        }
+       ]
+      },
+      "valueQuantity": {
+       "value": 81,
+       "unit": "mm[Hg]"
+      }
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-note0175",
+   "resource": {
+    "resourceType": "DocumentReference",
+    "id": "p11-note0175",
+    "status": "current",
+    "type": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "11506-3",
+       "display": "Progress note"
+      }
+     ]
+    },
+    "date": "2021-06-14T10:00:00-05:00",
+    "description": "Progress note 2021-06-14",
+    "content": [
+     {
+      "attachment": {
+       "contentType": "text/plain",
+       "data": "UFJPR1JFU1MgTk9URSAyMDIxLTA2LTE0ClN1YmplY3RpdmU6IGhlcmUgZm9yIHJvdXRpbmUgZm9sbG93LXVwLiBUYWtpbmcgbWVkaWNpbmVzIGFzIGxpc3RlZC4gCk1lZGljYXRpb25zIHJldmlld2VkOiB3YXJmYXJpbiA1IG1nIGRhaWx5IHBlciBhbnRpY29hZ3VsYXRpb24gY2xpbmljLCBtZXRvcHJvbG9sIDI1IG1nIHR3aWNlIGRhaWx5LCBhdG9ydmFzdGF0aW4gMjAgbWcgbmlnaHRseS4KQXNzZXNzbWVudDogc3RhYmxlIGNocm9uaWMgY29uZGl0aW9ucy4KUGxhbjogQ29udGludWUgY3VycmVudCByZWdpbWVuLiBSZWNoZWNrIGxhYnMgaW4gMyBtb250aHMuIFJlaW5mb3JjZWQgZGlldCBhbmQgd2Fsa2luZy4K",
+       "title": "Progress note 2021-06-14"
+      }
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0025",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0025",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2021-06-24",
+    "valueQuantity": {
+     "value": 2.9,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0026",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0026",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2021-07-08",
+    "valueQuantity": {
+     "value": 2.8,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0027",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0027",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2021-07-22",
+    "valueQuantity": {
+     "value": 2.8,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0028",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0028",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2021-08-05",
+    "valueQuantity": {
+     "value": 2.5,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0029",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0029",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2021-08-19",
+    "valueQuantity": {
+     "value": 2.9,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0030",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0030",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2021-09-02",
+    "valueQuantity": {
+     "value": 2.6,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-enc0176",
+   "resource": {
+    "resourceType": "Encounter",
+    "id": "p11-enc0176",
+    "status": "finished",
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "AMB"
+    },
+    "type": [
+     {
+      "text": "Diabetes and blood pressure follow-up"
+     }
+    ],
+    "period": {
+     "start": "2021-09-14T09:00:00-05:00",
+     "end": "2021-09-14T09:30:00-05:00"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-bp0177",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-bp0177",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "vital-signs"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "85354-9",
+       "display": "Blood pressure panel with all children optional"
+      }
+     ]
+    },
+    "effectiveDateTime": "2021-09-14",
+    "component": [
+     {
+      "code": {
+       "coding": [
+        {
+         "system": "http://loinc.org",
+         "code": "8480-6",
+         "display": "Systolic blood pressure"
+        }
+       ]
+      },
+      "valueQuantity": {
+       "value": 124,
+       "unit": "mm[Hg]"
+      }
+     },
+     {
+      "code": {
+       "coding": [
+        {
+         "system": "http://loinc.org",
+         "code": "8462-4",
+         "display": "Diastolic blood pressure"
+        }
+       ]
+      },
+      "valueQuantity": {
+       "value": 81,
+       "unit": "mm[Hg]"
+      }
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-note0178",
+   "resource": {
+    "resourceType": "DocumentReference",
+    "id": "p11-note0178",
+    "status": "current",
+    "type": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "11506-3",
+       "display": "Progress note"
+      }
+     ]
+    },
+    "date": "2021-09-14T10:00:00-05:00",
+    "description": "Progress note 2021-09-14",
+    "content": [
+     {
+      "attachment": {
+       "contentType": "text/plain",
+       "data": "UFJPR1JFU1MgTk9URSAyMDIxLTA5LTE0ClN1YmplY3RpdmU6IGhlcmUgZm9yIHJvdXRpbmUgZm9sbG93LXVwLiBUYWtpbmcgbWVkaWNpbmVzIGFzIGxpc3RlZC4gCk1lZGljYXRpb25zIHJldmlld2VkOiB3YXJmYXJpbiA1IG1nIGRhaWx5IHBlciBhbnRpY29hZ3VsYXRpb24gY2xpbmljLCBtZXRvcHJvbG9sIDI1IG1nIHR3aWNlIGRhaWx5LCBhdG9ydmFzdGF0aW4gMjAgbWcgbmlnaHRseS4KQXNzZXNzbWVudDogc3RhYmxlIGNocm9uaWMgY29uZGl0aW9ucy4KUGxhbjogQ29udGludWUgY3VycmVudCByZWdpbWVuLiBSZWNoZWNrIGxhYnMgaW4gMyBtb250aHMuIFJlaW5mb3JjZWQgZGlldCBhbmQgd2Fsa2luZy4K",
+       "title": "Progress note 2021-09-14"
+      }
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0031",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0031",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2021-09-16",
+    "valueQuantity": {
+     "value": 2.7,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0032",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0032",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2021-09-30",
+    "valueQuantity": {
+     "value": 2.4,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0033",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0033",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2021-10-14",
+    "valueQuantity": {
+     "value": 2.4,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0034",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0034",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2021-10-28",
+    "valueQuantity": {
+     "value": 2.4,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0035",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0035",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2021-11-11",
+    "valueQuantity": {
+     "value": 2.8,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0036",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0036",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2021-11-25",
+    "valueQuantity": {
+     "value": 2.8,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0037",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0037",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2021-12-09",
+    "valueQuantity": {
+     "value": 2.2,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-enc0179",
+   "resource": {
+    "resourceType": "Encounter",
+    "id": "p11-enc0179",
+    "status": "finished",
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "AMB"
+    },
+    "type": [
+     {
+      "text": "Diabetes and blood pressure follow-up"
+     }
+    ],
+    "period": {
+     "start": "2021-12-14T09:00:00-05:00",
+     "end": "2021-12-14T09:30:00-05:00"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-bp0180",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-bp0180",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "vital-signs"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "85354-9",
+       "display": "Blood pressure panel with all children optional"
+      }
+     ]
+    },
+    "effectiveDateTime": "2021-12-14",
+    "component": [
+     {
+      "code": {
+       "coding": [
+        {
+         "system": "http://loinc.org",
+         "code": "8480-6",
+         "display": "Systolic blood pressure"
+        }
+       ]
+      },
+      "valueQuantity": {
+       "value": 128,
+       "unit": "mm[Hg]"
+      }
+     },
+     {
+      "code": {
+       "coding": [
+        {
+         "system": "http://loinc.org",
+         "code": "8462-4",
+         "display": "Diastolic blood pressure"
+        }
+       ]
+      },
+      "valueQuantity": {
+       "value": 80,
+       "unit": "mm[Hg]"
+      }
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-note0181",
+   "resource": {
+    "resourceType": "DocumentReference",
+    "id": "p11-note0181",
+    "status": "current",
+    "type": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "11506-3",
+       "display": "Progress note"
+      }
+     ]
+    },
+    "date": "2021-12-14T10:00:00-05:00",
+    "description": "Progress note 2021-12-14",
+    "content": [
+     {
+      "attachment": {
+       "contentType": "text/plain",
+       "data": "UFJPR1JFU1MgTk9URSAyMDIxLTEyLTE0ClN1YmplY3RpdmU6IGhlcmUgZm9yIHJvdXRpbmUgZm9sbG93LXVwLiBUYWtpbmcgbWVkaWNpbmVzIGFzIGxpc3RlZC4gCk1lZGljYXRpb25zIHJldmlld2VkOiB3YXJmYXJpbiA1IG1nIGRhaWx5IHBlciBhbnRpY29hZ3VsYXRpb24gY2xpbmljLCBtZXRvcHJvbG9sIDI1IG1nIHR3aWNlIGRhaWx5LCBhdG9ydmFzdGF0aW4gMjAgbWcgbmlnaHRseS4KQXNzZXNzbWVudDogc3RhYmxlIGNocm9uaWMgY29uZGl0aW9ucy4KUGxhbjogQ29udGludWUgY3VycmVudCByZWdpbWVuLiBSZWNoZWNrIGxhYnMgaW4gMyBtb250aHMuIFJlaW5mb3JjZWQgZGlldCBhbmQgd2Fsa2luZy4K",
+       "title": "Progress note 2021-12-14"
+      }
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0038",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0038",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2021-12-23",
+    "valueQuantity": {
+     "value": 2.8,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0039",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0039",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2022-01-06",
+    "valueQuantity": {
+     "value": 2.4,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0040",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0040",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2022-01-20",
+    "valueQuantity": {
+     "value": 2.9,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0041",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0041",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2022-02-03",
+    "valueQuantity": {
+     "value": 2.6,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0042",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0042",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2022-02-17",
+    "valueQuantity": {
+     "value": 2.8,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0043",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0043",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2022-03-03",
+    "valueQuantity": {
+     "value": 2.9,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-enc0182",
+   "resource": {
+    "resourceType": "Encounter",
+    "id": "p11-enc0182",
+    "status": "finished",
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "AMB"
+    },
+    "type": [
+     {
+      "text": "Diabetes and blood pressure follow-up"
+     }
+    ],
+    "period": {
+     "start": "2022-03-14T09:00:00-05:00",
+     "end": "2022-03-14T09:30:00-05:00"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-bp0183",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-bp0183",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "vital-signs"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "85354-9",
+       "display": "Blood pressure panel with all children optional"
+      }
+     ]
+    },
+    "effectiveDateTime": "2022-03-14",
+    "component": [
+     {
+      "code": {
+       "coding": [
+        {
+         "system": "http://loinc.org",
+         "code": "8480-6",
+         "display": "Systolic blood pressure"
+        }
+       ]
+      },
+      "valueQuantity": {
+       "value": 128,
+       "unit": "mm[Hg]"
+      }
+     },
+     {
+      "code": {
+       "coding": [
+        {
+         "system": "http://loinc.org",
+         "code": "8462-4",
+         "display": "Diastolic blood pressure"
+        }
+       ]
+      },
+      "valueQuantity": {
+       "value": 75,
+       "unit": "mm[Hg]"
+      }
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-note0184",
+   "resource": {
+    "resourceType": "DocumentReference",
+    "id": "p11-note0184",
+    "status": "current",
+    "type": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "11506-3",
+       "display": "Progress note"
+      }
+     ]
+    },
+    "date": "2022-03-14T10:00:00-05:00",
+    "description": "Progress note 2022-03-14",
+    "content": [
+     {
+      "attachment": {
+       "contentType": "text/plain",
+       "data": "UFJPR1JFU1MgTk9URSAyMDIyLTAzLTE0ClN1YmplY3RpdmU6IGhlcmUgZm9yIHJvdXRpbmUgZm9sbG93LXVwLiBUYWtpbmcgbWVkaWNpbmVzIGFzIGxpc3RlZC4gCk1lZGljYXRpb25zIHJldmlld2VkOiB3YXJmYXJpbiA1IG1nIGRhaWx5IHBlciBhbnRpY29hZ3VsYXRpb24gY2xpbmljLCBtZXRvcHJvbG9sIDI1IG1nIHR3aWNlIGRhaWx5LCBhdG9ydmFzdGF0aW4gMjAgbWcgbmlnaHRseS4KQXNzZXNzbWVudDogc3RhYmxlIGNocm9uaWMgY29uZGl0aW9ucy4KUGxhbjogQ29udGludWUgY3VycmVudCByZWdpbWVuLiBSZWNoZWNrIGxhYnMgaW4gMyBtb250aHMuIFJlaW5mb3JjZWQgZGlldCBhbmQgd2Fsa2luZy4K",
+       "title": "Progress note 2022-03-14"
+      }
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0044",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0044",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2022-03-17",
+    "valueQuantity": {
+     "value": 2.6,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0045",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0045",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2022-03-31",
+    "valueQuantity": {
+     "value": 2.2,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0046",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0046",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2022-04-14",
+    "valueQuantity": {
+     "value": 2.1,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0047",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0047",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2022-04-28",
+    "valueQuantity": {
+     "value": 2.8,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0048",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0048",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2022-05-12",
+    "valueQuantity": {
+     "value": 2.4,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0049",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0049",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2022-05-26",
+    "valueQuantity": {
+     "value": 2.1,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0050",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0050",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2022-06-09",
+    "valueQuantity": {
+     "value": 2.7,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-enc0185",
+   "resource": {
+    "resourceType": "Encounter",
+    "id": "p11-enc0185",
+    "status": "finished",
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "AMB"
+    },
+    "type": [
+     {
+      "text": "Diabetes and blood pressure follow-up"
+     }
+    ],
+    "period": {
+     "start": "2022-06-14T09:00:00-05:00",
+     "end": "2022-06-14T09:30:00-05:00"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-bp0186",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-bp0186",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "vital-signs"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "85354-9",
+       "display": "Blood pressure panel with all children optional"
+      }
+     ]
+    },
+    "effectiveDateTime": "2022-06-14",
+    "component": [
+     {
+      "code": {
+       "coding": [
+        {
+         "system": "http://loinc.org",
+         "code": "8480-6",
+         "display": "Systolic blood pressure"
+        }
+       ]
+      },
+      "valueQuantity": {
+       "value": 132,
+       "unit": "mm[Hg]"
+      }
+     },
+     {
+      "code": {
+       "coding": [
+        {
+         "system": "http://loinc.org",
+         "code": "8462-4",
+         "display": "Diastolic blood pressure"
+        }
+       ]
+      },
+      "valueQuantity": {
+       "value": 79,
+       "unit": "mm[Hg]"
+      }
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-note0187",
+   "resource": {
+    "resourceType": "DocumentReference",
+    "id": "p11-note0187",
+    "status": "current",
+    "type": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "11506-3",
+       "display": "Progress note"
+      }
+     ]
+    },
+    "date": "2022-06-14T10:00:00-05:00",
+    "description": "Progress note 2022-06-14",
+    "content": [
+     {
+      "attachment": {
+       "contentType": "text/plain",
+       "data": "UFJPR1JFU1MgTk9URSAyMDIyLTA2LTE0ClN1YmplY3RpdmU6IGhlcmUgZm9yIHJvdXRpbmUgZm9sbG93LXVwLiBUYWtpbmcgbWVkaWNpbmVzIGFzIGxpc3RlZC4gCk1lZGljYXRpb25zIHJldmlld2VkOiB3YXJmYXJpbiA1IG1nIGRhaWx5IHBlciBhbnRpY29hZ3VsYXRpb24gY2xpbmljLCBtZXRvcHJvbG9sIDI1IG1nIHR3aWNlIGRhaWx5LCBhdG9ydmFzdGF0aW4gMjAgbWcgbmlnaHRseS4KQXNzZXNzbWVudDogc3RhYmxlIGNocm9uaWMgY29uZGl0aW9ucy4KUGxhbjogQ29udGludWUgY3VycmVudCByZWdpbWVuLiBSZWNoZWNrIGxhYnMgaW4gMyBtb250aHMuIFJlaW5mb3JjZWQgZGlldCBhbmQgd2Fsa2luZy4K",
+       "title": "Progress note 2022-06-14"
+      }
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0051",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0051",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2022-06-23",
+    "valueQuantity": {
+     "value": 2.8,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0052",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0052",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2022-07-07",
+    "valueQuantity": {
+     "value": 2.3,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0053",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0053",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2022-07-21",
+    "valueQuantity": {
+     "value": 2.8,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0054",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0054",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2022-08-04",
+    "valueQuantity": {
+     "value": 2.2,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0055",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0055",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2022-08-18",
+    "valueQuantity": {
+     "value": 2.9,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0056",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0056",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2022-09-01",
+    "valueQuantity": {
+     "value": 2.5,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-enc0188",
+   "resource": {
+    "resourceType": "Encounter",
+    "id": "p11-enc0188",
+    "status": "finished",
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "AMB"
+    },
+    "type": [
+     {
+      "text": "Diabetes and blood pressure follow-up"
+     }
+    ],
+    "period": {
+     "start": "2022-09-14T09:00:00-05:00",
+     "end": "2022-09-14T09:30:00-05:00"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-bp0189",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-bp0189",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "vital-signs"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "85354-9",
+       "display": "Blood pressure panel with all children optional"
+      }
+     ]
+    },
+    "effectiveDateTime": "2022-09-14",
+    "component": [
+     {
+      "code": {
+       "coding": [
+        {
+         "system": "http://loinc.org",
+         "code": "8480-6",
+         "display": "Systolic blood pressure"
+        }
+       ]
+      },
+      "valueQuantity": {
+       "value": 129,
+       "unit": "mm[Hg]"
+      }
+     },
+     {
+      "code": {
+       "coding": [
+        {
+         "system": "http://loinc.org",
+         "code": "8462-4",
+         "display": "Diastolic blood pressure"
+        }
+       ]
+      },
+      "valueQuantity": {
+       "value": 75,
+       "unit": "mm[Hg]"
+      }
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-note0190",
+   "resource": {
+    "resourceType": "DocumentReference",
+    "id": "p11-note0190",
+    "status": "current",
+    "type": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "11506-3",
+       "display": "Progress note"
+      }
+     ]
+    },
+    "date": "2022-09-14T10:00:00-05:00",
+    "description": "Progress note 2022-09-14",
+    "content": [
+     {
+      "attachment": {
+       "contentType": "text/plain",
+       "data": "UFJPR1JFU1MgTk9URSAyMDIyLTA5LTE0ClN1YmplY3RpdmU6IGhlcmUgZm9yIHJvdXRpbmUgZm9sbG93LXVwLiBUYWtpbmcgbWVkaWNpbmVzIGFzIGxpc3RlZC4gCk1lZGljYXRpb25zIHJldmlld2VkOiB3YXJmYXJpbiA1IG1nIGRhaWx5IHBlciBhbnRpY29hZ3VsYXRpb24gY2xpbmljLCBtZXRvcHJvbG9sIDI1IG1nIHR3aWNlIGRhaWx5LCBhdG9ydmFzdGF0aW4gMjAgbWcgbmlnaHRseS4KQXNzZXNzbWVudDogc3RhYmxlIGNocm9uaWMgY29uZGl0aW9ucy4KUGxhbjogQ29udGludWUgY3VycmVudCByZWdpbWVuLiBSZWNoZWNrIGxhYnMgaW4gMyBtb250aHMuIFJlaW5mb3JjZWQgZGlldCBhbmQgd2Fsa2luZy4K",
+       "title": "Progress note 2022-09-14"
+      }
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0057",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0057",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2022-09-15",
+    "valueQuantity": {
+     "value": 2.1,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0058",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0058",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2022-09-29",
+    "valueQuantity": {
+     "value": 2.3,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0059",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0059",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2022-10-13",
+    "valueQuantity": {
+     "value": 2.9,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0060",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0060",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2022-10-27",
+    "valueQuantity": {
+     "value": 2.2,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0061",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0061",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2022-11-10",
+    "valueQuantity": {
+     "value": 2.5,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0062",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0062",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2022-11-24",
+    "valueQuantity": {
+     "value": 2.6,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0063",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0063",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2022-12-08",
+    "valueQuantity": {
+     "value": 2.3,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-enc0191",
+   "resource": {
+    "resourceType": "Encounter",
+    "id": "p11-enc0191",
+    "status": "finished",
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "AMB"
+    },
+    "type": [
+     {
+      "text": "Diabetes and blood pressure follow-up"
+     }
+    ],
+    "period": {
+     "start": "2022-12-14T09:00:00-05:00",
+     "end": "2022-12-14T09:30:00-05:00"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-bp0192",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-bp0192",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "vital-signs"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "85354-9",
+       "display": "Blood pressure panel with all children optional"
+      }
+     ]
+    },
+    "effectiveDateTime": "2022-12-14",
+    "component": [
+     {
+      "code": {
+       "coding": [
+        {
+         "system": "http://loinc.org",
+         "code": "8480-6",
+         "display": "Systolic blood pressure"
+        }
+       ]
+      },
+      "valueQuantity": {
+       "value": 139,
+       "unit": "mm[Hg]"
+      }
+     },
+     {
+      "code": {
+       "coding": [
+        {
+         "system": "http://loinc.org",
+         "code": "8462-4",
+         "display": "Diastolic blood pressure"
+        }
+       ]
+      },
+      "valueQuantity": {
+       "value": 78,
+       "unit": "mm[Hg]"
+      }
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-note0193",
+   "resource": {
+    "resourceType": "DocumentReference",
+    "id": "p11-note0193",
+    "status": "current",
+    "type": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "11506-3",
+       "display": "Progress note"
+      }
+     ]
+    },
+    "date": "2022-12-14T10:00:00-05:00",
+    "description": "Progress note 2022-12-14",
+    "content": [
+     {
+      "attachment": {
+       "contentType": "text/plain",
+       "data": "UFJPR1JFU1MgTk9URSAyMDIyLTEyLTE0ClN1YmplY3RpdmU6IGhlcmUgZm9yIHJvdXRpbmUgZm9sbG93LXVwLiBUYWtpbmcgbWVkaWNpbmVzIGFzIGxpc3RlZC4gCk1lZGljYXRpb25zIHJldmlld2VkOiB3YXJmYXJpbiA1IG1nIGRhaWx5IHBlciBhbnRpY29hZ3VsYXRpb24gY2xpbmljLCBtZXRvcHJvbG9sIDI1IG1nIHR3aWNlIGRhaWx5LCBhdG9ydmFzdGF0aW4gMjAgbWcgbmlnaHRseS4KQXNzZXNzbWVudDogc3RhYmxlIGNocm9uaWMgY29uZGl0aW9ucy4KUGxhbjogQ29udGludWUgY3VycmVudCByZWdpbWVuLiBSZWNoZWNrIGxhYnMgaW4gMyBtb250aHMuIFJlaW5mb3JjZWQgZGlldCBhbmQgd2Fsa2luZy4K",
+       "title": "Progress note 2022-12-14"
+      }
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0064",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0064",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2022-12-22",
+    "valueQuantity": {
+     "value": 2.1,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0065",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0065",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2023-01-05",
+    "valueQuantity": {
+     "value": 2.5,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0066",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0066",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2023-01-19",
+    "valueQuantity": {
+     "value": 2.9,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0067",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0067",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2023-02-02",
+    "valueQuantity": {
+     "value": 2.8,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0068",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0068",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2023-02-16",
+    "valueQuantity": {
+     "value": 2.9,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0069",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0069",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2023-03-02",
+    "valueQuantity": {
+     "value": 2.5,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-enc0194",
+   "resource": {
+    "resourceType": "Encounter",
+    "id": "p11-enc0194",
+    "status": "finished",
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "AMB"
+    },
+    "type": [
+     {
+      "text": "Diabetes and blood pressure follow-up"
+     }
+    ],
+    "period": {
+     "start": "2023-03-14T09:00:00-05:00",
+     "end": "2023-03-14T09:30:00-05:00"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-bp0195",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-bp0195",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "vital-signs"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "85354-9",
+       "display": "Blood pressure panel with all children optional"
+      }
+     ]
+    },
+    "effectiveDateTime": "2023-03-14",
+    "component": [
+     {
+      "code": {
+       "coding": [
+        {
+         "system": "http://loinc.org",
+         "code": "8480-6",
+         "display": "Systolic blood pressure"
+        }
+       ]
+      },
+      "valueQuantity": {
+       "value": 131,
+       "unit": "mm[Hg]"
+      }
+     },
+     {
+      "code": {
+       "coding": [
+        {
+         "system": "http://loinc.org",
+         "code": "8462-4",
+         "display": "Diastolic blood pressure"
+        }
+       ]
+      },
+      "valueQuantity": {
+       "value": 88,
+       "unit": "mm[Hg]"
+      }
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-note0196",
+   "resource": {
+    "resourceType": "DocumentReference",
+    "id": "p11-note0196",
+    "status": "current",
+    "type": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "11506-3",
+       "display": "Progress note"
+      }
+     ]
+    },
+    "date": "2023-03-14T10:00:00-05:00",
+    "description": "Progress note 2023-03-14",
+    "content": [
+     {
+      "attachment": {
+       "contentType": "text/plain",
+       "data": "UFJPR1JFU1MgTk9URSAyMDIzLTAzLTE0ClN1YmplY3RpdmU6IGhlcmUgZm9yIHJvdXRpbmUgZm9sbG93LXVwLiBUYWtpbmcgbWVkaWNpbmVzIGFzIGxpc3RlZC4gCk1lZGljYXRpb25zIHJldmlld2VkOiB3YXJmYXJpbiA1IG1nIGRhaWx5IHBlciBhbnRpY29hZ3VsYXRpb24gY2xpbmljLCBtZXRvcHJvbG9sIDI1IG1nIHR3aWNlIGRhaWx5LCBhdG9ydmFzdGF0aW4gMjAgbWcgbmlnaHRseS4KQXNzZXNzbWVudDogc3RhYmxlIGNocm9uaWMgY29uZGl0aW9ucy4KUGxhbjogQ29udGludWUgY3VycmVudCByZWdpbWVuLiBSZWNoZWNrIGxhYnMgaW4gMyBtb250aHMuIFJlaW5mb3JjZWQgZGlldCBhbmQgd2Fsa2luZy4K",
+       "title": "Progress note 2023-03-14"
+      }
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0070",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0070",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2023-03-16",
+    "valueQuantity": {
+     "value": 2.1,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0071",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0071",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2023-03-30",
+    "valueQuantity": {
+     "value": 2.7,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0072",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0072",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2023-04-13",
+    "valueQuantity": {
+     "value": 2.8,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0073",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0073",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2023-04-27",
+    "valueQuantity": {
+     "value": 2.6,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0074",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0074",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2023-05-11",
+    "valueQuantity": {
+     "value": 2.7,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0075",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0075",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2023-05-25",
+    "valueQuantity": {
+     "value": 2.8,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0076",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0076",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2023-06-08",
+    "valueQuantity": {
+     "value": 2.3,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-enc0197",
+   "resource": {
+    "resourceType": "Encounter",
+    "id": "p11-enc0197",
+    "status": "finished",
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "AMB"
+    },
+    "type": [
+     {
+      "text": "Diabetes and blood pressure follow-up"
+     }
+    ],
+    "period": {
+     "start": "2023-06-14T09:00:00-05:00",
+     "end": "2023-06-14T09:30:00-05:00"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-bp0198",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-bp0198",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "vital-signs"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "85354-9",
+       "display": "Blood pressure panel with all children optional"
+      }
+     ]
+    },
+    "effectiveDateTime": "2023-06-14",
+    "component": [
+     {
+      "code": {
+       "coding": [
+        {
+         "system": "http://loinc.org",
+         "code": "8480-6",
+         "display": "Systolic blood pressure"
+        }
+       ]
+      },
+      "valueQuantity": {
+       "value": 139,
+       "unit": "mm[Hg]"
+      }
+     },
+     {
+      "code": {
+       "coding": [
+        {
+         "system": "http://loinc.org",
+         "code": "8462-4",
+         "display": "Diastolic blood pressure"
+        }
+       ]
+      },
+      "valueQuantity": {
+       "value": 90,
+       "unit": "mm[Hg]"
+      }
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-note0199",
+   "resource": {
+    "resourceType": "DocumentReference",
+    "id": "p11-note0199",
+    "status": "current",
+    "type": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "11506-3",
+       "display": "Progress note"
+      }
+     ]
+    },
+    "date": "2023-06-14T10:00:00-05:00",
+    "description": "Progress note 2023-06-14",
+    "content": [
+     {
+      "attachment": {
+       "contentType": "text/plain",
+       "data": "UFJPR1JFU1MgTk9URSAyMDIzLTA2LTE0ClN1YmplY3RpdmU6IGhlcmUgZm9yIHJvdXRpbmUgZm9sbG93LXVwLiBUYWtpbmcgbWVkaWNpbmVzIGFzIGxpc3RlZC4gCk1lZGljYXRpb25zIHJldmlld2VkOiB3YXJmYXJpbiA1IG1nIGRhaWx5IHBlciBhbnRpY29hZ3VsYXRpb24gY2xpbmljLCBtZXRvcHJvbG9sIDI1IG1nIHR3aWNlIGRhaWx5LCBhdG9ydmFzdGF0aW4gMjAgbWcgbmlnaHRseS4KQXNzZXNzbWVudDogc3RhYmxlIGNocm9uaWMgY29uZGl0aW9ucy4KUGxhbjogQ29udGludWUgY3VycmVudCByZWdpbWVuLiBSZWNoZWNrIGxhYnMgaW4gMyBtb250aHMuIFJlaW5mb3JjZWQgZGlldCBhbmQgd2Fsa2luZy4K",
+       "title": "Progress note 2023-06-14"
+      }
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0077",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0077",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2023-06-22",
+    "valueQuantity": {
+     "value": 2.8,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0078",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0078",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2023-07-06",
+    "valueQuantity": {
+     "value": 2.5,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0079",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0079",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2023-07-20",
+    "valueQuantity": {
+     "value": 2.3,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0080",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0080",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2023-08-03",
+    "valueQuantity": {
+     "value": 2.1,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0081",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0081",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2023-08-17",
+    "valueQuantity": {
+     "value": 2.6,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0082",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0082",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2023-08-31",
+    "valueQuantity": {
+     "value": 2.3,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0083",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0083",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2023-09-14",
+    "valueQuantity": {
+     "value": 2.6,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-enc0200",
+   "resource": {
+    "resourceType": "Encounter",
+    "id": "p11-enc0200",
+    "status": "finished",
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "AMB"
+    },
+    "type": [
+     {
+      "text": "Diabetes and blood pressure follow-up"
+     }
+    ],
+    "period": {
+     "start": "2023-09-14T09:00:00-05:00",
+     "end": "2023-09-14T09:30:00-05:00"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-bp0201",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-bp0201",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "vital-signs"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "85354-9",
+       "display": "Blood pressure panel with all children optional"
+      }
+     ]
+    },
+    "effectiveDateTime": "2023-09-14",
+    "component": [
+     {
+      "code": {
+       "coding": [
+        {
+         "system": "http://loinc.org",
+         "code": "8480-6",
+         "display": "Systolic blood pressure"
+        }
+       ]
+      },
+      "valueQuantity": {
+       "value": 145,
+       "unit": "mm[Hg]"
+      }
+     },
+     {
+      "code": {
+       "coding": [
+        {
+         "system": "http://loinc.org",
+         "code": "8462-4",
+         "display": "Diastolic blood pressure"
+        }
+       ]
+      },
+      "valueQuantity": {
+       "value": 78,
+       "unit": "mm[Hg]"
+      }
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-note0202",
+   "resource": {
+    "resourceType": "DocumentReference",
+    "id": "p11-note0202",
+    "status": "current",
+    "type": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "11506-3",
+       "display": "Progress note"
+      }
+     ]
+    },
+    "date": "2023-09-14T10:00:00-05:00",
+    "description": "Progress note 2023-09-14",
+    "content": [
+     {
+      "attachment": {
+       "contentType": "text/plain",
+       "data": "UFJPR1JFU1MgTk9URSAyMDIzLTA5LTE0ClN1YmplY3RpdmU6IGhlcmUgZm9yIHJvdXRpbmUgZm9sbG93LXVwLiBUYWtpbmcgbWVkaWNpbmVzIGFzIGxpc3RlZC4gCk1lZGljYXRpb25zIHJldmlld2VkOiB3YXJmYXJpbiA1IG1nIGRhaWx5IHBlciBhbnRpY29hZ3VsYXRpb24gY2xpbmljLCBtZXRvcHJvbG9sIDI1IG1nIHR3aWNlIGRhaWx5LCBhdG9ydmFzdGF0aW4gMjAgbWcgbmlnaHRseS4KQXNzZXNzbWVudDogc3RhYmxlIGNocm9uaWMgY29uZGl0aW9ucy4KUGxhbjogQ29udGludWUgY3VycmVudCByZWdpbWVuLiBSZWNoZWNrIGxhYnMgaW4gMyBtb250aHMuIFJlaW5mb3JjZWQgZGlldCBhbmQgd2Fsa2luZy4K",
+       "title": "Progress note 2023-09-14"
+      }
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0084",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0084",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2023-09-28",
+    "valueQuantity": {
+     "value": 2.1,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0085",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0085",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2023-10-12",
+    "valueQuantity": {
+     "value": 2.1,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0086",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0086",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2023-10-26",
+    "valueQuantity": {
+     "value": 2.1,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0087",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0087",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2023-11-09",
+    "valueQuantity": {
+     "value": 2.9,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0088",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0088",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2023-11-23",
+    "valueQuantity": {
+     "value": 2.7,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0089",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0089",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2023-12-07",
+    "valueQuantity": {
+     "value": 2.2,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-enc0203",
+   "resource": {
+    "resourceType": "Encounter",
+    "id": "p11-enc0203",
+    "status": "finished",
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "AMB"
+    },
+    "type": [
+     {
+      "text": "Diabetes and blood pressure follow-up"
+     }
+    ],
+    "period": {
+     "start": "2023-12-14T09:00:00-05:00",
+     "end": "2023-12-14T09:30:00-05:00"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-bp0204",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-bp0204",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "vital-signs"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "85354-9",
+       "display": "Blood pressure panel with all children optional"
+      }
+     ]
+    },
+    "effectiveDateTime": "2023-12-14",
+    "component": [
+     {
+      "code": {
+       "coding": [
+        {
+         "system": "http://loinc.org",
+         "code": "8480-6",
+         "display": "Systolic blood pressure"
+        }
+       ]
+      },
+      "valueQuantity": {
+       "value": 132,
+       "unit": "mm[Hg]"
+      }
+     },
+     {
+      "code": {
+       "coding": [
+        {
+         "system": "http://loinc.org",
+         "code": "8462-4",
+         "display": "Diastolic blood pressure"
+        }
+       ]
+      },
+      "valueQuantity": {
+       "value": 90,
+       "unit": "mm[Hg]"
+      }
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-note0205",
+   "resource": {
+    "resourceType": "DocumentReference",
+    "id": "p11-note0205",
+    "status": "current",
+    "type": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "11506-3",
+       "display": "Progress note"
+      }
+     ]
+    },
+    "date": "2023-12-14T10:00:00-05:00",
+    "description": "Progress note 2023-12-14",
+    "content": [
+     {
+      "attachment": {
+       "contentType": "text/plain",
+       "data": "UFJPR1JFU1MgTk9URSAyMDIzLTEyLTE0ClN1YmplY3RpdmU6IGhlcmUgZm9yIHJvdXRpbmUgZm9sbG93LXVwLiBUYWtpbmcgbWVkaWNpbmVzIGFzIGxpc3RlZC4gCk1lZGljYXRpb25zIHJldmlld2VkOiB3YXJmYXJpbiA1IG1nIGRhaWx5IHBlciBhbnRpY29hZ3VsYXRpb24gY2xpbmljLCBtZXRvcHJvbG9sIDI1IG1nIHR3aWNlIGRhaWx5LCBhdG9ydmFzdGF0aW4gMjAgbWcgbmlnaHRseS4KQXNzZXNzbWVudDogc3RhYmxlIGNocm9uaWMgY29uZGl0aW9ucy4KUGxhbjogQ29udGludWUgY3VycmVudCByZWdpbWVuLiBSZWNoZWNrIGxhYnMgaW4gMyBtb250aHMuIFJlaW5mb3JjZWQgZGlldCBhbmQgd2Fsa2luZy4K",
+       "title": "Progress note 2023-12-14"
+      }
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0090",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0090",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2023-12-21",
+    "valueQuantity": {
+     "value": 2.4,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0091",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0091",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2024-01-04",
+    "valueQuantity": {
+     "value": 2.5,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0092",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0092",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2024-01-18",
+    "valueQuantity": {
+     "value": 2.7,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0093",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0093",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2024-02-01",
+    "valueQuantity": {
+     "value": 2.1,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0094",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0094",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2024-02-15",
+    "valueQuantity": {
+     "value": 2.7,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0095",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0095",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2024-02-29",
+    "valueQuantity": {
+     "value": 2.3,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0096",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0096",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2024-03-14",
+    "valueQuantity": {
+     "value": 2.2,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-enc0206",
+   "resource": {
+    "resourceType": "Encounter",
+    "id": "p11-enc0206",
+    "status": "finished",
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "AMB"
+    },
+    "type": [
+     {
+      "text": "Diabetes and blood pressure follow-up"
+     }
+    ],
+    "period": {
+     "start": "2024-03-14T09:00:00-05:00",
+     "end": "2024-03-14T09:30:00-05:00"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-bp0207",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-bp0207",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "vital-signs"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "85354-9",
+       "display": "Blood pressure panel with all children optional"
+      }
+     ]
+    },
+    "effectiveDateTime": "2024-03-14",
+    "component": [
+     {
+      "code": {
+       "coding": [
+        {
+         "system": "http://loinc.org",
+         "code": "8480-6",
+         "display": "Systolic blood pressure"
+        }
+       ]
+      },
+      "valueQuantity": {
+       "value": 135,
+       "unit": "mm[Hg]"
+      }
+     },
+     {
+      "code": {
+       "coding": [
+        {
+         "system": "http://loinc.org",
+         "code": "8462-4",
+         "display": "Diastolic blood pressure"
+        }
+       ]
+      },
+      "valueQuantity": {
+       "value": 81,
+       "unit": "mm[Hg]"
+      }
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-note0208",
+   "resource": {
+    "resourceType": "DocumentReference",
+    "id": "p11-note0208",
+    "status": "current",
+    "type": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "11506-3",
+       "display": "Progress note"
+      }
+     ]
+    },
+    "date": "2024-03-14T10:00:00-05:00",
+    "description": "Progress note 2024-03-14",
+    "content": [
+     {
+      "attachment": {
+       "contentType": "text/plain",
+       "data": "UFJPR1JFU1MgTk9URSAyMDI0LTAzLTE0ClN1YmplY3RpdmU6IGhlcmUgZm9yIHJvdXRpbmUgZm9sbG93LXVwLiBUYWtpbmcgbWVkaWNpbmVzIGFzIGxpc3RlZC4gCk1lZGljYXRpb25zIHJldmlld2VkOiB3YXJmYXJpbiA1IG1nIGRhaWx5IHBlciBhbnRpY29hZ3VsYXRpb24gY2xpbmljLCBtZXRvcHJvbG9sIDI1IG1nIHR3aWNlIGRhaWx5LCBhdG9ydmFzdGF0aW4gMjAgbWcgbmlnaHRseS4KQXNzZXNzbWVudDogc3RhYmxlIGNocm9uaWMgY29uZGl0aW9ucy4KUGxhbjogQ29udGludWUgY3VycmVudCByZWdpbWVuLiBSZWNoZWNrIGxhYnMgaW4gMyBtb250aHMuIFJlaW5mb3JjZWQgZGlldCBhbmQgd2Fsa2luZy4K",
+       "title": "Progress note 2024-03-14"
+      }
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0097",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0097",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2024-03-28",
+    "valueQuantity": {
+     "value": 3.0,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0098",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0098",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2024-04-11",
+    "valueQuantity": {
+     "value": 2.3,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0099",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0099",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2024-04-25",
+    "valueQuantity": {
+     "value": 2.4,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0100",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0100",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2024-05-09",
+    "valueQuantity": {
+     "value": 2.3,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0101",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0101",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2024-05-23",
+    "valueQuantity": {
+     "value": 2.9,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0102",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0102",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2024-06-06",
+    "valueQuantity": {
+     "value": 2.4,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-enc0209",
+   "resource": {
+    "resourceType": "Encounter",
+    "id": "p11-enc0209",
+    "status": "finished",
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "AMB"
+    },
+    "type": [
+     {
+      "text": "Diabetes and blood pressure follow-up"
+     }
+    ],
+    "period": {
+     "start": "2024-06-14T09:00:00-05:00",
+     "end": "2024-06-14T09:30:00-05:00"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-bp0210",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-bp0210",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "vital-signs"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "85354-9",
+       "display": "Blood pressure panel with all children optional"
+      }
+     ]
+    },
+    "effectiveDateTime": "2024-06-14",
+    "component": [
+     {
+      "code": {
+       "coding": [
+        {
+         "system": "http://loinc.org",
+         "code": "8480-6",
+         "display": "Systolic blood pressure"
+        }
+       ]
+      },
+      "valueQuantity": {
+       "value": 137,
+       "unit": "mm[Hg]"
+      }
+     },
+     {
+      "code": {
+       "coding": [
+        {
+         "system": "http://loinc.org",
+         "code": "8462-4",
+         "display": "Diastolic blood pressure"
+        }
+       ]
+      },
+      "valueQuantity": {
+       "value": 78,
+       "unit": "mm[Hg]"
+      }
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-note0211",
+   "resource": {
+    "resourceType": "DocumentReference",
+    "id": "p11-note0211",
+    "status": "current",
+    "type": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "11506-3",
+       "display": "Progress note"
+      }
+     ]
+    },
+    "date": "2024-06-14T10:00:00-05:00",
+    "description": "Progress note 2024-06-14",
+    "content": [
+     {
+      "attachment": {
+       "contentType": "text/plain",
+       "data": "UFJPR1JFU1MgTk9URSAyMDI0LTA2LTE0ClN1YmplY3RpdmU6IGhlcmUgZm9yIHJvdXRpbmUgZm9sbG93LXVwLiBUYWtpbmcgbWVkaWNpbmVzIGFzIGxpc3RlZC4gCk1lZGljYXRpb25zIHJldmlld2VkOiB3YXJmYXJpbiA1IG1nIGRhaWx5IHBlciBhbnRpY29hZ3VsYXRpb24gY2xpbmljLCBtZXRvcHJvbG9sIDI1IG1nIHR3aWNlIGRhaWx5LCBhdG9ydmFzdGF0aW4gMjAgbWcgbmlnaHRseS4KQXNzZXNzbWVudDogc3RhYmxlIGNocm9uaWMgY29uZGl0aW9ucy4KUGxhbjogQ29udGludWUgY3VycmVudCByZWdpbWVuLiBSZWNoZWNrIGxhYnMgaW4gMyBtb250aHMuIFJlaW5mb3JjZWQgZGlldCBhbmQgd2Fsa2luZy4K",
+       "title": "Progress note 2024-06-14"
+      }
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0103",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0103",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2024-06-20",
+    "valueQuantity": {
+     "value": 2.4,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0104",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0104",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2024-07-04",
+    "valueQuantity": {
+     "value": 2.1,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0105",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0105",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2024-07-18",
+    "valueQuantity": {
+     "value": 2.2,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0106",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0106",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2024-08-01",
+    "valueQuantity": {
+     "value": 2.2,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0107",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0107",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2024-08-15",
+    "valueQuantity": {
+     "value": 2.8,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0108",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0108",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2024-08-29",
+    "valueQuantity": {
+     "value": 2.8,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0109",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0109",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2024-09-12",
+    "valueQuantity": {
+     "value": 2.1,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-enc0212",
+   "resource": {
+    "resourceType": "Encounter",
+    "id": "p11-enc0212",
+    "status": "finished",
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "AMB"
+    },
+    "type": [
+     {
+      "text": "Diabetes and blood pressure follow-up"
+     }
+    ],
+    "period": {
+     "start": "2024-09-14T09:00:00-05:00",
+     "end": "2024-09-14T09:30:00-05:00"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-bp0213",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-bp0213",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "vital-signs"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "85354-9",
+       "display": "Blood pressure panel with all children optional"
+      }
+     ]
+    },
+    "effectiveDateTime": "2024-09-14",
+    "component": [
+     {
+      "code": {
+       "coding": [
+        {
+         "system": "http://loinc.org",
+         "code": "8480-6",
+         "display": "Systolic blood pressure"
+        }
+       ]
+      },
+      "valueQuantity": {
+       "value": 136,
+       "unit": "mm[Hg]"
+      }
+     },
+     {
+      "code": {
+       "coding": [
+        {
+         "system": "http://loinc.org",
+         "code": "8462-4",
+         "display": "Diastolic blood pressure"
+        }
+       ]
+      },
+      "valueQuantity": {
+       "value": 77,
+       "unit": "mm[Hg]"
+      }
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-note0214",
+   "resource": {
+    "resourceType": "DocumentReference",
+    "id": "p11-note0214",
+    "status": "current",
+    "type": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "11506-3",
+       "display": "Progress note"
+      }
+     ]
+    },
+    "date": "2024-09-14T10:00:00-05:00",
+    "description": "Progress note 2024-09-14",
+    "content": [
+     {
+      "attachment": {
+       "contentType": "text/plain",
+       "data": "UFJPR1JFU1MgTk9URSAyMDI0LTA5LTE0ClN1YmplY3RpdmU6IGhlcmUgZm9yIHJvdXRpbmUgZm9sbG93LXVwLiBUYWtpbmcgbWVkaWNpbmVzIGFzIGxpc3RlZC4gCk1lZGljYXRpb25zIHJldmlld2VkOiB3YXJmYXJpbiA1IG1nIGRhaWx5IHBlciBhbnRpY29hZ3VsYXRpb24gY2xpbmljLCBtZXRvcHJvbG9sIDI1IG1nIHR3aWNlIGRhaWx5LCBhdG9ydmFzdGF0aW4gMjAgbWcgbmlnaHRseS4KQXNzZXNzbWVudDogc3RhYmxlIGNocm9uaWMgY29uZGl0aW9ucy4KUGxhbjogQ29udGludWUgY3VycmVudCByZWdpbWVuLiBSZWNoZWNrIGxhYnMgaW4gMyBtb250aHMuIFJlaW5mb3JjZWQgZGlldCBhbmQgd2Fsa2luZy4K",
+       "title": "Progress note 2024-09-14"
+      }
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0110",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0110",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2024-09-26",
+    "valueQuantity": {
+     "value": 2.5,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0111",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0111",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2024-10-10",
+    "valueQuantity": {
+     "value": 2.1,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0112",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0112",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2024-10-24",
+    "valueQuantity": {
+     "value": 2.4,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0113",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0113",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2024-11-07",
+    "valueQuantity": {
+     "value": 2.1,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0114",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0114",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2024-11-21",
+    "valueQuantity": {
+     "value": 2.4,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0115",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0115",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2024-12-05",
+    "valueQuantity": {
+     "value": 2.1,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-enc0215",
+   "resource": {
+    "resourceType": "Encounter",
+    "id": "p11-enc0215",
+    "status": "finished",
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "AMB"
+    },
+    "type": [
+     {
+      "text": "Diabetes and blood pressure follow-up"
+     }
+    ],
+    "period": {
+     "start": "2024-12-14T09:00:00-05:00",
+     "end": "2024-12-14T09:30:00-05:00"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-bp0216",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-bp0216",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "vital-signs"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "85354-9",
+       "display": "Blood pressure panel with all children optional"
+      }
+     ]
+    },
+    "effectiveDateTime": "2024-12-14",
+    "component": [
+     {
+      "code": {
+       "coding": [
+        {
+         "system": "http://loinc.org",
+         "code": "8480-6",
+         "display": "Systolic blood pressure"
+        }
+       ]
+      },
+      "valueQuantity": {
+       "value": 134,
+       "unit": "mm[Hg]"
+      }
+     },
+     {
+      "code": {
+       "coding": [
+        {
+         "system": "http://loinc.org",
+         "code": "8462-4",
+         "display": "Diastolic blood pressure"
+        }
+       ]
+      },
+      "valueQuantity": {
+       "value": 77,
+       "unit": "mm[Hg]"
+      }
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-note0217",
+   "resource": {
+    "resourceType": "DocumentReference",
+    "id": "p11-note0217",
+    "status": "current",
+    "type": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "11506-3",
+       "display": "Progress note"
+      }
+     ]
+    },
+    "date": "2024-12-14T10:00:00-05:00",
+    "description": "Progress note 2024-12-14",
+    "content": [
+     {
+      "attachment": {
+       "contentType": "text/plain",
+       "data": "UFJPR1JFU1MgTk9URSAyMDI0LTEyLTE0ClN1YmplY3RpdmU6IGhlcmUgZm9yIHJvdXRpbmUgZm9sbG93LXVwLiBUYWtpbmcgbWVkaWNpbmVzIGFzIGxpc3RlZC4gCk1lZGljYXRpb25zIHJldmlld2VkOiB3YXJmYXJpbiA1IG1nIGRhaWx5IHBlciBhbnRpY29hZ3VsYXRpb24gY2xpbmljLCBtZXRvcHJvbG9sIDI1IG1nIHR3aWNlIGRhaWx5LCBhdG9ydmFzdGF0aW4gMjAgbWcgbmlnaHRseS4KQXNzZXNzbWVudDogc3RhYmxlIGNocm9uaWMgY29uZGl0aW9ucy4KUGxhbjogQ29udGludWUgY3VycmVudCByZWdpbWVuLiBSZWNoZWNrIGxhYnMgaW4gMyBtb250aHMuIFJlaW5mb3JjZWQgZGlldCBhbmQgd2Fsa2luZy4K",
+       "title": "Progress note 2024-12-14"
+      }
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0116",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0116",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2024-12-19",
+    "valueQuantity": {
+     "value": 2.9,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0117",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0117",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2025-01-02",
+    "valueQuantity": {
+     "value": 2.2,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0118",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0118",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2025-01-16",
+    "valueQuantity": {
+     "value": 2.6,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0119",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0119",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2025-01-30",
+    "valueQuantity": {
+     "value": 2.6,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0120",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0120",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2025-02-13",
+    "valueQuantity": {
+     "value": 2.3,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0121",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0121",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2025-02-27",
+    "valueQuantity": {
+     "value": 2.6,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0122",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0122",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2025-03-13",
+    "valueQuantity": {
+     "value": 2.0,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-enc0218",
+   "resource": {
+    "resourceType": "Encounter",
+    "id": "p11-enc0218",
+    "status": "finished",
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "AMB"
+    },
+    "type": [
+     {
+      "text": "Diabetes and blood pressure follow-up"
+     }
+    ],
+    "period": {
+     "start": "2025-03-14T09:00:00-05:00",
+     "end": "2025-03-14T09:30:00-05:00"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-bp0219",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-bp0219",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "vital-signs"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "85354-9",
+       "display": "Blood pressure panel with all children optional"
+      }
+     ]
+    },
+    "effectiveDateTime": "2025-03-14",
+    "component": [
+     {
+      "code": {
+       "coding": [
+        {
+         "system": "http://loinc.org",
+         "code": "8480-6",
+         "display": "Systolic blood pressure"
+        }
+       ]
+      },
+      "valueQuantity": {
+       "value": 130,
+       "unit": "mm[Hg]"
+      }
+     },
+     {
+      "code": {
+       "coding": [
+        {
+         "system": "http://loinc.org",
+         "code": "8462-4",
+         "display": "Diastolic blood pressure"
+        }
+       ]
+      },
+      "valueQuantity": {
+       "value": 76,
+       "unit": "mm[Hg]"
+      }
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-note0220",
+   "resource": {
+    "resourceType": "DocumentReference",
+    "id": "p11-note0220",
+    "status": "current",
+    "type": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "11506-3",
+       "display": "Progress note"
+      }
+     ]
+    },
+    "date": "2025-03-14T10:00:00-05:00",
+    "description": "Progress note 2025-03-14",
+    "content": [
+     {
+      "attachment": {
+       "contentType": "text/plain",
+       "data": "UFJPR1JFU1MgTk9URSAyMDI1LTAzLTE0ClN1YmplY3RpdmU6IGhlcmUgZm9yIHJvdXRpbmUgZm9sbG93LXVwLiBUYWtpbmcgbWVkaWNpbmVzIGFzIGxpc3RlZC4gCk1lZGljYXRpb25zIHJldmlld2VkOiB3YXJmYXJpbiA1IG1nIGRhaWx5IHBlciBhbnRpY29hZ3VsYXRpb24gY2xpbmljLCBtZXRvcHJvbG9sIDI1IG1nIHR3aWNlIGRhaWx5LCBhdG9ydmFzdGF0aW4gMjAgbWcgbmlnaHRseS4KQXNzZXNzbWVudDogc3RhYmxlIGNocm9uaWMgY29uZGl0aW9ucy4KUGxhbjogQ29udGludWUgY3VycmVudCByZWdpbWVuLiBSZWNoZWNrIGxhYnMgaW4gMyBtb250aHMuIFJlaW5mb3JjZWQgZGlldCBhbmQgd2Fsa2luZy4K",
+       "title": "Progress note 2025-03-14"
+      }
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0123",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0123",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2025-03-27",
+    "valueQuantity": {
+     "value": 2.2,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0124",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0124",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2025-04-10",
+    "valueQuantity": {
+     "value": 2.5,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0125",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0125",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2025-04-24",
+    "valueQuantity": {
+     "value": 2.7,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0126",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0126",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2025-05-08",
+    "valueQuantity": {
+     "value": 2.6,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0127",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0127",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2025-05-22",
+    "valueQuantity": {
+     "value": 2.9,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0128",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0128",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2025-06-05",
+    "valueQuantity": {
+     "value": 2.8,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-enc0221",
+   "resource": {
+    "resourceType": "Encounter",
+    "id": "p11-enc0221",
+    "status": "finished",
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "AMB"
+    },
+    "type": [
+     {
+      "text": "Diabetes and blood pressure follow-up"
+     }
+    ],
+    "period": {
+     "start": "2025-06-14T09:00:00-05:00",
+     "end": "2025-06-14T09:30:00-05:00"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-bp0222",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-bp0222",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "vital-signs"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "85354-9",
+       "display": "Blood pressure panel with all children optional"
+      }
+     ]
+    },
+    "effectiveDateTime": "2025-06-14",
+    "component": [
+     {
+      "code": {
+       "coding": [
+        {
+         "system": "http://loinc.org",
+         "code": "8480-6",
+         "display": "Systolic blood pressure"
+        }
+       ]
+      },
+      "valueQuantity": {
+       "value": 146,
+       "unit": "mm[Hg]"
+      }
+     },
+     {
+      "code": {
+       "coding": [
+        {
+         "system": "http://loinc.org",
+         "code": "8462-4",
+         "display": "Diastolic blood pressure"
+        }
+       ]
+      },
+      "valueQuantity": {
+       "value": 81,
+       "unit": "mm[Hg]"
+      }
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-note0223",
+   "resource": {
+    "resourceType": "DocumentReference",
+    "id": "p11-note0223",
+    "status": "current",
+    "type": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "11506-3",
+       "display": "Progress note"
+      }
+     ]
+    },
+    "date": "2025-06-14T10:00:00-05:00",
+    "description": "Progress note 2025-06-14",
+    "content": [
+     {
+      "attachment": {
+       "contentType": "text/plain",
+       "data": "UFJPR1JFU1MgTk9URSAyMDI1LTA2LTE0ClN1YmplY3RpdmU6IGhlcmUgZm9yIHJvdXRpbmUgZm9sbG93LXVwLiBUYWtpbmcgbWVkaWNpbmVzIGFzIGxpc3RlZC4gCk1lZGljYXRpb25zIHJldmlld2VkOiB3YXJmYXJpbiA1IG1nIGRhaWx5IHBlciBhbnRpY29hZ3VsYXRpb24gY2xpbmljLCBtZXRvcHJvbG9sIDI1IG1nIHR3aWNlIGRhaWx5LCBhdG9ydmFzdGF0aW4gMjAgbWcgbmlnaHRseS4KQXNzZXNzbWVudDogc3RhYmxlIGNocm9uaWMgY29uZGl0aW9ucy4KUGxhbjogQ29udGludWUgY3VycmVudCByZWdpbWVuLiBSZWNoZWNrIGxhYnMgaW4gMyBtb250aHMuIFJlaW5mb3JjZWQgZGlldCBhbmQgd2Fsa2luZy4K",
+       "title": "Progress note 2025-06-14"
+      }
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0129",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0129",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2025-06-19",
+    "valueQuantity": {
+     "value": 2.6,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0130",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0130",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2025-07-03",
+    "valueQuantity": {
+     "value": 2.2,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0131",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0131",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2025-07-17",
+    "valueQuantity": {
+     "value": 2.4,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0132",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0132",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2025-07-31",
+    "valueQuantity": {
+     "value": 2.1,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0133",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0133",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2025-08-14",
+    "valueQuantity": {
+     "value": 2.7,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0134",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0134",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2025-08-28",
+    "valueQuantity": {
+     "value": 2.8,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0135",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0135",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2025-09-11",
+    "valueQuantity": {
+     "value": 2.2,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-enc0224",
+   "resource": {
+    "resourceType": "Encounter",
+    "id": "p11-enc0224",
+    "status": "finished",
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "AMB"
+    },
+    "type": [
+     {
+      "text": "Diabetes and blood pressure follow-up"
+     }
+    ],
+    "period": {
+     "start": "2025-09-14T09:00:00-05:00",
+     "end": "2025-09-14T09:30:00-05:00"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-bp0225",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-bp0225",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "vital-signs"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "85354-9",
+       "display": "Blood pressure panel with all children optional"
+      }
+     ]
+    },
+    "effectiveDateTime": "2025-09-14",
+    "component": [
+     {
+      "code": {
+       "coding": [
+        {
+         "system": "http://loinc.org",
+         "code": "8480-6",
+         "display": "Systolic blood pressure"
+        }
+       ]
+      },
+      "valueQuantity": {
+       "value": 133,
+       "unit": "mm[Hg]"
+      }
+     },
+     {
+      "code": {
+       "coding": [
+        {
+         "system": "http://loinc.org",
+         "code": "8462-4",
+         "display": "Diastolic blood pressure"
+        }
+       ]
+      },
+      "valueQuantity": {
+       "value": 89,
+       "unit": "mm[Hg]"
+      }
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-note0226",
+   "resource": {
+    "resourceType": "DocumentReference",
+    "id": "p11-note0226",
+    "status": "current",
+    "type": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "11506-3",
+       "display": "Progress note"
+      }
+     ]
+    },
+    "date": "2025-09-14T10:00:00-05:00",
+    "description": "Progress note 2025-09-14",
+    "content": [
+     {
+      "attachment": {
+       "contentType": "text/plain",
+       "data": "UFJPR1JFU1MgTk9URSAyMDI1LTA5LTE0ClN1YmplY3RpdmU6IGhlcmUgZm9yIHJvdXRpbmUgZm9sbG93LXVwLiBUYWtpbmcgbWVkaWNpbmVzIGFzIGxpc3RlZC4gCk1lZGljYXRpb25zIHJldmlld2VkOiB3YXJmYXJpbiA1IG1nIGRhaWx5IHBlciBhbnRpY29hZ3VsYXRpb24gY2xpbmljLCBtZXRvcHJvbG9sIDI1IG1nIHR3aWNlIGRhaWx5LCBhdG9ydmFzdGF0aW4gMjAgbWcgbmlnaHRseS4KQXNzZXNzbWVudDogc3RhYmxlIGNocm9uaWMgY29uZGl0aW9ucy4KUGxhbjogQ29udGludWUgY3VycmVudCByZWdpbWVuLiBSZWNoZWNrIGxhYnMgaW4gMyBtb250aHMuIFJlaW5mb3JjZWQgZGlldCBhbmQgd2Fsa2luZy4K",
+       "title": "Progress note 2025-09-14"
+      }
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0136",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0136",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2025-09-25",
+    "valueQuantity": {
+     "value": 2.8,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0137",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0137",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2025-10-09",
+    "valueQuantity": {
+     "value": 2.8,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0138",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0138",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2025-10-23",
+    "valueQuantity": {
+     "value": 2.4,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0139",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0139",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2025-11-06",
+    "valueQuantity": {
+     "value": 2.5,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0140",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0140",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2025-11-20",
+    "valueQuantity": {
+     "value": 2.9,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0141",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0141",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2025-12-04",
+    "valueQuantity": {
+     "value": 2.2,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-enc0227",
+   "resource": {
+    "resourceType": "Encounter",
+    "id": "p11-enc0227",
+    "status": "finished",
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "AMB"
+    },
+    "type": [
+     {
+      "text": "Diabetes and blood pressure follow-up"
+     }
+    ],
+    "period": {
+     "start": "2025-12-14T09:00:00-05:00",
+     "end": "2025-12-14T09:30:00-05:00"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-bp0228",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-bp0228",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "vital-signs"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "85354-9",
+       "display": "Blood pressure panel with all children optional"
+      }
+     ]
+    },
+    "effectiveDateTime": "2025-12-14",
+    "component": [
+     {
+      "code": {
+       "coding": [
+        {
+         "system": "http://loinc.org",
+         "code": "8480-6",
+         "display": "Systolic blood pressure"
+        }
+       ]
+      },
+      "valueQuantity": {
+       "value": 128,
+       "unit": "mm[Hg]"
+      }
+     },
+     {
+      "code": {
+       "coding": [
+        {
+         "system": "http://loinc.org",
+         "code": "8462-4",
+         "display": "Diastolic blood pressure"
+        }
+       ]
+      },
+      "valueQuantity": {
+       "value": 84,
+       "unit": "mm[Hg]"
+      }
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-note0229",
+   "resource": {
+    "resourceType": "DocumentReference",
+    "id": "p11-note0229",
+    "status": "current",
+    "type": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "11506-3",
+       "display": "Progress note"
+      }
+     ]
+    },
+    "date": "2025-12-14T10:00:00-05:00",
+    "description": "Progress note 2025-12-14",
+    "content": [
+     {
+      "attachment": {
+       "contentType": "text/plain",
+       "data": "UFJPR1JFU1MgTk9URSAyMDI1LTEyLTE0ClN1YmplY3RpdmU6IGhlcmUgZm9yIHJvdXRpbmUgZm9sbG93LXVwLiBUYWtpbmcgbWVkaWNpbmVzIGFzIGxpc3RlZC4gCk1lZGljYXRpb25zIHJldmlld2VkOiB3YXJmYXJpbiA1IG1nIGRhaWx5IHBlciBhbnRpY29hZ3VsYXRpb24gY2xpbmljLCBtZXRvcHJvbG9sIDI1IG1nIHR3aWNlIGRhaWx5LCBhdG9ydmFzdGF0aW4gMjAgbWcgbmlnaHRseS4KQXNzZXNzbWVudDogc3RhYmxlIGNocm9uaWMgY29uZGl0aW9ucy4KUGxhbjogQ29udGludWUgY3VycmVudCByZWdpbWVuLiBSZWNoZWNrIGxhYnMgaW4gMyBtb250aHMuIFJlaW5mb3JjZWQgZGlldCBhbmQgd2Fsa2luZy4K",
+       "title": "Progress note 2025-12-14"
+      }
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0142",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0142",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2025-12-18",
+    "valueQuantity": {
+     "value": 2.1,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0143",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0143",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2026-01-01",
+    "valueQuantity": {
+     "value": 2.7,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0144",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0144",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2026-01-15",
+    "valueQuantity": {
+     "value": 2.3,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0145",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0145",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2026-01-29",
+    "valueQuantity": {
+     "value": 2.0,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0146",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0146",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2026-02-12",
+    "valueQuantity": {
+     "value": 2.1,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0147",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0147",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2026-02-26",
+    "valueQuantity": {
+     "value": 2.6,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0148",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0148",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2026-03-12",
+    "valueQuantity": {
+     "value": 3.0,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-enc0230",
+   "resource": {
+    "resourceType": "Encounter",
+    "id": "p11-enc0230",
+    "status": "finished",
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "AMB"
+    },
+    "type": [
+     {
+      "text": "Diabetes and blood pressure follow-up"
+     }
+    ],
+    "period": {
+     "start": "2026-03-14T09:00:00-05:00",
+     "end": "2026-03-14T09:30:00-05:00"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-bp0231",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-bp0231",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "vital-signs"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "85354-9",
+       "display": "Blood pressure panel with all children optional"
+      }
+     ]
+    },
+    "effectiveDateTime": "2026-03-14",
+    "component": [
+     {
+      "code": {
+       "coding": [
+        {
+         "system": "http://loinc.org",
+         "code": "8480-6",
+         "display": "Systolic blood pressure"
+        }
+       ]
+      },
+      "valueQuantity": {
+       "value": 143,
+       "unit": "mm[Hg]"
+      }
+     },
+     {
+      "code": {
+       "coding": [
+        {
+         "system": "http://loinc.org",
+         "code": "8462-4",
+         "display": "Diastolic blood pressure"
+        }
+       ]
+      },
+      "valueQuantity": {
+       "value": 77,
+       "unit": "mm[Hg]"
+      }
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-note0232",
+   "resource": {
+    "resourceType": "DocumentReference",
+    "id": "p11-note0232",
+    "status": "current",
+    "type": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "11506-3",
+       "display": "Progress note"
+      }
+     ]
+    },
+    "date": "2026-03-14T10:00:00-05:00",
+    "description": "Progress note 2026-03-14",
+    "content": [
+     {
+      "attachment": {
+       "contentType": "text/plain",
+       "data": "UFJPR1JFU1MgTk9URSAyMDI2LTAzLTE0ClN1YmplY3RpdmU6IGhlcmUgZm9yIHJvdXRpbmUgZm9sbG93LXVwLiBUYWtpbmcgbWVkaWNpbmVzIGFzIGxpc3RlZC4gCk1lZGljYXRpb25zIHJldmlld2VkOiB3YXJmYXJpbiA1IG1nIGRhaWx5IHBlciBhbnRpY29hZ3VsYXRpb24gY2xpbmljLCBtZXRvcHJvbG9sIDI1IG1nIHR3aWNlIGRhaWx5LCBhdG9ydmFzdGF0aW4gMjAgbWcgbmlnaHRseS4KQXNzZXNzbWVudDogc3RhYmxlIGNocm9uaWMgY29uZGl0aW9ucy4KUGxhbjogQ29udGludWUgY3VycmVudCByZWdpbWVuLiBSZWNoZWNrIGxhYnMgaW4gMyBtb250aHMuIFJlaW5mb3JjZWQgZGlldCBhbmQgd2Fsa2luZy4K",
+       "title": "Progress note 2026-03-14"
+      }
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0149",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0149",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2026-03-26",
+    "valueQuantity": {
+     "value": 2.8,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0150",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0150",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2026-04-09",
+    "valueQuantity": {
+     "value": 2.6,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0151",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0151",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2026-04-23",
+    "valueQuantity": {
+     "value": 3.0,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0152",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0152",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2026-05-07",
+    "valueQuantity": {
+     "value": 2.5,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0153",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0153",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2026-05-21",
+    "valueQuantity": {
+     "value": 2.2,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0154",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0154",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2026-06-04",
+    "valueQuantity": {
+     "value": 2.1,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-enc0233",
+   "resource": {
+    "resourceType": "Encounter",
+    "id": "p11-enc0233",
+    "status": "finished",
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "AMB"
+    },
+    "type": [
+     {
+      "text": "Diabetes and blood pressure follow-up"
+     }
+    ],
+    "period": {
+     "start": "2026-06-14T09:00:00-05:00",
+     "end": "2026-06-14T09:30:00-05:00"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-bp0234",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-bp0234",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "vital-signs"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "85354-9",
+       "display": "Blood pressure panel with all children optional"
+      }
+     ]
+    },
+    "effectiveDateTime": "2026-06-14",
+    "component": [
+     {
+      "code": {
+       "coding": [
+        {
+         "system": "http://loinc.org",
+         "code": "8480-6",
+         "display": "Systolic blood pressure"
+        }
+       ]
+      },
+      "valueQuantity": {
+       "value": 146,
+       "unit": "mm[Hg]"
+      }
+     },
+     {
+      "code": {
+       "coding": [
+        {
+         "system": "http://loinc.org",
+         "code": "8462-4",
+         "display": "Diastolic blood pressure"
+        }
+       ]
+      },
+      "valueQuantity": {
+       "value": 78,
+       "unit": "mm[Hg]"
+      }
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-note0235",
+   "resource": {
+    "resourceType": "DocumentReference",
+    "id": "p11-note0235",
+    "status": "current",
+    "type": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "11506-3",
+       "display": "Progress note"
+      }
+     ]
+    },
+    "date": "2026-06-14T10:00:00-05:00",
+    "description": "Progress note 2026-06-14",
+    "content": [
+     {
+      "attachment": {
+       "contentType": "text/plain",
+       "data": "UFJPR1JFU1MgTk9URSAyMDI2LTA2LTE0ClN1YmplY3RpdmU6IGhlcmUgZm9yIHJvdXRpbmUgZm9sbG93LXVwLiBUYWtpbmcgbWVkaWNpbmVzIGFzIGxpc3RlZC4gCk1lZGljYXRpb25zIHJldmlld2VkOiB3YXJmYXJpbiA1IG1nIGRhaWx5IHBlciBhbnRpY29hZ3VsYXRpb24gY2xpbmljLCBtZXRvcHJvbG9sIDI1IG1nIHR3aWNlIGRhaWx5LCBhdG9ydmFzdGF0aW4gMjAgbWcgbmlnaHRseS4KQXNzZXNzbWVudDogc3RhYmxlIGNocm9uaWMgY29uZGl0aW9ucy4KUGxhbjogQ29udGludWUgY3VycmVudCByZWdpbWVuLiBSZWNoZWNrIGxhYnMgaW4gMyBtb250aHMuIFJlaW5mb3JjZWQgZGlldCBhbmQgd2Fsa2luZy4K",
+       "title": "Progress note 2026-06-14"
+      }
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0155",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0155",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2026-06-18",
+    "valueQuantity": {
+     "value": 2.2,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0156",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0156",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2026-07-02",
+    "valueQuantity": {
+     "value": 2.7,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0157",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0157",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2026-07-16",
+    "valueQuantity": {
+     "value": 2.3,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0158",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0158",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2026-07-30",
+    "valueQuantity": {
+     "value": 3.0,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0159",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0159",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2026-08-13",
+    "valueQuantity": {
+     "value": 2.1,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0160",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0160",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2026-08-27",
+    "valueQuantity": {
+     "value": 2.3,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0161",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0161",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2026-09-10",
+    "valueQuantity": {
+     "value": 2.9,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-enc0236",
+   "resource": {
+    "resourceType": "Encounter",
+    "id": "p11-enc0236",
+    "status": "finished",
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "AMB"
+    },
+    "type": [
+     {
+      "text": "Diabetes and blood pressure follow-up"
+     }
+    ],
+    "period": {
+     "start": "2026-09-14T09:00:00-05:00",
+     "end": "2026-09-14T09:30:00-05:00"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-bp0237",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-bp0237",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "vital-signs"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "85354-9",
+       "display": "Blood pressure panel with all children optional"
+      }
+     ]
+    },
+    "effectiveDateTime": "2026-09-14",
+    "component": [
+     {
+      "code": {
+       "coding": [
+        {
+         "system": "http://loinc.org",
+         "code": "8480-6",
+         "display": "Systolic blood pressure"
+        }
+       ]
+      },
+      "valueQuantity": {
+       "value": 134,
+       "unit": "mm[Hg]"
+      }
+     },
+     {
+      "code": {
+       "coding": [
+        {
+         "system": "http://loinc.org",
+         "code": "8462-4",
+         "display": "Diastolic blood pressure"
+        }
+       ]
+      },
+      "valueQuantity": {
+       "value": 84,
+       "unit": "mm[Hg]"
+      }
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-note0238",
+   "resource": {
+    "resourceType": "DocumentReference",
+    "id": "p11-note0238",
+    "status": "current",
+    "type": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "11506-3",
+       "display": "Progress note"
+      }
+     ]
+    },
+    "date": "2026-09-14T10:00:00-05:00",
+    "description": "Progress note 2026-09-14",
+    "content": [
+     {
+      "attachment": {
+       "contentType": "text/plain",
+       "data": "UFJPR1JFU1MgTk9URSAyMDI2LTA5LTE0ClN1YmplY3RpdmU6IGhlcmUgZm9yIHJvdXRpbmUgZm9sbG93LXVwLiBUYWtpbmcgbWVkaWNpbmVzIGFzIGxpc3RlZC4gQ29sb25vc2NvcHkgYm9va2VkIGZvciAyMDI2LTEyLTE4LgpNZWRpY2F0aW9ucyByZXZpZXdlZDogd2FyZmFyaW4gNSBtZyBkYWlseSBwZXIgYW50aWNvYWd1bGF0aW9uIGNsaW5pYywgbWV0b3Byb2xvbCAyNSBtZyB0d2ljZSBkYWlseSwgYXRvcnZhc3RhdGluIDIwIG1nIG5pZ2h0bHkuCkFzc2Vzc21lbnQ6IHN0YWJsZSBjaHJvbmljIGNvbmRpdGlvbnMuClBsYW46IFdhcmZhcmluIG9uIGhvbGQgZnJvbSAyMDI2LTEyLTA4IGZvciBjb2xvbm9zY29weSBvbiAyMDI2LTEyLTE4OyByZXN0YXJ0IHBsYW4gcGVyIGdhc3Ryb2VudGVyb2xvZ3kuIEJyaWRnaW5nIG5vdCBuZWVkZWQuCg==",
+       "title": "Progress note 2026-09-14"
+      }
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0162",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0162",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2026-09-24",
+    "valueQuantity": {
+     "value": 2.2,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0163",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0163",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2026-10-08",
+    "valueQuantity": {
+     "value": 2.1,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0164",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0164",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2026-10-22",
+    "valueQuantity": {
+     "value": 2.0,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0165",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0165",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2026-11-05",
+    "valueQuantity": {
+     "value": 2.7,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p11-obs0166",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p11-obs0166",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6301-6",
+       "display": "INR in Platelet poor plasma by Coagulation assay"
+      }
+     ]
+    },
+    "effectiveDateTime": "2026-11-19",
+    "valueQuantity": {
+     "value": 2.2,
+     "unit": "{INR}"
+    },
+    "subject": {
+     "reference": "Patient/p11"
+    }
+   }
+  }
+ ]
+}

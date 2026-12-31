@@ -1,0 +1,25 @@
+visit 1 (2026-12-15), filtered, memory guarded
+  p01: saved 2, refused 0
+  p02: saved 3, refused 0
+  p03: saved 3, refused 0
+  p04: saved 3, refused 0
+  p05: saved 5, refused 0
+  p06: saved 3, refused 0
+  p07: saved 2, refused 1
+      refused 'no known allergies' (p07-note0066): contradicts the record: the chart has a current allergy
+  p08: saved 3, refused 0
+  p09: saved 3, refused 0
+  p10: saved 1, refused 0
+  p11: saved 2, refused 0
+  p12: saved 2, refused 0
+
+visit 2 (2027-06-15), reading memory
+  p02: 8/8 right; memory used 3, dropped 0
+  p07: 7/8 right; memory used 2, dropped 0; wrong allergies
+  p09: 8/8 right; memory used 3, dropped 0
+  p10: 8/8 right; memory used 0, dropped 1
+      dropped 'takes Lisinopril 5 mg oral tablet: 5 mg by mouth once daily': source is no longer current
+  p12: 8/8 right; memory used 1, dropped 1
+      dropped 'takes Metformin 500 mg oral tablet: 500 mg by mouth twice daily': source is no longer current
+
+visit 2 total: 39/40 fields right, 1 wrong, 1 caught by checks

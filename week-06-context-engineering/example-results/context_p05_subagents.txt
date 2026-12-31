@@ -1,0 +1,9 @@
+== subagents/meds_allergies: 690 tokens (estimated)
+   visit                          20
+   chart_slice                   658
+== subagents/labs: 5,760 tokens (estimated)
+   visit                          20
+   chart_slice                 5,728
+== subagents/notes: 961 tokens (estimated)
+   visit                          20
+   chart_slice                   929

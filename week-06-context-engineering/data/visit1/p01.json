@@ -1,0 +1,1563 @@
+{
+ "resourceType": "Bundle",
+ "id": "p01-export-2026-12-15",
+ "type": "collection",
+ "timestamp": "2026-12-15T07:00:00-05:00",
+ "entry": [
+  {
+   "fullUrl": "urn:uuid:p01-patient",
+   "resource": {
+    "resourceType": "Patient",
+    "id": "p01",
+    "identifier": [
+     {
+      "system": "urn:example:clinic-mrn",
+      "value": "MRN-100201"
+     }
+    ],
+    "name": [
+     {
+      "family": "Okafor",
+      "given": [
+       "Daniel"
+      ]
+     }
+    ],
+    "gender": "male",
+    "birthDate": "1966-04-02"
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p01-cond0001",
+   "resource": {
+    "resourceType": "Condition",
+    "id": "p01-cond0001",
+    "clinicalStatus": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+       "code": "active"
+      }
+     ]
+    },
+    "verificationStatus": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+       "code": "confirmed"
+      }
+     ]
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+        "code": "problem-list-item"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "44054006",
+       "display": "Type 2 diabetes mellitus"
+      }
+     ],
+     "text": "Type 2 diabetes mellitus"
+    },
+    "onsetDateTime": "2024-09-10",
+    "recordedDate": "2024-09-10",
+    "subject": {
+     "reference": "Patient/p01"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p01-cond0002",
+   "resource": {
+    "resourceType": "Condition",
+    "id": "p01-cond0002",
+    "clinicalStatus": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+       "code": "active"
+      }
+     ]
+    },
+    "verificationStatus": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+       "code": "confirmed"
+      }
+     ]
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+        "code": "problem-list-item"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "38341003",
+       "display": "Hypertensive disorder"
+      }
+     ],
+     "text": "Hypertensive disorder"
+    },
+    "onsetDateTime": "2024-09-10",
+    "recordedDate": "2024-09-10",
+    "subject": {
+     "reference": "Patient/p01"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p01-medrx0003",
+   "resource": {
+    "resourceType": "MedicationRequest",
+    "id": "p01-medrx0003",
+    "status": "active",
+    "intent": "order",
+    "medicationCodeableConcept": {
+     "coding": [
+      {
+       "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+       "code": "6809",
+       "display": "Metformin"
+      }
+     ],
+     "text": "Metformin 500 mg oral tablet"
+    },
+    "authoredOn": "2024-09-10",
+    "dosageInstruction": [
+     {
+      "text": "500 mg by mouth twice daily",
+      "doseAndRate": [
+       {
+        "doseQuantity": {
+         "value": 500,
+         "unit": "mg"
+        }
+       }
+      ]
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p01"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p01-medrx0004",
+   "resource": {
+    "resourceType": "MedicationRequest",
+    "id": "p01-medrx0004",
+    "status": "active",
+    "intent": "order",
+    "medicationCodeableConcept": {
+     "coding": [
+      {
+       "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+       "code": "29046",
+       "display": "Lisinopril"
+      }
+     ],
+     "text": "Lisinopril 10 mg oral tablet"
+    },
+    "authoredOn": "2024-09-10",
+    "dosageInstruction": [
+     {
+      "text": "10 mg by mouth once daily",
+      "doseAndRate": [
+       {
+        "doseQuantity": {
+         "value": 10,
+         "unit": "mg"
+        }
+       }
+      ]
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p01"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p01-enc0005",
+   "resource": {
+    "resourceType": "Encounter",
+    "id": "p01-enc0005",
+    "status": "finished",
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "AMB"
+    },
+    "type": [
+     {
+      "text": "Diabetes and blood pressure follow-up"
+     }
+    ],
+    "period": {
+     "start": "2024-12-10T09:00:00-05:00",
+     "end": "2024-12-10T09:30:00-05:00"
+    },
+    "subject": {
+     "reference": "Patient/p01"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p01-bp0006",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p01-bp0006",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "vital-signs"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "85354-9",
+       "display": "Blood pressure panel with all children optional"
+      }
+     ]
+    },
+    "effectiveDateTime": "2024-12-10",
+    "component": [
+     {
+      "code": {
+       "coding": [
+        {
+         "system": "http://loinc.org",
+         "code": "8480-6",
+         "display": "Systolic blood pressure"
+        }
+       ]
+      },
+      "valueQuantity": {
+       "value": 142,
+       "unit": "mm[Hg]"
+      }
+     },
+     {
+      "code": {
+       "coding": [
+        {
+         "system": "http://loinc.org",
+         "code": "8462-4",
+         "display": "Diastolic blood pressure"
+        }
+       ]
+      },
+      "valueQuantity": {
+       "value": 76,
+       "unit": "mm[Hg]"
+      }
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p01"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p01-obs0007",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p01-obs0007",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "4548-4",
+       "display": "Hemoglobin A1c/Hemoglobin.total in Blood"
+      }
+     ]
+    },
+    "effectiveDateTime": "2024-12-10",
+    "valueQuantity": {
+     "value": 7.6,
+     "unit": "%"
+    },
+    "subject": {
+     "reference": "Patient/p01"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p01-obs0008",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p01-obs0008",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "98979-8",
+       "display": "Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI 2021)"
+      }
+     ]
+    },
+    "effectiveDateTime": "2024-12-10",
+    "valueQuantity": {
+     "value": 82,
+     "unit": "mL/min/1.73m2"
+    },
+    "subject": {
+     "reference": "Patient/p01"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p01-note0009",
+   "resource": {
+    "resourceType": "DocumentReference",
+    "id": "p01-note0009",
+    "status": "current",
+    "type": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "11506-3",
+       "display": "Progress note"
+      }
+     ]
+    },
+    "date": "2024-12-10T10:00:00-05:00",
+    "description": "Progress note 2024-12-10",
+    "content": [
+     {
+      "attachment": {
+       "contentType": "text/plain",
+       "data": "UFJPR1JFU1MgTk9URSAyMDI0LTEyLTEwClN1YmplY3RpdmU6IGhlcmUgZm9yIHJvdXRpbmUgZm9sbG93LXVwLiBUYWtpbmcgbWVkaWNpbmVzIGFzIGxpc3RlZC4gCk1lZGljYXRpb25zIHJldmlld2VkOiBtZXRmb3JtaW4gNTAwIG1nIHR3aWNlIGRhaWx5LCBsaXNpbm9wcmlsIDEwIG1nIGRhaWx5LgpBc3Nlc3NtZW50OiBzdGFibGUgY2hyb25pYyBjb25kaXRpb25zLgpQbGFuOiBDb250aW51ZSBjdXJyZW50IHJlZ2ltZW4uIFJlY2hlY2sgbGFicyBpbiAzIG1vbnRocy4gUmVpbmZvcmNlZCBkaWV0IGFuZCB3YWxraW5nLgo=",
+       "title": "Progress note 2024-12-10"
+      }
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p01"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p01-enc0010",
+   "resource": {
+    "resourceType": "Encounter",
+    "id": "p01-enc0010",
+    "status": "finished",
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "AMB"
+    },
+    "type": [
+     {
+      "text": "Diabetes and blood pressure follow-up"
+     }
+    ],
+    "period": {
+     "start": "2025-03-10T09:00:00-05:00",
+     "end": "2025-03-10T09:30:00-05:00"
+    },
+    "subject": {
+     "reference": "Patient/p01"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p01-bp0011",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p01-bp0011",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "vital-signs"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "85354-9",
+       "display": "Blood pressure panel with all children optional"
+      }
+     ]
+    },
+    "effectiveDateTime": "2025-03-10",
+    "component": [
+     {
+      "code": {
+       "coding": [
+        {
+         "system": "http://loinc.org",
+         "code": "8480-6",
+         "display": "Systolic blood pressure"
+        }
+       ]
+      },
+      "valueQuantity": {
+       "value": 139,
+       "unit": "mm[Hg]"
+      }
+     },
+     {
+      "code": {
+       "coding": [
+        {
+         "system": "http://loinc.org",
+         "code": "8462-4",
+         "display": "Diastolic blood pressure"
+        }
+       ]
+      },
+      "valueQuantity": {
+       "value": 82,
+       "unit": "mm[Hg]"
+      }
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p01"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p01-obs0012",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p01-obs0012",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "4548-4",
+       "display": "Hemoglobin A1c/Hemoglobin.total in Blood"
+      }
+     ]
+    },
+    "effectiveDateTime": "2025-03-10",
+    "valueQuantity": {
+     "value": 7.5,
+     "unit": "%"
+    },
+    "subject": {
+     "reference": "Patient/p01"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p01-note0013",
+   "resource": {
+    "resourceType": "DocumentReference",
+    "id": "p01-note0013",
+    "status": "current",
+    "type": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "11506-3",
+       "display": "Progress note"
+      }
+     ]
+    },
+    "date": "2025-03-10T10:00:00-05:00",
+    "description": "Progress note 2025-03-10",
+    "content": [
+     {
+      "attachment": {
+       "contentType": "text/plain",
+       "data": "UFJPR1JFU1MgTk9URSAyMDI1LTAzLTEwClN1YmplY3RpdmU6IGhlcmUgZm9yIHJvdXRpbmUgZm9sbG93LXVwLiBUYWtpbmcgbWVkaWNpbmVzIGFzIGxpc3RlZC4gCk1lZGljYXRpb25zIHJldmlld2VkOiBtZXRmb3JtaW4gNTAwIG1nIHR3aWNlIGRhaWx5LCBsaXNpbm9wcmlsIDEwIG1nIGRhaWx5LgpBc3Nlc3NtZW50OiBzdGFibGUgY2hyb25pYyBjb25kaXRpb25zLgpQbGFuOiBDb250aW51ZSBjdXJyZW50IHJlZ2ltZW4uIFJlY2hlY2sgbGFicyBpbiAzIG1vbnRocy4gUmVpbmZvcmNlZCBkaWV0IGFuZCB3YWxraW5nLgo=",
+       "title": "Progress note 2025-03-10"
+      }
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p01"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p01-enc0014",
+   "resource": {
+    "resourceType": "Encounter",
+    "id": "p01-enc0014",
+    "status": "finished",
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "AMB"
+    },
+    "type": [
+     {
+      "text": "Diabetes and blood pressure follow-up"
+     }
+    ],
+    "period": {
+     "start": "2025-06-10T09:00:00-05:00",
+     "end": "2025-06-10T09:30:00-05:00"
+    },
+    "subject": {
+     "reference": "Patient/p01"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p01-bp0015",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p01-bp0015",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "vital-signs"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "85354-9",
+       "display": "Blood pressure panel with all children optional"
+      }
+     ]
+    },
+    "effectiveDateTime": "2025-06-10",
+    "component": [
+     {
+      "code": {
+       "coding": [
+        {
+         "system": "http://loinc.org",
+         "code": "8480-6",
+         "display": "Systolic blood pressure"
+        }
+       ]
+      },
+      "valueQuantity": {
+       "value": 125,
+       "unit": "mm[Hg]"
+      }
+     },
+     {
+      "code": {
+       "coding": [
+        {
+         "system": "http://loinc.org",
+         "code": "8462-4",
+         "display": "Diastolic blood pressure"
+        }
+       ]
+      },
+      "valueQuantity": {
+       "value": 74,
+       "unit": "mm[Hg]"
+      }
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p01"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p01-obs0016",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p01-obs0016",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "4548-4",
+       "display": "Hemoglobin A1c/Hemoglobin.total in Blood"
+      }
+     ]
+    },
+    "effectiveDateTime": "2025-06-10",
+    "valueQuantity": {
+     "value": 7.5,
+     "unit": "%"
+    },
+    "subject": {
+     "reference": "Patient/p01"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p01-obs0017",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p01-obs0017",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "98979-8",
+       "display": "Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI 2021)"
+      }
+     ]
+    },
+    "effectiveDateTime": "2025-06-10",
+    "valueQuantity": {
+     "value": 80,
+     "unit": "mL/min/1.73m2"
+    },
+    "subject": {
+     "reference": "Patient/p01"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p01-note0018",
+   "resource": {
+    "resourceType": "DocumentReference",
+    "id": "p01-note0018",
+    "status": "current",
+    "type": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "11506-3",
+       "display": "Progress note"
+      }
+     ]
+    },
+    "date": "2025-06-10T10:00:00-05:00",
+    "description": "Progress note 2025-06-10",
+    "content": [
+     {
+      "attachment": {
+       "contentType": "text/plain",
+       "data": "UFJPR1JFU1MgTk9URSAyMDI1LTA2LTEwClN1YmplY3RpdmU6IGhlcmUgZm9yIHJvdXRpbmUgZm9sbG93LXVwLiBUYWtpbmcgbWVkaWNpbmVzIGFzIGxpc3RlZC4gCk1lZGljYXRpb25zIHJldmlld2VkOiBtZXRmb3JtaW4gNTAwIG1nIHR3aWNlIGRhaWx5LCBsaXNpbm9wcmlsIDEwIG1nIGRhaWx5LgpBc3Nlc3NtZW50OiBzdGFibGUgY2hyb25pYyBjb25kaXRpb25zLgpQbGFuOiBDb250aW51ZSBjdXJyZW50IHJlZ2ltZW4uIFJlY2hlY2sgbGFicyBpbiAzIG1vbnRocy4gUmVpbmZvcmNlZCBkaWV0IGFuZCB3YWxraW5nLgo=",
+       "title": "Progress note 2025-06-10"
+      }
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p01"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p01-enc0019",
+   "resource": {
+    "resourceType": "Encounter",
+    "id": "p01-enc0019",
+    "status": "finished",
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "AMB"
+    },
+    "type": [
+     {
+      "text": "Diabetes and blood pressure follow-up"
+     }
+    ],
+    "period": {
+     "start": "2025-09-10T09:00:00-05:00",
+     "end": "2025-09-10T09:30:00-05:00"
+    },
+    "subject": {
+     "reference": "Patient/p01"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p01-bp0020",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p01-bp0020",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "vital-signs"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "85354-9",
+       "display": "Blood pressure panel with all children optional"
+      }
+     ]
+    },
+    "effectiveDateTime": "2025-09-10",
+    "component": [
+     {
+      "code": {
+       "coding": [
+        {
+         "system": "http://loinc.org",
+         "code": "8480-6",
+         "display": "Systolic blood pressure"
+        }
+       ]
+      },
+      "valueQuantity": {
+       "value": 128,
+       "unit": "mm[Hg]"
+      }
+     },
+     {
+      "code": {
+       "coding": [
+        {
+         "system": "http://loinc.org",
+         "code": "8462-4",
+         "display": "Diastolic blood pressure"
+        }
+       ]
+      },
+      "valueQuantity": {
+       "value": 89,
+       "unit": "mm[Hg]"
+      }
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p01"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p01-obs0021",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p01-obs0021",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "4548-4",
+       "display": "Hemoglobin A1c/Hemoglobin.total in Blood"
+      }
+     ]
+    },
+    "effectiveDateTime": "2025-09-10",
+    "valueQuantity": {
+     "value": 7.4,
+     "unit": "%"
+    },
+    "subject": {
+     "reference": "Patient/p01"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p01-note0022",
+   "resource": {
+    "resourceType": "DocumentReference",
+    "id": "p01-note0022",
+    "status": "current",
+    "type": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "11506-3",
+       "display": "Progress note"
+      }
+     ]
+    },
+    "date": "2025-09-10T10:00:00-05:00",
+    "description": "Progress note 2025-09-10",
+    "content": [
+     {
+      "attachment": {
+       "contentType": "text/plain",
+       "data": "UFJPR1JFU1MgTk9URSAyMDI1LTA5LTEwClN1YmplY3RpdmU6IGhlcmUgZm9yIHJvdXRpbmUgZm9sbG93LXVwLiBUYWtpbmcgbWVkaWNpbmVzIGFzIGxpc3RlZC4gCk1lZGljYXRpb25zIHJldmlld2VkOiBtZXRmb3JtaW4gNTAwIG1nIHR3aWNlIGRhaWx5LCBsaXNpbm9wcmlsIDEwIG1nIGRhaWx5LgpBc3Nlc3NtZW50OiBzdGFibGUgY2hyb25pYyBjb25kaXRpb25zLgpQbGFuOiBDb250aW51ZSBjdXJyZW50IHJlZ2ltZW4uIFJlY2hlY2sgbGFicyBpbiAzIG1vbnRocy4gUmVpbmZvcmNlZCBkaWV0IGFuZCB3YWxraW5nLgo=",
+       "title": "Progress note 2025-09-10"
+      }
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p01"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p01-enc0023",
+   "resource": {
+    "resourceType": "Encounter",
+    "id": "p01-enc0023",
+    "status": "finished",
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "AMB"
+    },
+    "type": [
+     {
+      "text": "Diabetes and blood pressure follow-up"
+     }
+    ],
+    "period": {
+     "start": "2025-12-10T09:00:00-05:00",
+     "end": "2025-12-10T09:30:00-05:00"
+    },
+    "subject": {
+     "reference": "Patient/p01"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p01-bp0024",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p01-bp0024",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "vital-signs"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "85354-9",
+       "display": "Blood pressure panel with all children optional"
+      }
+     ]
+    },
+    "effectiveDateTime": "2025-12-10",
+    "component": [
+     {
+      "code": {
+       "coding": [
+        {
+         "system": "http://loinc.org",
+         "code": "8480-6",
+         "display": "Systolic blood pressure"
+        }
+       ]
+      },
+      "valueQuantity": {
+       "value": 135,
+       "unit": "mm[Hg]"
+      }
+     },
+     {
+      "code": {
+       "coding": [
+        {
+         "system": "http://loinc.org",
+         "code": "8462-4",
+         "display": "Diastolic blood pressure"
+        }
+       ]
+      },
+      "valueQuantity": {
+       "value": 84,
+       "unit": "mm[Hg]"
+      }
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p01"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p01-obs0025",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p01-obs0025",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "4548-4",
+       "display": "Hemoglobin A1c/Hemoglobin.total in Blood"
+      }
+     ]
+    },
+    "effectiveDateTime": "2025-12-10",
+    "valueQuantity": {
+     "value": 7.4,
+     "unit": "%"
+    },
+    "subject": {
+     "reference": "Patient/p01"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p01-obs0026",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p01-obs0026",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "98979-8",
+       "display": "Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI 2021)"
+      }
+     ]
+    },
+    "effectiveDateTime": "2025-12-10",
+    "valueQuantity": {
+     "value": 81,
+     "unit": "mL/min/1.73m2"
+    },
+    "subject": {
+     "reference": "Patient/p01"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p01-note0027",
+   "resource": {
+    "resourceType": "DocumentReference",
+    "id": "p01-note0027",
+    "status": "current",
+    "type": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "11506-3",
+       "display": "Progress note"
+      }
+     ]
+    },
+    "date": "2025-12-10T10:00:00-05:00",
+    "description": "Progress note 2025-12-10",
+    "content": [
+     {
+      "attachment": {
+       "contentType": "text/plain",
+       "data": "UFJPR1JFU1MgTk9URSAyMDI1LTEyLTEwClN1YmplY3RpdmU6IGhlcmUgZm9yIHJvdXRpbmUgZm9sbG93LXVwLiBUYWtpbmcgbWVkaWNpbmVzIGFzIGxpc3RlZC4gCk1lZGljYXRpb25zIHJldmlld2VkOiBtZXRmb3JtaW4gNTAwIG1nIHR3aWNlIGRhaWx5LCBsaXNpbm9wcmlsIDEwIG1nIGRhaWx5LgpBc3Nlc3NtZW50OiBzdGFibGUgY2hyb25pYyBjb25kaXRpb25zLgpQbGFuOiBDb250aW51ZSBjdXJyZW50IHJlZ2ltZW4uIFJlY2hlY2sgbGFicyBpbiAzIG1vbnRocy4gUmVpbmZvcmNlZCBkaWV0IGFuZCB3YWxraW5nLgo=",
+       "title": "Progress note 2025-12-10"
+      }
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p01"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p01-enc0028",
+   "resource": {
+    "resourceType": "Encounter",
+    "id": "p01-enc0028",
+    "status": "finished",
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "AMB"
+    },
+    "type": [
+     {
+      "text": "Diabetes and blood pressure follow-up"
+     }
+    ],
+    "period": {
+     "start": "2026-03-10T09:00:00-05:00",
+     "end": "2026-03-10T09:30:00-05:00"
+    },
+    "subject": {
+     "reference": "Patient/p01"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p01-bp0029",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p01-bp0029",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "vital-signs"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "85354-9",
+       "display": "Blood pressure panel with all children optional"
+      }
+     ]
+    },
+    "effectiveDateTime": "2026-03-10",
+    "component": [
+     {
+      "code": {
+       "coding": [
+        {
+         "system": "http://loinc.org",
+         "code": "8480-6",
+         "display": "Systolic blood pressure"
+        }
+       ]
+      },
+      "valueQuantity": {
+       "value": 124,
+       "unit": "mm[Hg]"
+      }
+     },
+     {
+      "code": {
+       "coding": [
+        {
+         "system": "http://loinc.org",
+         "code": "8462-4",
+         "display": "Diastolic blood pressure"
+        }
+       ]
+      },
+      "valueQuantity": {
+       "value": 82,
+       "unit": "mm[Hg]"
+      }
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p01"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p01-obs0030",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p01-obs0030",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "4548-4",
+       "display": "Hemoglobin A1c/Hemoglobin.total in Blood"
+      }
+     ]
+    },
+    "effectiveDateTime": "2026-03-10",
+    "valueQuantity": {
+     "value": 7.3,
+     "unit": "%"
+    },
+    "subject": {
+     "reference": "Patient/p01"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p01-note0031",
+   "resource": {
+    "resourceType": "DocumentReference",
+    "id": "p01-note0031",
+    "status": "current",
+    "type": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "11506-3",
+       "display": "Progress note"
+      }
+     ]
+    },
+    "date": "2026-03-10T10:00:00-05:00",
+    "description": "Progress note 2026-03-10",
+    "content": [
+     {
+      "attachment": {
+       "contentType": "text/plain",
+       "data": "UFJPR1JFU1MgTk9URSAyMDI2LTAzLTEwClN1YmplY3RpdmU6IGhlcmUgZm9yIHJvdXRpbmUgZm9sbG93LXVwLiBUYWtpbmcgbWVkaWNpbmVzIGFzIGxpc3RlZC4gCk1lZGljYXRpb25zIHJldmlld2VkOiBtZXRmb3JtaW4gNTAwIG1nIHR3aWNlIGRhaWx5LCBsaXNpbm9wcmlsIDEwIG1nIGRhaWx5LgpBc3Nlc3NtZW50OiBzdGFibGUgY2hyb25pYyBjb25kaXRpb25zLgpQbGFuOiBDb250aW51ZSBjdXJyZW50IHJlZ2ltZW4uIFJlY2hlY2sgbGFicyBpbiAzIG1vbnRocy4gUmVpbmZvcmNlZCBkaWV0IGFuZCB3YWxraW5nLgo=",
+       "title": "Progress note 2026-03-10"
+      }
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p01"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p01-enc0032",
+   "resource": {
+    "resourceType": "Encounter",
+    "id": "p01-enc0032",
+    "status": "finished",
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "AMB"
+    },
+    "type": [
+     {
+      "text": "Diabetes and blood pressure follow-up"
+     }
+    ],
+    "period": {
+     "start": "2026-06-10T09:00:00-05:00",
+     "end": "2026-06-10T09:30:00-05:00"
+    },
+    "subject": {
+     "reference": "Patient/p01"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p01-bp0033",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p01-bp0033",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "vital-signs"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "85354-9",
+       "display": "Blood pressure panel with all children optional"
+      }
+     ]
+    },
+    "effectiveDateTime": "2026-06-10",
+    "component": [
+     {
+      "code": {
+       "coding": [
+        {
+         "system": "http://loinc.org",
+         "code": "8480-6",
+         "display": "Systolic blood pressure"
+        }
+       ]
+      },
+      "valueQuantity": {
+       "value": 139,
+       "unit": "mm[Hg]"
+      }
+     },
+     {
+      "code": {
+       "coding": [
+        {
+         "system": "http://loinc.org",
+         "code": "8462-4",
+         "display": "Diastolic blood pressure"
+        }
+       ]
+      },
+      "valueQuantity": {
+       "value": 80,
+       "unit": "mm[Hg]"
+      }
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p01"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p01-obs0034",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p01-obs0034",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "4548-4",
+       "display": "Hemoglobin A1c/Hemoglobin.total in Blood"
+      }
+     ]
+    },
+    "effectiveDateTime": "2026-06-10",
+    "valueQuantity": {
+     "value": 7.2,
+     "unit": "%"
+    },
+    "subject": {
+     "reference": "Patient/p01"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p01-obs0035",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p01-obs0035",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "98979-8",
+       "display": "Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI 2021)"
+      }
+     ]
+    },
+    "effectiveDateTime": "2026-06-10",
+    "valueQuantity": {
+     "value": 82,
+     "unit": "mL/min/1.73m2"
+    },
+    "subject": {
+     "reference": "Patient/p01"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p01-note0036",
+   "resource": {
+    "resourceType": "DocumentReference",
+    "id": "p01-note0036",
+    "status": "current",
+    "type": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "11506-3",
+       "display": "Progress note"
+      }
+     ]
+    },
+    "date": "2026-06-10T10:00:00-05:00",
+    "description": "Progress note 2026-06-10",
+    "content": [
+     {
+      "attachment": {
+       "contentType": "text/plain",
+       "data": "UFJPR1JFU1MgTk9URSAyMDI2LTA2LTEwClN1YmplY3RpdmU6IGhlcmUgZm9yIHJvdXRpbmUgZm9sbG93LXVwLiBUYWtpbmcgbWVkaWNpbmVzIGFzIGxpc3RlZC4gCk1lZGljYXRpb25zIHJldmlld2VkOiBtZXRmb3JtaW4gNTAwIG1nIHR3aWNlIGRhaWx5LCBsaXNpbm9wcmlsIDEwIG1nIGRhaWx5LgpBc3Nlc3NtZW50OiBzdGFibGUgY2hyb25pYyBjb25kaXRpb25zLgpQbGFuOiBDb250aW51ZSBjdXJyZW50IHJlZ2ltZW4uIFJlY2hlY2sgbGFicyBpbiAzIG1vbnRocy4gUmVpbmZvcmNlZCBkaWV0IGFuZCB3YWxraW5nLgo=",
+       "title": "Progress note 2026-06-10"
+      }
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p01"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p01-enc0037",
+   "resource": {
+    "resourceType": "Encounter",
+    "id": "p01-enc0037",
+    "status": "finished",
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "AMB"
+    },
+    "type": [
+     {
+      "text": "Diabetes and blood pressure follow-up"
+     }
+    ],
+    "period": {
+     "start": "2026-09-10T09:00:00-05:00",
+     "end": "2026-09-10T09:30:00-05:00"
+    },
+    "subject": {
+     "reference": "Patient/p01"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p01-bp0038",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p01-bp0038",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "vital-signs"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "85354-9",
+       "display": "Blood pressure panel with all children optional"
+      }
+     ]
+    },
+    "effectiveDateTime": "2026-09-10",
+    "component": [
+     {
+      "code": {
+       "coding": [
+        {
+         "system": "http://loinc.org",
+         "code": "8480-6",
+         "display": "Systolic blood pressure"
+        }
+       ]
+      },
+      "valueQuantity": {
+       "value": 137,
+       "unit": "mm[Hg]"
+      }
+     },
+     {
+      "code": {
+       "coding": [
+        {
+         "system": "http://loinc.org",
+         "code": "8462-4",
+         "display": "Diastolic blood pressure"
+        }
+       ]
+      },
+      "valueQuantity": {
+       "value": 77,
+       "unit": "mm[Hg]"
+      }
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p01"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p01-obs0039",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p01-obs0039",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "4548-4",
+       "display": "Hemoglobin A1c/Hemoglobin.total in Blood"
+      }
+     ]
+    },
+    "effectiveDateTime": "2026-09-10",
+    "valueQuantity": {
+     "value": 7.2,
+     "unit": "%"
+    },
+    "subject": {
+     "reference": "Patient/p01"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:p01-note0040",
+   "resource": {
+    "resourceType": "DocumentReference",
+    "id": "p01-note0040",
+    "status": "current",
+    "type": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "11506-3",
+       "display": "Progress note"
+      }
+     ]
+    },
+    "date": "2026-09-10T10:00:00-05:00",
+    "description": "Progress note 2026-09-10",
+    "content": [
+     {
+      "attachment": {
+       "contentType": "text/plain",
+       "data": "UFJPR1JFU1MgTk9URSAyMDI2LTA5LTEwClN1YmplY3RpdmU6IGhlcmUgZm9yIHJvdXRpbmUgZm9sbG93LXVwLiBUYWtpbmcgbWVkaWNpbmVzIGFzIGxpc3RlZC4gCk1lZGljYXRpb25zIHJldmlld2VkOiBtZXRmb3JtaW4gNTAwIG1nIHR3aWNlIGRhaWx5LCBsaXNpbm9wcmlsIDEwIG1nIGRhaWx5LgpBc3Nlc3NtZW50OiBzdGFibGUgY2hyb25pYyBjb25kaXRpb25zLgpQbGFuOiBBbm51YWwgZGlhYmV0aWMgZm9vdCBleGFtIHRvZGF5LiBSZXBlYXQgbGlwaWQgcGFuZWwgYmVmb3JlIG5leHQgdmlzaXQuCg==",
+       "title": "Progress note 2026-09-10"
+      }
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p01"
+    }
+   }
+  }
+ ]
+}

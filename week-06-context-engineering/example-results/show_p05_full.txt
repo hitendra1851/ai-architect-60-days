@@ -1,0 +1,12 @@
+p05 via full (fake): window 168,648 tok, {'model_calls': 1, 'input_tokens': 168923, 'output_tokens': 387}
+  active_meds   [{"name": "Losartan 100 mg oral tablet", "dose": "100 mg by mouth once daily", "source": "p05-medrx0005"}, {"name": "Metformin 1000 mg oral tablet", "dose": "1000 mg by mouth twice daily", "source": "p05-medrx0006"}, {"name": "Atorvastatin 40 mg oral tablet", "dose": "40 mg by mouth at bedtime", "so
+  held_meds     []
+  allergies     []
+  problems      [{"name": "Type 2 diabetes mellitus", "source": "p05-cond0001"}, {"name": "Hypertensive disorder", "source": "p05-cond0002"}, {"name": "Hyperlipidemia", "source": "p05-cond0003"}]
+  latest_a1c    {"value": 7.9, "date": "2026-11-01", "source": "p05-obs0881"}
+  latest_egfr   {"value": 72, "date": "2026-08-01", "source": "p05-obs0877"}
+  egfr_falling  "no"
+  visit_focus   [{"point": "Home BP above goal on two agents", "source": "p05-note0882"}, {"point": "Consider adding a third blood pressure medicine", "source": "p05-note0882"}]
+  memory_notes  [{"fact": "takes Losartan 100 mg oral tablet: 100 mg by mouth once daily", "kind": "medication", "source": "p05-medrx0005"}, {"fact": "takes Metformin 1000 mg oral tablet: 1000 mg by mouth twice daily", "kind": "medication", "source": "p05-medrx0006"}, {"fact": "takes Atorvastatin 40 mg oral tablet: 40 mg by mouth at bedtime", "kind": "medication", "source": "p05-medrx0007"}, {"fact": "takes Amlod
+score: {'active_meds': 'ok', 'held_meds': 'ok', 'allergies': 'WRONG', 'problems': 'ok', 'latest_a1c': 'ok', 'latest_egfr': 'ok', 'egfr_falling': 'ok', 'visit_focus': 'ok'}
+  [high] allergy_missing: Aspirin (p05-allergy0008, high criticality) is current in the record but not in the brief

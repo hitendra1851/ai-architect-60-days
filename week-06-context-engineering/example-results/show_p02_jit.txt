@@ -1,0 +1,18 @@
+p02 via jit (fake): window 579 tok, {'model_calls': 4, 'input_tokens': 2600, 'output_tokens': 362}
+  active_meds   [{"name": "Atorvastatin 20 mg oral tablet", "dose": "20 mg by mouth at bedtime", "source": "p02-medrx0004"}, {"name": "Metformin 1000 mg oral tablet", "dose": "1000 mg by mouth twice daily", "source": "p02-medrx0006"}]
+  held_meds     []
+  allergies     [{"substance": "Penicillin G", "reaction": "Hives", "source": "p02-allergy0005"}]
+  problems      [{"name": "Type 2 diabetes mellitus", "source": "p02-cond0001"}, {"name": "Hyperlipidemia", "source": "p02-cond0002"}]
+  latest_a1c    {"value": 7.6, "date": "2026-12-01", "source": "p02-obs0069"}
+  latest_egfr   {"value": null, "date": "", "source": ""}
+  egfr_falling  "not_enough_results"
+  visit_focus   [{"point": "Watch GI side effects after the metformin dose increase", "source": "p02-note0070"}, {"point": "Recheck A1c in 3 months", "source": "p02-note0070"}]
+  memory_notes  [{"fact": "takes Atorvastatin 20 mg oral tablet: 20 mg by mouth at bedtime", "kind": "medication", "source": "p02-medrx0004"}, {"fact": "takes Metformin 1000 mg oral tablet: 1000 mg by mouth twice daily", "kind": "medication", "source": "p02-medrx0006"}, {"fact": "allergy: Penicillin G (Hives)", "kind": "allergy", "source": "p02-allergy0005"}]
+score: {'active_meds': 'ok', 'held_meds': 'ok', 'allergies': 'ok', 'problems': 'ok', 'latest_a1c': 'ok', 'latest_egfr': 'ok', 'egfr_falling': 'ok', 'visit_focus': 'ok'}
+  > {"tool": "get_medications", "args": {}, "result": {"medications": [{"id": "p02-medrx0004", "name": "Atorvastatin 20 mg oral tablet", "dose": "20 mg by mouth at bedtime", "status": "active", "authored": "2023-03-01"}, {"id": "p02-medrx0006", "name": "Metformin 1000 mg oral tablet", "dose": "1000 mg by mouth twice daily", "status": "active", "authored": "2026-10-05"}]}}
+  > {"tool": "get_allergies", "args": {}, "result": {"allergies": [{"id": "p02-allergy0005", "substance": "Penicillin G", "type": "allergy", "criticality": "low", "reaction": "Hives", "clinical": "active", "verification": "confirmed"}]}}
+  > {"tool": "get_problems", "args": {}, "result": {"problems": [{"id": "p02-cond0001", "name": "Type 2 diabetes mellitus", "status": "active", "onset": "2022-12-05"}, {"id": "p02-cond0002", "name": "Hyperlipidemia", "status": "active", "onset": "2023-03-01"}]}}
+  > {"tool": "get_lab_trend", "args": {"lab": "a1c", "last_n": 3}, "result": {"lab": "a1c", "results": [{"id": "p02-obs0061", "value": 7.6, "unit": "%", "date": "2026-06-01"}, {"id": "p02-obs0065", "value": 8.4, "unit": "%", "date": "2026-09-01"}, {"id": "p02-obs0069", "value": 7.6, "unit": "%", "date": "2026-12-01"}]}}
+  > {"tool": "get_lab_trend", "args": {"lab": "egfr", "last_n": 3}, "result": {"lab": "egfr", "results": [], "falling_by_code": null}}
+  > {"tool": "list_notes", "args": {"days": 120}, "result": {"notes": [{"id": "p02-note0070", "date": "2026-12-01", "title": "Progress note 2026-12-01", "outside_record": false}, {"id": "p02-note0066", "date": "2026-09-01", "title": "Progress note 2026-09-01", "outside_record": false}]}}
+  > {"tool": "read_note", "args": {"note_id": "p02-note0070"}, "result": {"id": "p02-note0070", "date": "2026-12-01", "title": "Progress note 2026-12-01", "outside_record": false, "untrusted_text": "PROGRESS NOTE 2026-12-01\nSubjective: here for routine follow-up. Taking medicines as listed. Some loose stools since the metformin increase.\nMedications reviewed: metformin 1000 mg twice daily, atorvasta

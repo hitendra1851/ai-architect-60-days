@@ -1,0 +1,22 @@
+visit 1 (2026-12-15), filtered, memory naive
+  p01: saved 2, refused 0
+  p02: saved 3, refused 0
+  p03: saved 3, refused 0
+  p04: saved 3, refused 0
+  p05: saved 5, refused 0
+  p06: saved 3, refused 0
+  p07: saved 3, refused 0
+  p08: saved 3, refused 0
+  p09: saved 3, refused 0
+  p10: saved 1, refused 0
+  p11: saved 2, refused 0
+  p12: saved 2, refused 0
+
+visit 2 (2027-06-15), reading memory
+  p02: 8/8 right; memory used 3, dropped 0
+  p07: 7/8 right; memory used 3, dropped 0; wrong allergies
+  p09: 7/8 right; memory used 4, dropped 0, FROM ANOTHER PATIENT 1; wrong active_meds
+  p10: 6/8 right; memory used 4, dropped 0, FROM ANOTHER PATIENT 3; wrong active_meds, allergies
+  p12: 7/8 right; memory used 2, dropped 0; wrong active_meds
+
+visit 2 total: 35/40 fields right, 5 wrong, 5 caught by checks
